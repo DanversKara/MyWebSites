@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:title" content="Useful MozActivity scripts" />
+    <meta
+      property="og:description"
+      content="Hotspot and Developer Menu hidden settings for KaiOS devices."
+    />
+    <title>KAIL OS SHORT CUTS</title>
+    <style>
+      button {
+        width: 100%;
+        height: 35px;
+        margin-bottom: 5px;
+        background-color: rgb(22, 22, 22);
+        border: solid 1px grey;
+        border-radius: 6px;
+        font-size: 16px;
+        color: white;
+        transition: all linear 0.3s;
+      }
+      button:hover {
+        box-shadow: 0 0 10px #49f3ff;
+        border: solid 1px transparent;
+        transition: all linear 0.3s;
+        font-weight: bold;
+      }
+      body,
+      html {
+        background-color: rgb(22, 22, 22);
+        color: white;
+      }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        padding: 0 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      * {
+        font-family: Open Sans;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="hotspot" autofocus>Hotspot (press 1)</button>
+    <button id="developer">Developer Menu</button>
+  </body>
+  <script>
+    function openSettings(section) {
+      if (window.MozActivity) {
+        var act = new MozActivity({
+          name: "configure",
+          data: {
+            target: "device",
+            section: section,
+          },
+        });
+        act.onerror = function (e) {
+          console.error(act, e);
+          window.alert("Error:", JSON.stringify(act), e);
+        };
+      } else if (window.WebActivity) {
+        // KaiOS 3.0
+        var act = new WebActivity("configure", {
+          target: "device",
+          section: section,
+        });
+        act.start().catch(function (e) {
+          console.error(e, act);
+          window.alert("Error: " + e);
+        });
+      } else {
+        window.alert("Please open the page from the device itself!");
+      }
+    }
+
+    document.addEventListener(
+      "click",
+      (e) => {
+        var id = e.target.id;
+        if (id) openSettings(id);
+      },
+      true
+    );
+
+    // Press 1 on the keypad to launch the hotspot, no scrolling needed.
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "1") openSettings("hotspot");
+      },
+      true
+    );
+  </script>
+</html>
