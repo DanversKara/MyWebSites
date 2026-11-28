@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security regression tests — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html" class="current">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="security-regression-tests">Security regression tests</h1>
+<p>The regression checks cover five boundaries:</p>
+<ul>
+<li>Authentication: mobile token tampering, account deactivation, token epochs, and cached chat token expiry.</li>
+<li>Credential storage: authenticated ciphertext tampering, key rotation, persistent key permissions, damaged keys, and unavailable key directories. Encryption must fail rather than use an ephemeral key.</li>
+<li>Telephony: disabling queues removes generated configuration; disabling all configured outbound routes must not enable the first-install fallback. Real SIP tests also check outbound group isolation.</li>
+<li>Chat storage: interrupted uploads remove partial files, retries succeed, missing files have consistent semantics, and signatures cannot be reused for another upload.</li>
+<li>Installation: fresh installation and upgrade checks, bounded installer processes, and rollback of a deliberately broken release. Rollback checks code cleanliness, database contents, services, and preservation of an existing settings key.</li>
+</ul>
+<h2 id="local-checks">Local checks</h2>
+<p>Use the isolated <code>asterisk_test</code> database configured by <code>web/tests/.env.test</code>. Never point test credentials at production.</p>
+<pre><code class="language-sh">cd web
+php vendor/bin/phpunit --display-skipped
+php -d memory_limit=2G vendor/bin/phpstan analyse
+cd ../chat
+go vet ./...
+go test -race ./...
+</code></pre>
+<p>PHP coverage needs Xdebug coverage mode and an explicit source filter. <code>web/src</code> coverage excludes <code>web/api</code>, templates and JavaScript; it is not whole-project coverage. Use <code>--cache-directory</code> and coverage output paths outside the checkout when measuring without generated project files.</p>
+<h2 id="disposable-installed-systems">Disposable installed systems</h2>
+<p>The following commands mutate test database/configuration state. Run them only inside a disposable installation, never on a live server:</p>
+<pre><code class="language-sh">AIPBX_E2E=1 php scripts/e2e/chat_security.php
+bash scripts/e2e/call_flows.sh
+bash scripts/e2e/rollback.sh
+AIPBX_E2E=1 php scripts/e2e/proxy_https.php
+AIPBX_E2E=1 python3 scripts/e2e/turn_security.py
+AIPBX_E2E=1 python3 scripts/e2e/log_security.py
+</code></pre>
+<p><code>chat_security.php</code> creates and removes its own users and conversation. It tests successful authorized access as well as forbidden reads/writes, anonymous media access and malicious attachments. It does not use existing users.</p>
+<p><code>proxy_https.php</code> creates a temporary administrator, saves settings through the
+HTTPS portal and checks forged protocol/client headers, IPv4/IPv6 trusted peers,
+CIDRs, WebSocket handshakes and HTTP exceptions. It deliberately makes an unloaded
+Apache configuration invalid to verify failed apply/DB rollback, then removes it.
+Proxy settings and the active policy are restored in cleanup. The installer CI
+runs this check; <code>python3 scripts/test_proxy_https.py</code> covers privileged input
+validation, unsafe paths and reload failure recovery without a live server.</p>
+<p><code>turn_security.py</code> verifies coturn&rsquo;s config ownership, denies real file opens by
+unrelated service users, checks secret-bearing temporary/backup files, and confirms
+that an address refresh preserves the key and permissions without restarting
+coturn. It then performs an authenticated TLS TURN allocation and packet relay to
+a temporary local UDP peer. Only short-lived REST credentials reach the client
+process arguments; the shared key is never printed. Install CI runs this test.
+The upgrade CI step first creates the old 0644 config/backup state on the
+disposable runner; the later TURN check must reject any unrepaired file.</p>
+<p><code>log_security.py</code> temporarily recreates the legacy web-owned log directory and
+plants four symlinks as <code>www-data</code>, pointing to a root-only canary. It invokes
+the real backup, restore refusal, local update-check failure and sound-pack refusal
+paths. The canary must stay unchanged, root logs must be portal-readable but not
+writable, and new symlinks must be denied. It also forces logrotate with a root
+stderr descriptor held open and verifies that the portal can still append login
+failures and Fail2ban consumes a new failure after rotation. Run only in a
+disposable installation: it produces a labelled backup and diagnostic task states.
+Full previous logs are kept in its private test archive under <code>/var/log</code>.</p>
+<p><code>python3 scripts/test_log_paths.py</code> covers symlink/hardlink targets, retained
+untrusted descriptors, safe active root descriptors, FIFOs, bounded migration,
+directory symlinks and legacy POSIX ACLs on the actual filesystem.</p>
+<p>The LXD runner <code>scripts/e2e/run.sh</code> restores snapshots and tests <strong>committed</strong> source. Use a dedicated container with <code>pristine</code> and <code>installed-200</code> snapshots through <code>AIPBX_E2E_CONTAINER</code>. Do not assume uncommitted workspace changes were tested by this runner.</p>
+<p>When testing a separate source copy inside a disposable system, set
+<code>AIPBX_INSTALL_DIR</code> consistently for the installer, <code>checks.sh</code> and <code>call_flows.sh</code>.
+The call-flow script also accepts its older <code>INSTALL_DIR</code> variable. Check the
+selected source directory so that a successful call test cannot hide a run against
+an older installed copy.</p>
+<h3 id="portal-environment-access-during-installation">Portal environment access during installation</h3>
+<p>Run both fresh and upgrade installation checks after changing service identities,
+environment permissions or plugin transitions. An upgraded machine can already
+have <code>www-data</code> in the required group and hide an ordering bug on a fresh install.
+The installer must prepare access to <code>/etc/ai-pbx.env</code> before running any portal
+CLI as <code>www-data</code>. Keep the file <code>root:asterisk</code> with mode <code>0640</code>; do not fix an
+access failure by making it world-readable or running plugin transitions as root.</p>
+<p><code>scripts/e2e/checks.sh</code> opens the environment through PHP as <code>www-data</code>, refuses
+access as <code>nobody</code>, and repeats the bundled-plugin transition as <code>www-data</code> against
+the installed database. It uses an actual file open rather than an access-only
+probe, which can behave differently under container syscall restrictions.</p>
+<h2 id="skips-and-external-dependencies">Skips and external dependencies</h2>
+<ul>
+<li>Python fake audio/model tests need NumPy, now installed by Web &amp; Chat CI alongside num2words. Real E5 and Whisper tests still require model directories and their runtimes.</li>
+<li>Five legacy PHP chat tests require explicit live-service opt-in. Keep them disabled on developer machines; the disposable-system chat check covers their HTTP security scenarios in Install CI.</li>
+<li>The PHP rate-limit test needs write access to its rate-limit directory. A skipped test is not a successful rate-limit verification.</li>
+<li>The call-forward regression seeds its feature code transactionally, so it does not depend on pre-existing feature-code settings.</li>
+</ul>
+<h2 id="protected-root-state-and-staging">Protected root state and staging</h2>
+<p>See <a href="root-state-paths.html">root-state-paths.md</a>. Run
+<code>python3 scripts/test_system_state.py</code> locally, and on a disposable installed
+test PBX run <code>sudo env AIPBX_E2E=1 python3 scripts/e2e/state_security.py</code>.
+Verify both fresh installation and upgrade; legacy retention/catalog must
+survive migration, while web-writable progress tokens must not be imported.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI applications (Plugin) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html" class="current">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="ai-applications-plugin">AI applications (Plugin)</h1>
+<blockquote>
+<p><strong>Plugin (<code>ai-apps</code>)</strong>: Optional plugin from the official catalog. Enable it under <strong>Integration → Plugin Catalog</strong> (see <a href="plugin-development.html">Plugin system &amp; developer guide</a>).</p>
+</blockquote>
+<p><strong>AI → Applications</strong> (admin only) are AI features that take calls. Each application has an
+<strong>internal number</strong> (dial it from an extension) and can be chosen as a destination wherever
+destinations are offered — IVR keys, inbound routes, time conditions — as <strong>AI application</strong>.
+After it has done its job the call goes on to the application&rsquo;s own destination.</p>
+<p>If the local AI service is not running, the voice is not ready, or the application already has
+as many calls as its limit, the call goes straight to the destination: it is never lost.
+Changes take effect with <strong>Apply</strong>, like other PBX settings.</p>
+<h2 id="announcement-with-values">Announcement with values</h2>
+<p>A text read to the caller by a voice model of this server
+(<a href="local-ai.html">Local AI models</a>), with values in it:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{caller_number}</code></td>
+<td>the caller&rsquo;s number</td>
+</tr>
+<tr>
+<td><code>{caller_name}</code></td>
+<td>the caller&rsquo;s name (from the trunk or the phone book)</td>
+</tr>
+<tr>
+<td><code>{did}</code></td>
+<td>the number that was called</td>
+</tr>
+<tr>
+<td>any other <code>{name}</code></td>
+<td>the <strong>lookup address</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>lookup address</strong> is called by the server with <code>?caller=…&amp;did=…&amp;app=…</code> added and must answer
+within 2 seconds with a JSON object, for example <code>{"amount": "1.234,50", "date": "15 Ekim"}</code>.
+When it does not answer in time, is not JSON, or a value is missing, the <strong>fallback text</strong> is read
+instead (or, without one, the text without the missing values). Numbers, amounts and dates are read out
+properly: Turkish &ldquo;1.234,50 TL&rdquo; or &ldquo;1.234,50 lira&rdquo; becomes &ldquo;bin iki yüz otuz dört lira elli kuruş&rdquo;.</p>
+<p>Example: text &ldquo;Sayın {caller_name}, borcunuz {amount}. Son ödeme tarihi {date}.&rdquo;, lookup
+<code>https://crm.example.com/aipbx/balance</code>, afterwards: the accounting queue.</p>
+<p>Voice: a model of <em>AI → Local models</em>, or &ldquo;the engine for the language&rdquo; chosen on
+<em>AI → Cloud services</em>. Speed 0.5–2. <strong>Calls at the same time</strong>: above this number, callers go
+straight to the destination (a small server prepares one announcement per voice at a time).</p>
+<h2 id="voice-requests">Voice requests</h2>
+<p>The caller hears a greeting, says what they want, and the application recognises the request,
+answers by voice and acts on it — for example a hotel reception line: the guest calls from the room
+phone and says &ldquo;could I get two more towels?&rdquo;.</p>
+<ol>
+<li><strong>Greeting</strong> (&ldquo;Good evening, reception here. How can I help you?&rdquo;) read by a voice model.</li>
+<li><strong>Listening:</strong> until the caller stops speaking (about 0.8 s of silence) or at most the set number
+   of seconds. Pressing a key also ends listening.</li>
+<li><strong>Speech to text</strong> with a local model (Vosk or Whisper, see <a href="local-ai.html">Local AI models</a>), the
+   engine set for the language under <em>AI → Cloud services</em>, or a cloud provider directly (OpenAI,
+   Groq, Deepgram, Azure, ElevenLabs, Google AI — those with a key saved there). The cloud key is
+   kept by the AI service in a file only it can read; when the provider cannot be reached the call
+   counts as &ldquo;not understood&rdquo; and goes to the application&rsquo;s destination.</li>
+<li><strong>Matching</strong> the text to the configured <strong>requests</strong>. Each request has:
+   - <strong>keywords</strong> — word beginnings, the strongest signal (&ldquo;temiz&rdquo; also matches &ldquo;temizliği&rdquo;);
+     a keyword that several requests share counts less;
+   - <strong>example sentences</strong> — similar wording counts as well;
+   - the spoken <strong>reply</strong> (&ldquo;Your request has been received&rdquo;);
+   - an <strong>e-mail address</strong> that gets the request with what was said and the caller&rsquo;s recording;
+   - where the call goes <strong>afterwards</strong> (empty: it ends after the reply).</li>
+<li>When it is not sure (below the <em>certainty needed</em>), it asks again (<em>ask again</em> times), then says
+   the <em>before passing on</em> text and sends the call to the application&rsquo;s destination — e.g. reception.</li>
+</ol>
+<p>The room comes from the calling extension: a guest does not have to say it. Every call ends up in
+<strong>Recognised requests</strong> on the page: time, caller, request (or &ldquo;not understood&rdquo;), what was said and
+the recording; staff tick <em>Done</em> when it is handled. The e-mail uses the template <strong>AI request</strong>
+(<em>E-mail → Templates</em>).</p>
+<p>How well it works depends mostly on the keywords and the model: on 8 kHz telephone audio the small
+Turkish Vosk model gets about one word in four wrong, Whisper small about one in thirteen (but it
+needs ~650 MB of memory and about a second of both cores per request); and short requests with a clear keyword (&ldquo;havlu&rdquo;, &ldquo;klima
+çalışmıyor&rdquo;) come through best. Give each request a few keywords and two or three example
+sentences, and keep the &ldquo;not understood&rdquo; path going to a person.</p>
+<p>Example keywords for a hotel (word beginnings; Turkish softening such as &ldquo;hesap&rdquo; → &ldquo;hesabımı&rdquo; is
+understood; a keyword two requests share counts less, and in &ldquo;temiz havlu&rdquo; the noun wins):</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Keywords</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Towels</td>
+<td>havlu</td>
+</tr>
+<tr>
+<td>Cleaning</td>
+<td>temiz, topla, çarşaf, süpür</td>
+</tr>
+<tr>
+<td>Room service</td>
+<td>yemek, sipariş, menü, kahvaltı, servis</td>
+</tr>
+<tr>
+<td>Wake-up call</td>
+<td>uyandır, uyan, alarm</td>
+</tr>
+<tr>
+<td>Fault</td>
+<td>çalışmıyor, bozuk, gelmiyor, yanmıyor, açılmıyor, arıza</td>
+</tr>
+<tr>
+<td>Checkout</td>
+<td>çıkış, hesap, fatura, ödeme</td>
+</tr>
+</tbody>
+</table>
+<p>Example sentences help when a caller uses none of the keywords. Without the local sentence-meaning
+model they are compared by their letters only and need a lower <strong>certainty needed</strong> (about 0.3);
+with it they are compared by meaning (see <em>Understanding</em> below). The recording and the transcript are
+kept by the AI service for 24 hours (the request list keeps the text). Technical details:
+<a href="local-ai.html#voice-requests-voice_requests">Local AI models → Voice requests</a>.</p>
+<h2 id="routing-by-speech">Routing by speech</h2>
+<p>A switchboard that listens: &ldquo;Hello, which department would you like to speak to?&rdquo; — the caller
+answers in their own words and is put through. It is the voice-requests engine with only what
+routing needs: for each <strong>destination</strong> a name (Accounting), a few keywords, two or three sentences
+callers would say, and where the call goes. There is no spoken reply and no e-mail. When the caller
+is not understood (after <em>ask again</em>), the call goes to the application&rsquo;s destination — usually the
+keypad IVR or the operator, so nobody is lost. An IVR key can point to the routing application, and
+the routing application&rsquo;s destination can be the IVR.</p>
+<h3 id="understanding">Understanding</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>How the request is recognised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keywords + local sentence meaning</strong> (default)</td>
+<td>Keywords and the letters of the examples, and — when the model <em>Sentence meaning: multilingual-e5-small</em> runs on <em>AI → Local models</em> — the <strong>meaning</strong> of the example sentences, so &ldquo;can I pay by credit card?&rdquo; finds <em>Accounting</em> without the word &ldquo;invoice&rdquo;.</td>
+</tr>
+<tr>
+<td><strong>Keywords only</strong></td>
+<td>Keywords and letters, no model.</td>
+</tr>
+<tr>
+<td><strong>Cloud model: …</strong></td>
+<td>A language model of a provider set up on <em>AI → Cloud services</em> (Google AI / Gemini, OpenAI, Groq, OpenRouter) reads the destinations and the caller&rsquo;s words and answers which one — or <strong>none</strong>. If it does not answer within 6 s, the local matching decides.</td>
+</tr>
+</tbody>
+</table>
+<p>The local model is small on purpose (118 MB, about 3 ms per sentence): large models are not run on
+the PBX. It is good at choosing between the configured destinations, but it rarely says &ldquo;none of
+them&rdquo;: a caller who wants something else entirely (&ldquo;I&rsquo;d like to order a pizza&rdquo;) lands on the closest
+destination. When that matters, use a cloud model, or raise <em>certainty needed</em> (0.6 asks again more
+often).</p>
+<p>Measured on 40 Turkish requests that avoided the keywords (5 departments, 3 examples each): keywords
+and letters alone put 6 through correctly (2 wrong, the rest asked again); with the local sentence
+meaning 21 correct, 0 wrong, 19 asked again (default certainty 0.5).</p>
+<h2 id="how-it-works">How it works</h2>
+<p>The generated context <code>[aipbx-ai-app-&lt;id&gt;]</code> (<code>/etc/asterisk/pbx/extensions_ai_apps.conf</code>):</p>
+<ol>
+<li><code>Answer()</code>, then <code>CURL()</code> posts the call to the local AI service (<code>POST /v1/calls/start</code> on
+   127.0.0.1:8790, authenticated with a key derived from <code>/etc/aipbx/ai.token</code>). The text is
+   URL-encoded when the dialplan is written, so nothing the administrator types reaches the
+   dialplan parser; Asterisk inserts the call values with <code>URIENCODE</code>. Timeout 5 s.</li>
+<li>The service does the lookup, fills the text and makes the speech (about 0.5 s for a sentence on
+   2 cores), and answers with a call ID — or with nothing, and the call goes on.</li>
+<li><code>AudioSocket()</code> connects the call&rsquo;s audio to the service (127.0.0.1:8791), which plays the
+   speech in real time and then closes; the dialplan continues to the destination.</li>
+</ol>
+<p><code>GET /v1/calls</code> of the service lists live and recent calls (prepared, playing, played, hangup).
+If the caller hangs up during the announcement, the destination is not reached.</p>
+<p>Measured on the CI VM: a 97-character text with a lookup was ready in 0.47–0.7 s and played as
+6.1 s of speech; the recorded call, transcribed with Vosk, read &ldquo;ahmet yılmaz borcunuz bin iki yüz
+otuz dört lira elli kuruş son ödeme tarihi on beş ekim&rdquo;.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux OS & Kernel Tuning for High-Concurrency VoIP — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html" class="current">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="linux-os-kernel-tuning-for-high-concurrency-voip">Linux OS &amp; Kernel Tuning for High-Concurrency VoIP</h1>
+<p>OwnPBX turns a clean Linux server into an enterprise telecommunications appliance. Standard Linux distributions (Ubuntu, Debian) ship with kernel and systemd defaults configured for generic web, database, or batch workloads. Telephony traffic, however, is unique: <strong>RTP audio and video streams demand hard real-time scheduling, zero-packet-loss UDP delivery, and predictable I/O latency</strong>.</p>
+<p>OwnPBX configures and maintains these optimizations automatically via <code>install.sh</code> on fresh installations and on every update via <code>sudo aipbx-update</code>. This document outlines each optimization, why it is applied, and how to verify it on a running host.</p>
+<hr>
+<h2 id="1-kernel-network-sysctl-tuning-etcsysctld99-aipbxconf">1. Kernel Network Sysctl Tuning (<code>/etc/sysctl.d/99-aipbx.conf</code>)</h2>
+<p>VoIP audio uses UDP packets arriving every 20 milliseconds (50 packets per second per channel). When dozens or hundreds of calls occur simultaneously, sudden bursts of incoming RTP packets can overwhelm default Linux socket receive queues, causing dropped packets, audio jitter, or robotic voice.</p>
+<p>OwnPBX applies the following parameters in <code>/etc/sysctl.d/99-aipbx.conf</code>:</p>
+<pre><code class="language-ini"># Managed by OwnPBX: VoIP &amp; Asterisk high-concurrency kernel network tuning
+net.core.rmem_max = 16777216
+net.core.wmem_max = 16777216
+net.core.rmem_default = 1048576
+net.core.wmem_default = 1048576
+net.core.netdev_max_backlog = 10000
+net.core.somaxconn = 4096
+vm.swappiness = 10
+vm.dirty_background_ratio = 5
+vm.dirty_ratio = 10
+# Security: disable Linux MPTCP (MultiPath TCP) at kernel level
+# Reduces exposure to CVE-2026-98432 (the kernel update is the fix)
+net.mptcp.enabled = 0
+</code></pre>
+<h3 id="technical-breakdown">Technical Breakdown:</h3>
+<table>
+<thead>
+<tr>
+<th>Kernel Parameter</th>
+<th>Value</th>
+<th>Standard Default</th>
+<th>Why It Is Tuned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>net.core.rmem_max</code></td>
+<td><code>16777216</code> (16 MB)</td>
+<td>212 KB</td>
+<td>Sets the maximum socket receive buffer ceiling. Allows Asterisk and WebRTC to buffer bursts of media packets during CPU spikes without dropping frames.</td>
+</tr>
+<tr>
+<td><code>net.core.wmem_max</code></td>
+<td><code>16777216</code> (16 MB)</td>
+<td>212 KB</td>
+<td>Sets the maximum socket send buffer ceiling for outgoing audio/video packets.</td>
+</tr>
+<tr>
+<td><code>net.core.rmem_default</code></td>
+<td><code>1048576</code> (1 MB)</td>
+<td>212 KB</td>
+<td>Default receive buffer allocated to newly opened sockets. Eliminates socket buffer renegotiation overhead.</td>
+</tr>
+<tr>
+<td><code>net.core.wmem_default</code></td>
+<td><code>1048576</code> (1 MB)</td>
+<td>212 KB</td>
+<td>Default send buffer allocated to newly opened sockets.</td>
+</tr>
+<tr>
+<td><code>net.core.netdev_max_backlog</code></td>
+<td><code>10000</code></td>
+<td>1000</td>
+<td>The maximum number of packets queued on the network interface input queue before the kernel processes them. Crucial under high-call-volume spikes (e.g. call centers or emergency ring groups).</td>
+</tr>
+<tr>
+<td><code>net.core.somaxconn</code></td>
+<td><code>4096</code></td>
+<td>128 / 4096</td>
+<td>Upper limit on the listen backlog queue for TCP sockets. Prevents connection resets during bursts of WebRTC WebSocket (<code>/ws</code>), web portal, and SIP/TLS handshakes.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-virtual-memory-disk-paging-optimization">2. Virtual Memory &amp; Disk Paging Optimization</h2>
+<p>Disk swapping introduces random latency spikes ranging from 5 to 50 milliseconds. While a database or web server can absorb a 30 ms delay without incident, a 30 ms delay on a VoIP stream results in an audible voice hiccup or dropped audio frame.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Standard Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vm.swappiness</code></td>
+<td><code>10</code></td>
+<td>60</td>
+<td>Tells the Linux kernel to strongly prefer keeping telephony processes (Asterisk, MariaDB, Chat engine, AI runtime) in physical RAM and only swap when RAM is genuinely exhausted.</td>
+</tr>
+<tr>
+<td><code>vm.dirty_background_ratio</code></td>
+<td><code>5</code></td>
+<td>10</td>
+<td>The percentage of system memory that can hold unwritten disk pages before background kernel flusher threads begin writing them to disk. Continuous early flushing ensures call recordings and CDR writes are written smoothly.</td>
+</tr>
+<tr>
+<td><code>vm.dirty_ratio</code></td>
+<td><code>10</code></td>
+<td>20</td>
+<td>The hard ceiling where writing processes are paused while data is synced to disk. Keeping this bounded prevents massive I/O stalls that could stutter active call audio.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3-security-kernel-mptcp-disabling-netmptcpenabled-0">3. Security: Kernel MPTCP Disabling (<code>net.mptcp.enabled = 0</code>)</h2>
+<ul>
+<li><strong>Background:</strong> Linux kernel MultiPath TCP (MPTCP) was designed to split TCP connections across multiple network interfaces. However, VoIP systems (SIP, RTP, WebSockets) rely on direct single-path IP connections and have no use for MPTCP.</li>
+<li><strong>Reducing exposure to CVE-2026-98432:</strong> this is a use-after-free race in the Linux IPv4 TCP option handling, and the published exploit uses an MPTCP listener. Turning MPTCP off removes that setup but <strong>not the kernel bug: install your distribution&rsquo;s fixed kernel and reboot.</strong> Furthermore, Go 1.24+ began enabling MPTCP listeners by default on Linux.</li>
+<li><strong>OwnPBX Defense-in-Depth:</strong>
+  1. <strong>Kernel Level:</strong> <code>net.mptcp.enabled = 0</code> is enforced in <code>/etc/sysctl.d/99-aipbx.conf</code>, closing the MPTCP attack surface entirely across all applications on the server.
+  2. <strong>Go Binary Level:</strong> The chat service (<code>chat/go.mod</code>) compiles with <code>godebug multipathtcp=0</code>, embedding the disablement into the executable&rsquo;s <code>DefaultGODEBUG</code>.
+  3. <strong>Service Level:</strong> <code>aipbx-chat.service</code> runs with <code>Environment="GODEBUG=multipathtcp=0"</code>.</li>
+</ul>
+<hr>
+<h2 id="4-sip-alg-blacklist-etcmodprobedaipbx-blacklist-sipconf">4. SIP ALG Blacklist (<code>/etc/modprobe.d/aipbx-blacklist-sip.conf</code>)</h2>
+<p>Linux Netfilter provides kernel connection tracking helpers (<code>nf_conntrack_sip</code> and <code>nf_nat_sip</code>) collectively known as <strong>SIP ALG (Application Layer Gateway)</strong>.</p>
+<h3 id="why-sip-alg-must-be-disabled">Why SIP ALG Must Be Disabled:</h3>
+<p>Kernel SIP ALGs attempt to inspect and rewrite SIP headers and SDP payload bodies on the fly. In modern VoIP and WebRTC environments, this causes severe defects:
+- Corrupts private-to-public IP translation, causing <strong>one-way audio</strong> or <strong>silent calls</strong>.
+- Breaks SIP over TLS (where the kernel cannot inspect encrypted payloads and mangles port state).
+- Corrupts WebRTC SDP candidates (ICE/STUN/TURN), causing browser webphones to fail to connect.</p>
+<p>OwnPBX blacklists both modules at installation time:</p>
+<pre><code class="language-ini"># /etc/modprobe.d/aipbx-blacklist-sip.conf
+# Managed by OwnPBX: disable kernel SIP ALG modules that corrupt VoIP/WebRTC SDP
+blacklist nf_conntrack_sip
+blacklist nf_nat_sip
+</code></pre>
+<p>The installer also unloads them immediately if currently loaded in the running kernel:</p>
+<pre><code class="language-bash">modprobe -r nf_nat_sip nf_conntrack_sip 2&gt;/dev/null || true
+</code></pre>
+<hr>
+<h2 id="5-systemd-service-scheduling-limits-oom-protection">5. Systemd Service Scheduling, Limits &amp; OOM Protection</h2>
+<h3 id="telephony-engine-asteriskservice">Telephony Engine (<code>asterisk.service</code>)</h3>
+<p>Asterisk handles real-time audio threads and must never be blocked by background maintenance tasks or killed by the Linux Out-Of-Memory (OOM) killer.</p>
+<p><code>install.sh</code> configures the following service overrides:
+* <strong>Real-Time CPU Scheduling:</strong> <code>CPUSchedulingPolicy=rr</code> with <code>CPUSchedulingPriority=10</code>. Ensures RTP media transcoding and mixing threads are prioritized by the Linux kernel scheduler over non-real-time userland processes.
+* <strong>OOM Killer Immunity (<code>OOMScoreAdjust=-1000</code>):</strong> If the server runs critically low on memory, Linux will terminate web workers, PHP processes, or logging daemons first — <strong>active phone calls will never be dropped</strong>.
+* <strong>File Descriptors (<code>LimitNOFILE=65536</code>):</strong> Every active call requires multiple file descriptors (UDP sockets, audio channels, recordings, database handles). 65,536 handles support thousands of concurrent calls.
+* <strong>Task Limit (<code>LimitNPROC=65536</code>):</strong> Ensures high-capacity threading across queues and conference bridges.
+* <strong>Memory Locking (<code>LimitMEMLOCK=infinity</code>):</strong> Allows Asterisk to lock critical memory pages into physical RAM without paging faults.</p>
+<h3 id="instant-messaging-service-aipbx-chatservice">Instant Messaging Service (<code>aipbx-chat.service</code>)</h3>
+<ul>
+<li><code>LimitNOFILE=65536</code> (high concurrent WebSocket connections)</li>
+<li><code>Environment="GODEBUG=multipathtcp=0"</code></li>
+<li>Automatic restarts on failure: <code>Restart=always</code> with <code>RestartSec=3</code>.</li>
+</ul>
+<hr>
+<h2 id="6-protection-against-unattended-upgrades-needrestart">6. Protection Against Unattended Upgrades (<code>needrestart</code>)</h2>
+<p>On Debian and Ubuntu, <code>unattended-upgrades</code> periodically updates system libraries in the background. After updates, the <code>needrestart</code> utility scans running processes and restarts services that link to outdated shared libraries.</p>
+<p>In early deployments, <code>needrestart</code> restarted Asterisk automatically at 06:35 AM after a glibc update, abruptly dropping all active calls.</p>
+<p>OwnPBX shields Asterisk by placing an override in <code>/etc/needrestart/conf.d/aipbx.conf</code>:</p>
+<pre><code class="language-perl"># Managed by OwnPBX install.sh: never restart Asterisk automatically (drops calls).
+$nrconf{override_rc}{qr(^asterisk\.service$)} = 0;
+</code></pre>
+<p>Asterisk picks up updated system libraries smoothly during the administrator-controlled maintenance window or via <code>sudo aipbx-update</code>.</p>
+<hr>
+<h2 id="7-apache-php-sandbox-security-drop-in">7. Apache / PHP Sandbox &amp; Security Drop-in</h2>
+<p>Ubuntu and Debian systemd units for Apache isolate <code>/proc</code> and <code>/etc/sudoers</code>. OwnPBX deploys a drop-in unit <code>/etc/systemd/system/apache2.service.d/override.conf</code>:
+* <code>ProcSubset=all</code> &amp; <code>ProtectProc=default</code>: Allows the web portal to monitor CPU/memory statistics (<code>/proc/meminfo</code>) and Asterisk health without granting arbitrary root privileges.
+* Sandboxed path exemptions: <code>/etc/asterisk</code>, <code>/etc/postfix</code>, and <code>/etc/fail2ban/jail.d</code> are marked read-write for administrative actions applied through the root helper <code>aipbx-priv</code>.</p>
+<hr>
+<h2 id="8-verification-diagnostic-commands">8. Verification &amp; Diagnostic Commands</h2>
+<p>To verify these kernel and system optimizations on your server:</p>
+<pre><code class="language-bash"># 1. Check network and memory sysctl parameters
+sysctl net.core.rmem_max net.core.wmem_max net.core.netdev_max_backlog net.mptcp.enabled vm.swappiness
+
+# 2. Verify SIP ALG modules are NOT loaded in the kernel (should return empty)
+lsmod | grep -E 'nf_nat_sip|nf_conntrack_sip'
+
+# 3. Check Asterisk OOM protection and scheduling priorities
+systemctl show asterisk -p CPUSchedulingPolicy,CPUSchedulingPriority,OOMScoreAdjust,LimitNOFILE
+
+# 4. Check needrestart exemption
+cat /etc/needrestart/conf.d/aipbx.conf
+</code></pre>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

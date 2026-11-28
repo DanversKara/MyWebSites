@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local AI models (Plugin) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html" class="current">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="local-ai-models-plugin">Local AI models (Plugin)</h1>
+<blockquote>
+<p><strong>Plugin (<code>ai-models</code>)</strong>: Optional plugin from the official catalog. Enable it under <strong>Integration → Plugin Catalog</strong> (see <a href="plugin-development.html">Plugin system &amp; developer guide</a>).</p>
+</blockquote>
+<p><strong>AI → Local models</strong> runs AI models <strong>on the PBX itself</strong>: text and audio never leave the server,
+there is no API key and no cost per use. The first model is <strong>EMA Lightning</strong>, a Turkish
+text-to-speech model (Apache-2.0). More models (EmbeddingGemma 2 for answering machine detection
+and routing by speech) follow; see <a href="roadmap.html">Roadmap</a>, item 5.</p>
+<p>Everything is <strong>off</strong> by default. A normal install or update copies only the small service code;
+the Python runtime with ONNX Runtime (about 340 MB) is installed when the administrator asks for it.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>No GPU needed: the models run on the CPU.</li>
+<li>RAM: EMA Lightning uses about 250 MB; the service is limited to 2 GB.</li>
+<li>Disk: about 340 MB for the runtime (ONNX Runtime, CTranslate2, numpy, Vosk, the text normalisers), plus each
+  model&rsquo;s files (EMA Lightning: 34 MB).</li>
+<li>Internet access while the runtime and a model are downloaded (PyPI for the runtime, GitHub
+  for the model files). Once downloaded, nothing goes online any more.</li>
+</ul>
+<p>Measured on a 2-core Intel i7-7700 (no GPU), EMA Lightning: about 11× faster than real time
+(8× on one core), a 6.4 s IVR sentence ready in 0.55 s, model load 1.3 s. The page&rsquo;s
+<strong>speed test</strong> measures the same on your server.</p>
+<h3 id="why-onnx-runtime">Why ONNX Runtime</h3>
+<p>Versions 1.9.0–1.9.1 ran the model with PyTorch: about 1.1 GB of runtime, up to 1 GB of memory
+and 3.6–4.5× real time on the same server. The model is the same; only the format changed. Its
+ONNX export (made with <code>export/ema_to_onnx.py</code> of
+<a href="https://github.com/sewox/turkish-neural-tts">sewox/turkish-neural-tts</a>, which checks every
+graph against the PyTorch model) is published as the release
+<a href="https://github.com/mahirgul/AiPBX/releases/tag/models-ema-lightning-1"><code>models-ema-lightning-1</code></a>
+with its licence, a NOTICE with the source revision and SHA-256 sums. The service downloads it
+from there and refuses files whose checksum differs. The text handling around the model is a
+numpy port of the <code>ema-lightning</code> package (<code>ai/aipbx_ai/ema_engine.py</code>); with the same noise it
+gives the same audio as the PyTorch engine (largest difference 4·10⁻⁵).</p>
+<p>A server that had the PyTorch version: the update rebuilds the runtime without torch, and a
+model that was installed is downloaded again in the new format on the next start.</p>
+<h2 id="models">Models</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Language</th>
+<th>Engine</th>
+<th>Licence</th>
+<th>Our measurement (2 cores)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EMA Lightning</td>
+<td>Turkish</td>
+<td>EMA (ONNX)</td>
+<td>Apache-2.0</td>
+<td>11–12× real time, ~115–250 MB</td>
+</tr>
+<tr>
+<td>Piper MLS</td>
+<td>German (236 speakers)</td>
+<td>Piper</td>
+<td>CC BY 4.0 (name the source)</td>
+<td>13×, ~146 MB</td>
+</tr>
+<tr>
+<td>Piper Thorsten</td>
+<td>German, male</td>
+<td>Piper</td>
+<td>not cleared for commercial use*</td>
+<td>13×, ~122 MB</td>
+</tr>
+<tr>
+<td>Piper Kerstin</td>
+<td>German, female</td>
+<td>Piper</td>
+<td>not cleared for commercial use*</td>
+<td>16×, ~166 MB</td>
+</tr>
+<tr>
+<td>Piper Cori</td>
+<td>English (UK), female</td>
+<td>Piper</td>
+<td>public domain</td>
+<td>2× (high quality: announcements only)</td>
+</tr>
+<tr>
+<td>Kokoro Heart</td>
+<td>English (US), female</td>
+<td>Kokoro</td>
+<td>Apache-2.0</td>
+<td>1.7×, ~460 MB (shared, see below)</td>
+</tr>
+<tr>
+<td>Kokoro Michael</td>
+<td>English (US), male</td>
+<td>Kokoro</td>
+<td>Apache-2.0</td>
+<td>1.7×, shared</td>
+</tr>
+<tr>
+<td>Kokoro Emma</td>
+<td>English (UK), female</td>
+<td>Kokoro</td>
+<td>Apache-2.0</td>
+<td>1.7×, shared</td>
+</tr>
+<tr>
+<td>Kokoro George</td>
+<td>English (UK), male</td>
+<td>Kokoro</td>
+<td>Apache-2.0</td>
+<td>1.7×, shared</td>
+</tr>
+</tbody>
+</table>
+<p>* Their recordings are CC0, but the models were fine-tuned from voices whose data allows research
+use only (lessac) or no commercial use (ryan).</p>
+<p>Piper voices come from <a href="https://huggingface.co/rhasspy/piper-voices">rhasspy/piper-voices</a> at a
+pinned revision, each file checked by SHA-256. They need the <code>espeak-ng</code> program, which the runtime
+installs. Several models can run at the same time; <em>Stop</em> frees their memory and keeps the files.
+A stopped model stays stopped after a restart (<code>/var/lib/aipbx-ai/state.json</code>). Downloads stop at
+the disk limit for models, 5 GB by default (<code>AIPBX_AI_DISK_LIMIT_MB</code> in the unit).</p>
+<h3 id="kokoro">Kokoro</h3>
+<p><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> (Apache-2.0, model and voices) is the
+recommended English voice: clearly more natural than Piper. The four voices in the catalogue are
+the best-graded English ones of its
+<a href="https://huggingface.co/hexgrad/Kokoro-82M/blob/f3ff3571791e39611d31c381e3a41a3af07b4987/VOICES.md">VOICES.md</a>
+(Heart A, Emma B-, Michael C+, George C; the grades rate the training data). None of them was
+trained with CC BY audio (only the Japanese and French voices were). Kokoro also speaks Spanish,
+French, Italian, Brazilian Portuguese and Hindi (no German); the engine supports those voices,
+the catalogue has only English ones so far.</p>
+<ul>
+<li><strong>Files</strong>: the ONNX export <a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX">onnx-community/Kokoro-82M-v1.0-ONNX</a>
+  at a pinned revision, each file checked by SHA-256. All voices use the same 311 MB model
+  (<code>onnx/model.onnx</code>, fp32), which is stored once in <code>/var/lib/aipbx-ai/models/_shared/kokoro/</code>
+  and deleted with the last Kokoro voice; each voice adds 0.5 MB. The page shows the model&rsquo;s size
+  with one of the installed voices (the one whose id sorts first), so the total is right.</li>
+<li><strong>Memory</strong>: the running voices share one model in memory, about 460–650 MB however many
+  of them run.</li>
+<li><strong>Speed</strong>: about 1.7× real time on 2 cores (1.15× on one), the first sentence after about
+  1.1 s (1.5–2 s on one core): fine for announcements and prompts made in advance, slow for live
+  calls.</li>
+<li><strong>Why fp32</strong>: the export also has fp16, 8-bit and 4-bit variants. On a 2-core CPU none of the
+  working ones is faster (all 1.7–1.8×); fp16 produces invalid audio (NaN) and the 8-bit/fp16 mix
+  crashes ONNX Runtime. The quantized ones are smaller (92–305 MB, the 8-bit one uses 400 MB of
+  memory instead of 650 MB) but sound different: their log-mel distance to the fp32 output is
+  3.0–3.8 dB, as large as reading 5–10 % faster (2.9 / 3.7 dB) and about half the distance to
+  another voice (7.1 dB). With no speed to gain, the reference quality wins.</li>
+<li><strong>Pronunciation</strong>: Kokoro was trained on the phonemes of its own G2P,
+  <a href="https://github.com/hexgrad/misaki">misaki</a>, which pulls in spaCy and its language models.
+  The service uses the <code>espeak-ng</code> program instead (as Piper and kokoro-onnx do) and rewrites its
+  phonemes into Kokoro&rsquo;s the way misaki&rsquo;s own espeak fallback does. That is a known, workable
+  fallback, but English sounds a little less natural: about three words in four come out as in
+  misaki&rsquo;s lexicon; the rest are mostly unstressed vowels (ə / ɪ / ʌ), function words (&ldquo;to&rdquo;,
+  &ldquo;the&rdquo;) and syllabic endings. Spanish, French, Italian, Portuguese and Hindi use espeak-ng in
+  Kokoro itself, so nothing is lost there.</li>
+<li><strong>Numbers</strong>: amounts, times and dates are written out before espeak-ng sees them (see below).</li>
+</ul>
+<h3 id="numbers-dates-and-abbreviations-piper-and-kokoro">Numbers, dates and abbreviations (Piper and Kokoro)</h3>
+<p>espeak-ng reads written numbers badly in announcements: German &ldquo;1.234,50 Euro&rdquo; became &ldquo;eintausend
+zweihundert vierunddreißig Komma fünf null Euro&rdquo;, &ldquo;14:30 Uhr&rdquo; &ldquo;vierzehn Uhr dreißig Uhr&rdquo;, and
+&ldquo;am 3. Oktober&rdquo; ended the sentence after &ldquo;drei&rdquo;; English &ldquo;$1,234.50&rdquo; became &ldquo;dollar one thousand …
+point five zero&rdquo;. Before phonemising, the service now writes them out for <strong>German</strong> and
+<strong>English</strong> voices (<code>aipbx_ai/textnorm.py</code>, cardinal and ordinal words from
+<a href="https://github.com/savoirfairelinux/num2words">num2words</a>, LGPL-2.1, installed as a separate
+package). The language is the Piper voice&rsquo;s <code>language.code</code> (or its espeak-ng voice), and for
+Kokoro the voice prefix (<code>a</code> en-US, <code>b</code> en-GB); other languages are left as they are. EMA
+Lightning does the same for Turkish with normalizer-tr, which has no package for Linux arm64: on
+that processor EMA Lightning does not load, and the other models are not affected.</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>German voice</th>
+<th>English voice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amounts</td>
+<td>&ldquo;1.234,50 €&rdquo; → &ldquo;eintausend zweihundert vier und dreißig Euro fünfzig&rdquo;, &ldquo;0,99 €&rdquo; → &ldquo;neun und neunzig Cent&rdquo;, &ldquo;5,- €&rdquo; → &ldquo;fünf Euro&rdquo;</td>
+<td>&ldquo;$1,234.50&rdquo; → &ldquo;one thousand two hundred thirty-four dollars and fifty cents&rdquo;, &ldquo;$0.50&rdquo; → &ldquo;fifty cents&rdquo;</td>
+</tr>
+<tr>
+<td>Times</td>
+<td>&ldquo;14:30&rdquo;, &ldquo;14:30 Uhr&rdquo;, &ldquo;14.30 Uhr&rdquo; → &ldquo;vierzehn Uhr dreißig&rdquo;, &ldquo;9-17 Uhr&rdquo; → &ldquo;neun bis siebzehn Uhr&rdquo;</td>
+<td>&ldquo;14:30&rdquo; → &ldquo;fourteen thirty&rdquo;, &ldquo;9:05&rdquo; → &ldquo;nine oh five&rdquo;, &ldquo;10:00&rdquo; → &ldquo;ten o&rsquo;clock&rdquo;, &ldquo;2:30 pm&rdquo; → &ldquo;two thirty PM&rdquo;</td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>&ldquo;am 3. Oktober&rdquo; → &ldquo;am dritten Oktober&rdquo;, &ldquo;03.10.2026&rdquo; → &ldquo;dritter Oktober zweitausend sechs und zwanzig&rdquo;</td>
+<td>&ldquo;October 3rd&rdquo; → &ldquo;October third&rdquo;, &ldquo;3 October&rdquo; → &ldquo;the third of October&rdquo;, &ldquo;10/03/2026&rdquo;: en-US October 3, en-GB 10 March</td>
+</tr>
+<tr>
+<td>Ordinals</td>
+<td>&ldquo;im 1. Stock&rdquo; → &ldquo;im ersten Stock&rdquo; (before a month or a short list of nouns only)</td>
+<td>&ldquo;21st&rdquo; → &ldquo;twenty-first&rdquo;</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>&ldquo;2,5&rdquo; → &ldquo;zwei Komma fünf&rdquo;, &ldquo;-3&rdquo; → &ldquo;minus drei&rdquo;, &ldquo;50 %&rdquo; → &ldquo;fünfzig Prozent&rdquo;</td>
+<td>&ldquo;2.5&rdquo; → &ldquo;two point five&rdquo;, &ldquo;50%&rdquo; → &ldquo;fifty percent&rdquo;</td>
+</tr>
+<tr>
+<td>Phone numbers</td>
+<td>&ldquo;0212 555 12 34&rdquo; → &ldquo;null zwei eins zwei, fünf fünf fünf, eins zwei, drei vier&rdquo;</td>
+<td>&ldquo;zero two one two, …&rdquo; (&ldquo;zero&rdquo;, not &ldquo;oh&rdquo;)</td>
+</tr>
+<tr>
+<td>Codes</td>
+<td>&ldquo;AB-1234&rdquo; → &ldquo;A B eins zwei drei vier&rdquo;</td>
+<td>letters spelled, digits one by one</td>
+</tr>
+<tr>
+<td>Abbreviations</td>
+<td>z. B., d. h., ca., Nr., bzw., usw., inkl., ggf., Tel., Str., Mio., Mrd., Dr., Mo.–Fr.</td>
+<td>No. (before a number), approx., e.g., i.e., etc., Mr, Mrs, Dr, St. (Saint/Street only when clear), Mon–Fri</td>
+</tr>
+</tbody>
+</table>
+<p>Phone numbers are digit strings that start with 0 or + or have 7 or more digits, also when written
+in groups (&ldquo;0212 555 12 34&rdquo;, &ldquo;+49 30 1234567&rdquo;, &ldquo;(555) 123-4567&rdquo;); the groups are read with a short
+pause between them. German ordinals take their ending from the word before them: &ldquo;-en&rdquo; after am,
+im, vom, zum, zur, dem, den, ab, bis, seit …, &ldquo;-e&rdquo; after der/die/das, otherwise the strong ending
+by gender (&ldquo;dritter Oktober&rdquo;). German number words are spaced the way espeak-ng reads digits
+(&ldquo;vier und dreißig&rdquo;): written as one long word, espeak-ng mispronounces them. Anything a rule does
+not recognise is left for espeak-ng, and words written out are never changed.</p>
+<h3 id="speech-to-text-vosk">Speech to text (Vosk)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Language</th>
+<th>Size</th>
+<th>Licence</th>
+<th>Our measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vosk small</td>
+<td>Turkish</td>
+<td>36 MB</td>
+<td>Apache-2.0</td>
+<td>5× real time, ~120–180 MB; about 1 word in 4 wrong on 8 kHz telephone audio</td>
+</tr>
+<tr>
+<td>Vosk small</td>
+<td>German</td>
+<td>45 MB</td>
+<td>Apache-2.0</td>
+<td></td>
+</tr>
+<tr>
+<td>Vosk small</td>
+<td>English (US)</td>
+<td>40 MB</td>
+<td>Apache-2.0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The zip files come from alphacephei.com, pinned by SHA-256, and are unpacked into the model&rsquo;s folder
+(paths leaving it are refused). <code>POST /v1/stt?model=&lt;id&gt;</code> takes a WAV file (8–48 kHz, up to 60 s);
+the page&rsquo;s <em>Try: speech to text</em> panel records from the microphone (up to 15 s) or takes a WAV file.</p>
+<h3 id="speech-to-text-whisper">Speech to text (Whisper)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Language</th>
+<th>Size</th>
+<th>Licence</th>
+<th>Our measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whisper small</td>
+<td>Turkish</td>
+<td>462 MB</td>
+<td>MIT</td>
+<td>0.9 s for a 3 s request, ~630 MB; about 1 word in 13 wrong on 8 kHz telephone audio</td>
+</tr>
+<tr>
+<td>Whisper small</td>
+<td>German</td>
+<td>462 MB</td>
+<td>MIT</td>
+<td>same model (speed and memory as above)</td>
+</tr>
+<tr>
+<td>Whisper small</td>
+<td>English</td>
+<td>462 MB</td>
+<td>MIT</td>
+<td>same model</td>
+</tr>
+</tbody>
+</table>
+<p>OpenAI&rsquo;s Whisper, run by <a href="https://github.com/OpenNMT/CTranslate2">CTranslate2</a> (MIT, about 140 MB
+more in the runtime, no PyTorch) with int8 weights. The files are the CTranslate2 conversion
+<a href="https://huggingface.co/Systran/faster-whisper-small">Systran/faster-whisper-small</a> at revision
+<code>536b0662742c02347bc0e980a01041f333bce120</code>, each checked by SHA-256 (<code>config.json</code>, <code>model.bin</code>,
+<code>vocabulary.txt</code>). The model is multilingual, but every catalogue entry listens for <strong>one language</strong>
+(no detection, which goes wrong on short telephone requests): an application names the model id, so
+<em>Whisper small (Turkish)</em> always hears Turkish. Each language entry keeps its own copy of the files.
+Code: <code>ai/aipbx_ai/whisper_backend.py</code>.</p>
+<p>Whisper&rsquo;s encoder always works on a 30 s window, so even a 2 s request took 3.4 s with the small
+model on 2 cores. The service gives the encoder only the audio plus 3 s of silence: 0.9 s, with
+almost the same accuracy. On the shortened window the decoder now and then repeats its sentence;
+the output is capped to fit the audio length and repeats are removed. Silence gives an empty text
+(Whisper&rsquo;s own no-speech score), not an invented sentence.</p>
+<p><strong>Measured</strong> on the CI VM (2-core i7-7700, no GPU), 34 Turkish phrases: the 24 hotel requests of the
+voice-requests example and 10 answering-machine/person greetings, synthesised by EMA Lightning at
+8 kHz (as from a phone line), and the same with white noise at 15 dB SNR. Whisper with
+language=&rdquo;tr&rdquo;, no VAD (the clips are already cut); Vosk through the running service. <strong>All audio is
+one synthetic voice</strong>: real callers, accents and line noise will give higher error rates for every
+engine; the comparison between the engines is the useful part. Word error rate (WER) is strict:
+Whisper writes numbers as digits (&ldquo;7&rsquo;de&rdquo;, &ldquo;6.30&rdquo;), which counts as wrong. Intent = the 24 hotel
+requests through <code>intents.match()</code> with the example&rsquo;s keywords, threshold 0.5. Latency = mean / 90th
+percentile for the 16 clips of 1.9–4.7 s (mean 2.7 s); Vosk&rsquo;s includes the HTTP request to the
+service, Whisper&rsquo;s is the transcription alone. Memory = peak of a process running only that
+model.</p>
+<table>
+<thead>
+<tr>
+<th>Engine (beam)</th>
+<th>Download</th>
+<th>WER clean</th>
+<th>WER noisy</th>
+<th>Intent clean</th>
+<th>Intent noisy</th>
+<th>Latency</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vosk small tr</td>
+<td>36 MB</td>
+<td>17.1 %</td>
+<td>46.8 %</td>
+<td>17/24</td>
+<td>10/24</td>
+<td>0.51 / 0.67 s</td>
+<td>~120–180 MB</td>
+</tr>
+<tr>
+<td>Whisper tiny (5), 30 s window</td>
+<td>73 MB</td>
+<td>50.0 %</td>
+<td>65.2 %</td>
+<td>16/24</td>
+<td>11/24</td>
+<td>0.63 / 0.76 s</td>
+<td>274 MB</td>
+</tr>
+<tr>
+<td>Whisper base (5), 30 s window</td>
+<td>139 MB</td>
+<td>24.1 %</td>
+<td>43.0 %</td>
+<td>15/24</td>
+<td>10/24</td>
+<td>1.19 / 1.39 s</td>
+<td>362 MB</td>
+</tr>
+<tr>
+<td>Whisper base (5), audio + 2 s</td>
+<td>139 MB</td>
+<td>24.1 %</td>
+<td>43.7 %</td>
+<td>15/24</td>
+<td>12/24</td>
+<td>0.36 / 0.51 s</td>
+<td>307 MB</td>
+</tr>
+<tr>
+<td>Whisper small (1), 30 s window</td>
+<td>462 MB</td>
+<td>7.6 %</td>
+<td>23.4 %</td>
+<td>22/24</td>
+<td>17/24</td>
+<td>3.09 / 3.32 s</td>
+<td>811 MB</td>
+</tr>
+<tr>
+<td>Whisper small (5), 30 s window</td>
+<td>462 MB</td>
+<td>5.7 %</td>
+<td>14.6 %</td>
+<td>22/24</td>
+<td>19/24</td>
+<td>3.38 / 3.91 s</td>
+<td>812 MB</td>
+</tr>
+<tr>
+<td>Whisper small (1), audio + 2 s</td>
+<td>462 MB</td>
+<td>10.1 %</td>
+<td>20.9 %</td>
+<td>21/24</td>
+<td>17/24</td>
+<td>0.57 / 0.92 s</td>
+<td>628 MB</td>
+</tr>
+<tr>
+<td><strong>Whisper small (5), audio + 3 s</strong> (as shipped)</td>
+<td>462 MB</td>
+<td><strong>7.6 %</strong></td>
+<td><strong>17.1 %</strong></td>
+<td><strong>22/24</strong></td>
+<td><strong>20/24</strong></td>
+<td><strong>0.89 / 1.28 s</strong></td>
+<td><strong>652 MB</strong></td>
+</tr>
+<tr>
+<td>Whisper large-v3-turbo int8 (1), 30 s window</td>
+<td>777 MB</td>
+<td>4.4 %</td>
+<td>5.7 %</td>
+<td>21/24</td>
+<td>21/24</td>
+<td>16.9 / 17.3 s</td>
+<td>1.6 GB</td>
+</tr>
+<tr>
+<td>Whisper large-v3-turbo int8 (5), audio + 2 s</td>
+<td>777 MB</td>
+<td>11.4 %</td>
+<td>21.5 %</td>
+<td>21/24</td>
+<td>17/24</td>
+<td>2.34 / 3.10 s</td>
+<td>1.6 GB</td>
+</tr>
+<tr>
+<td>Whisper small, ONNX Runtime int8 (1), 30 s window</td>
+<td>357 MB</td>
+<td>8.9 %</td>
+<td>21.5 %</td>
+<td>21/24</td>
+<td>19/24</td>
+<td>5.38 / 7.14 s</td>
+<td>1.46 GB</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The two hotel requests that every Whisper size misses are not recognition errors: &ldquo;uyandırma
+  servisi istiyorum&rdquo; is matched as food (the keyword &ldquo;servis&rdquo; belongs to food), and &ldquo;Yarın sabah
+  altı buçukta arayın&rdquo; contains no wake-up keyword. 22/24 is the most these keywords allow.</li>
+<li>tiny and base are less accurate than Vosk on Turkish telephone audio and are not offered;
+  large-v3-turbo is the most accurate but takes 17 s per request and 1.6 GB, far too slow on 2 cores
+  (on the shortened window it is less accurate than small); it also turned 3 s of silence into
+  &ldquo;abone ol&rdquo;.</li>
+<li>ONNX Runtime (the sherpa-onnx int8 export, run with onnxruntime + numpy only) gave the same
+  accuracy as CTranslate2 but was 1.6× slower and needed twice the memory; CTranslate2 was chosen.
+  The faster-whisper package would have added PyAV, the Hugging Face client and tokenizers
+  (~165 MB more); the service computes the features and decodes the tokens itself in numpy.</li>
+</ul>
+<p><strong>Which one?</strong> For voice requests on a 2-core server, <em>Whisper small (Turkish)</em> is the accurate
+choice: it understood 22/24 and 20/24 requests where Vosk understood 17/24 and 10/24, and needs
+about 0.4 s more per request (estimated end of speech to reply ≈ 1.7 s instead of 1.3 s) and ~500 MB more
+memory. <em>Vosk small</em> stays the choice for servers with little memory (under ~2 GB free for the
+service) or many calls at once: Whisper keeps both cores busy for almost a second per request.</p>
+<h3 id="sentence-meaning-multilingual-e5-small">Sentence meaning (multilingual-e5-small)</h3>
+<p><em>Sentence meaning: multilingual-e5-small</em> (MIT, <a href="https://huggingface.co/intfloat/multilingual-e5-small">intfloat/multilingual-e5-small</a>,
+int8 ONNX export of Xenova, 130 MB download) turns a sentence into a vector; sentences that mean the
+same lie close together, whatever their words. Voice requests and routing by speech use it to compare
+what the caller said with the example sentences (<code>aipbx_ai/embedding.py</code>, <code>intents.py</code>).</p>
+<ul>
+<li>About 3 ms per sentence on 2 cores, ~250 MB of memory; the example sentences are computed once and
+  kept.</li>
+<li>The tokenizer (XLM-RoBERTa SentencePiece) is a few lines of Python here, so no tokenizer library is
+  needed; it gives the same ids as the Hugging Face <code>tokenizers</code> package.</li>
+<li>Measured with 40 Turkish routing requests that avoided the keywords: multilingual-e5-small 31 of 40
+  nearest correct; multilingual-e5-base (28) and gte-multilingual-base (27) were not better, only
+  slower, so only the small one is offered.</li>
+<li>How the score is decided: the mean similarity of each request&rsquo;s two closest sentences; what counts
+  is the lead of the best request over the second (<code>0.5 + 10 × (lead − 0.02)</code>), and meaning decides
+  first when it reaches <em>certainty needed</em>.</li>
+<li>It cannot tell reliably that a sentence belongs to <strong>no</strong> request; for that a cloud language model
+  is the better choice (<a href="ai-apps.html#understanding">AI applications → Understanding</a>).</li>
+</ul>
+<h3 id="adding-voices-from-the-piper-voice-list">Adding voices from the Piper voice list</h3>
+<p><em>Add a voice</em> lists every voice of <a href="https://huggingface.co/rhasspy/piper-voices">rhasspy/piper-voices</a>
+(about 180 voices in 58 languages), filtered by language and quality. Adding one pins the list&rsquo;s
+current revision, takes the model&rsquo;s SHA-256 from Hugging Face and checks the config against the
+list&rsquo;s MD5. The licence line of the voice&rsquo;s model card is shown; voices under a non-commercial
+licence, or fine-tuned from another voice, are marked as not cleared for commercial use. Added voices
+are kept in <code>/var/lib/aipbx-ai/models/&lt;id&gt;/manifest.json</code> and come back after a restart; <em>Remove</em>
+deletes them completely.</p>
+<h2 id="steps">Steps</h2>
+<ol>
+<li><strong>Install the runtime</strong> (once): creates <code>/opt/aipbx-ai/venv</code> and starts the <code>aipbx-ai</code>
+   service. Takes a few minutes; the page shows the progress.</li>
+<li><strong>Install a model</strong>: accept its licence; the model is downloaded and loaded (state
+   <em>downloading</em> → <em>loading</em> → <em>ready</em>).</li>
+<li>Use it — for example as a TTS provider (roadmap 5, step 1).</li>
+</ol>
+<p>After a reboot or a service restart every installed model is loaded again automatically.</p>
+<h2 id="files-and-paths">Files and paths</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/opt/aipbx-ai/app</code></td>
+<td>The service (<code>ai/</code> of the repository), replaced on every install/update</td>
+</tr>
+<tr>
+<td><code>/opt/aipbx-ai/venv</code></td>
+<td>Python runtime (ONNX Runtime, numpy, model packages); only <code>aipbx-ai-setup install</code> creates it</td>
+</tr>
+<tr>
+<td><code>/var/lib/aipbx-ai/models/&lt;id&gt;</code></td>
+<td>Downloaded model files</td>
+</tr>
+<tr>
+<td><code>/var/lib/aipbx-ai/runtime.json</code></td>
+<td>State of the last runtime install/remove</td>
+</tr>
+<tr>
+<td><code>/var/log/aipbx-ai-setup.log</code></td>
+<td>Output of the runtime install (pip)</td>
+</tr>
+<tr>
+<td><code>/etc/aipbx/ai.token</code></td>
+<td>Shared secret of the portal and the service (root:www-data 0640)</td>
+</tr>
+<tr>
+<td><code>/usr/local/sbin/aipbx-ai-setup</code></td>
+<td>Installs / removes the runtime (root)</td>
+</tr>
+<tr>
+<td><code>aipbx-ai.service</code></td>
+<td>The service; logs: <code>journalctl -u aipbx-ai</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><code>aipbx-ai</code> is a small Python HTTP service (standard library only) listening on
+  <strong>127.0.0.1:8790</strong>; it cannot be reached from the network. It runs as the system user
+  <code>aipbx-ai</code> (no login, home <code>/var/lib/aipbx-ai</code>) in a hardened unit: read-only system, write
+  access only to <code>/var/lib/aipbx-ai</code>, no access to home directories, <code>MemoryMax=2G</code>,
+  <code>Nice=5</code> and a lower CPU weight, so calls keep priority over AI work.</li>
+<li>Every request needs <code>Authorization: Bearer &lt;token&gt;</code> with the token of <code>/etc/aipbx/ai.token</code>
+  (compared in constant time). systemd hands the token to the service (<code>LoadCredential</code>), so the
+  <code>aipbx-ai</code> user itself cannot read the file. Requests that carry <code>X-Forwarded-For</code> or
+  <code>Forwarded</code> are refused. The token is created once by install.sh and never rotated by an update.</li>
+<li>The portal (www-data) installs and removes the runtime through the root helper:
+  <code>aipbx-priv ai runtime-install</code> (runs <code>aipbx-ai-setup install</code> in its own unit,
+  <code>aipbx-ai-setup.service</code>, and returns at once), <code>ai runtime-remove</code>, <code>ai runtime-status</code>,
+  <code>ai restart</code>.</li>
+<li>An update keeps the runtime. When a release needs other Python packages
+  (<code>ai/requirements.txt</code> changed), the update refreshes the runtime in the background.</li>
+<li>One synthesis runs at a time per model; up to 4 more requests wait, further ones are refused
+  (HTTP 503).</li>
+</ul>
+<h2 id="api">API</h2>
+<p>JSON unless noted. Errors are HTTP 4xx/5xx with <code>{"error": "&lt;message&gt;"}</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /v1/health</code></td>
+<td><code>{"ok":true,"version":"1","python":"3.14.4","onnxruntime":"1.30.0"\|null,"cpu":{"cores":2,"model":"..."},"ram":{"total_mb":N,"available_mb":N},"process":{"rss_mb":N,"cpu_percent":12.5}}</code> — <code>cpu_percent</code> is the service&rsquo;s use since the previous health call, 100 = one full core</td>
+</tr>
+<tr>
+<td><code>GET /v1/models</code></td>
+<td><code>{"models":[{"id":"ema-lightning","title":"EMA Lightning","kind":"tts","languages":["tr"],"license":"Apache-2.0","license_url":"...","homepage":"...","download_mb":36,"state":"absent\|downloading\|installed\|loading\|ready\|error","progress":0-100,"disk_mb":N,"error":null\|"..."}]}</code></td>
+</tr>
+<tr>
+<td><code>POST /v1/models/{id}/install</code> <code>{"accept_license":true}</code></td>
+<td><code>202 {"state":"downloading"}</code> (or the current state when already downloading, loading or ready; <code>loading</code> when the files are there). 400 without <code>accept_license: true</code></td>
+</tr>
+<tr>
+<td><code>POST /v1/models/{id}/remove</code></td>
+<td><code>{"state":"absent"}</code>; 409 while downloading or loading</td>
+</tr>
+<tr>
+<td><code>POST /v1/models/{id}/benchmark</code></td>
+<td><code>{"audio_seconds":9.52,"first_audio_ms":415,"seconds":2.108,"realtime_factor":4.52}</code> — a fixed Turkish text at 8000 Hz; 409 unless ready</td>
+</tr>
+<tr>
+<td><code>POST /v1/tts</code> <code>{"model":"ema-lightning","text":"...","speed":1.0,"sample_rate":8000}</code></td>
+<td><code>200 audio/wav</code>, 16-bit mono PCM at the requested rate</td>
+</tr>
+</tbody>
+</table>
+<p><code>/v1/tts</code> checks: <code>text</code> 1–5000 characters after trimming, <code>speed</code> 0.5–2.0 (default 1.0),
+<code>sample_rate</code> 8000, 16000, 24000 or 48000 (default 8000). Errors: 400 (invalid value), 404
+<code>unknown model</code>, 409 <code>model not ready</code>, 413 (body over 128 KB), 503 <code>too many requests waiting</code>,
+500 <code>synthesis failed</code>. A long text takes time on a CPU (5000 characters: about a minute), so a
+client should wait up to a few minutes.</p>
+<p><code>GET /v1/calls</code> lists the live AI calls and the last 50 finished ones (kept for 10 minutes), see
+<a href="#live-calls-ai-applications">Live calls</a>.</p>
+<p>Example on the server:</p>
+<pre><code class="language-bash">TOKEN=$(sudo cat /etc/aipbx/ai.token)
+curl -s -H &quot;Authorization: Bearer $TOKEN&quot; http://127.0.0.1:8790/v1/models
+curl -s -H &quot;Authorization: Bearer $TOKEN&quot; -H 'Content-Type: application/json' \
+     -d '{&quot;model&quot;:&quot;ema-lightning&quot;,&quot;text&quot;:&quot;Merhaba, hoş geldiniz.&quot;,&quot;sample_rate&quot;:8000}' \
+     -o merhaba.wav http://127.0.0.1:8790/v1/tts
+</code></pre>
+<h2 id="live-calls-ai-applications">Live calls (AI applications)</h2>
+<p>An AI application answers calls itself (roadmap 5, AI applications). The first type is
+<strong>announcement with values</strong>: the caller hears a text, rendered from a template with values from the
+dialplan and optionally from a lookup URL, then the call continues to the application&rsquo;s destination.</p>
+<p>The portal writes one context per application:</p>
+<pre><code>[aipbx-ai-app-&lt;id&gt;]
+exten =&gt; s,1,Answer()
+ same =&gt; n,Set(AI_CALL=${CURL(http://127.0.0.1:8790/v1/calls/start,app=&lt;id&gt;&amp;key=&lt;dialplan key&gt;&amp;model=&lt;model id&gt;&amp;speed=&lt;0.5-2&gt;&amp;max=&lt;n&gt;&amp;caller=${URIENCODE(${CALLERID(num)})}&amp;did=${URIENCODE(${AI_DID})}&amp;uniqueid=${UNIQUEID}&amp;text=${URIENCODE(&lt;template&gt;)}&amp;lookup=${URIENCODE(&lt;url or empty&gt;)}&amp;fallback=${URIENCODE(&lt;fallback text&gt;)})})
+ same =&gt; n,GotoIf($[&quot;${LEN(${AI_CALL})}&quot; != &quot;36&quot;]?done)
+ same =&gt; n,AudioSocket(${AI_CALL},127.0.0.1:8791)
+ same =&gt; n(done),Goto(&lt;destination&gt;)
+</code></pre>
+<ol>
+<li><strong><code>POST /v1/calls/start</code></strong> (form-urlencoded, as <code>CURL()</code> posts it) prepares the call: it checks the
+   key, does the lookup, renders the text and synthesises it at 8 kHz. The answer is always
+   <code>200 text/plain</code>: only the call&rsquo;s UUID (36 characters), or an <strong>empty body</strong> when the call is
+   refused (the reason is in <code>journalctl -u aipbx-ai</code>): wrong key, unknown model, model not ready or
+   not a text-to-speech model, the application already has <code>max</code> live calls, more than 100 live
+   calls in all, invalid fields, the model&rsquo;s queue is full, or the synthesis failed. With an empty
+   answer the dialplan skips the AI part and goes straight to the destination.</li>
+<li><strong><code>AudioSocket()</code></strong> connects to <strong>127.0.0.1:8791</strong> (<code>AIPBX_AI_AUDIOSOCKET_PORT</code>) and sends the
+   UUID; the service plays the audio in 20 ms frames, paced in real time (at most 60 ms ahead), and
+   200 ms after the last frame sends <em>terminate</em>: <code>AudioSocket()</code> returns and the dialplan
+   continues. A prepared call that nobody connects to within 30 s expires.</li>
+</ol>
+<p><strong>Key.</strong> The dialplan cannot read <code>/etc/aipbx/ai.token</code>, so this one endpoint takes no bearer token.
+<code>key</code> is the lowercase hex HMAC-SHA256 of the bytes <code>aipbx-dialplan</code> with the token (the file&rsquo;s
+content, trimmed) as the key, compared in constant time:</p>
+<pre><code class="language-bash">printf %s aipbx-dialplan | openssl dgst -sha256 -hmac &quot;$(sudo cat /etc/aipbx/ai.token)&quot; -r | cut -d' ' -f1
+</code></pre>
+<p>Requests with <code>X-Forwarded-For</code> or <code>Forwarded</code> are refused here too; every other endpoint keeps
+the bearer token.</p>
+<p><strong>Fields.</strong> <code>app</code> 1–1000000; <code>model</code> a ready text-to-speech model; <code>speed</code> 0.5–2 (default 1); <code>max</code>
+1–50 live calls of the application (default 4); <code>text</code> 1–2000 characters (UTF-8, after URL
+decoding); <code>fallback</code> up to 2000; <code>lookup</code> an http(s) URL up to 500 characters (or empty). <code>caller</code>
+and <code>did</code> (up to 40 of <code>0-9 + * # A-Z a-z _ . -</code>) and <code>uniqueid</code> (up to 64) are informational: an
+invalid value is dropped (logged), not a reason to refuse the call.</p>
+<p><strong>Lookup.</strong> When <code>lookup</code> is set, the service GETs it with <code>caller</code>, <code>did</code> and <code>app</code> added to its
+query (other parameters are kept; no redirects, no proxy), 2 s at most, 64 KB at most. The answer
+must be a JSON object; its top-level string and number values with names of <code>A-Z a-z 0-9 _</code>
+(1–40 characters) fill the <code>{name}</code> placeholders of the text (nested objects, lists, booleans and
+null are ignored; each value is cut at 200 characters). If the lookup fails (timeout, HTTP error,
+not a JSON object) or a placeholder has no value, the <code>fallback</code> text is used when it is not empty
+(its placeholders filled from whatever values there are); otherwise the placeholders without a
+value are removed. Example: text <code>Merhaba ${CALLERID(name)}, borcunuz {amount} liradır.</code> with a
+lookup answering <code>{"amount":"1.234,50"}</code>.</p>
+<p><strong>Timing.</strong> The dialplan waits while the call is prepared: lookup (≤ 2 s) plus synthesis. EMA
+Lightning makes a 4.3 s sentence in about 0.35–0.45 s on 2 cores; a 10 s text takes about 1 s.
+One synthesis runs at a time per model, so simultaneous calls of the same model wait for each other.</p>
+<p><strong>Live view.</strong> <code>GET /v1/calls</code> (bearer token):</p>
+<pre><code class="language-json">{&quot;calls&quot;:[{&quot;uuid&quot;:&quot;9dc14e44-…&quot;,&quot;app&quot;:901,&quot;model&quot;:&quot;ema-lightning&quot;,&quot;state&quot;:&quot;prepared|playing|done&quot;,
+  &quot;started&quot;:1791616715,&quot;caller&quot;:&quot;+905321234567&quot;,&quot;did&quot;:&quot;02120000000&quot;,&quot;seconds&quot;:4.9,
+  &quot;audio_seconds&quot;:4.32,&quot;chars&quot;:41,&quot;prepare_ms&quot;:446,&quot;result&quot;:null|&quot;played&quot;|&quot;hangup&quot;|&quot;expired&quot;|&quot;error&quot;,
+  &quot;dtmf&quot;:&quot;&quot;,&quot;ended&quot;:null|1791616720}],
+ &quot;per_app&quot;:{&quot;901&quot;:1}}
+</code></pre>
+<p>Live calls come first (oldest first), then up to 50 finished calls of the last 10 minutes (newest
+first). <code>seconds</code> is the time since the call was started (until its end), <code>per_app</code> counts the live
+(prepared or playing) calls. Each call writes one journal line, e.g.
+<code>call app=901 caller=+905321234567 chars=41 audio=4.3s prepared=446ms played=4.3s in 4.52s lookup=ok dtmf=- result=played</code>.</p>
+<p><strong>AudioSocket protocol.</strong> Messages are 1 byte type, 2 bytes big-endian length, payload: <code>0x00</code>
+terminate, <code>0x01</code> UUID (16 bytes), <code>0x03</code> DTMF (one ASCII byte), <code>0x10</code> audio (16-bit
+little-endian signed linear, 8 kHz mono), <code>0xff</code> error. The specification also lists <code>0x11</code>–<code>0x18</code>
+for 12–192 kHz audio; Asterisk 22&rsquo;s <code>AudioSocket()</code> application sets the channel to 8 kHz and sends
+only <code>0x10</code> (and treats anything other than <code>0x10</code>/<code>0x00</code> from the server as an error), so the
+service sends only <code>0x10</code> and <code>0x00</code> and accepts all audio types. Audio and DTMF from the caller
+are read into the call (DTMF digits are shown in the live view); the announcement does not
+use them yet.</p>
+<p><strong>Hang-ups.</strong> When the caller hangs up during the announcement, <code>AudioSocket()</code> fails (Asterisk logs
+a warning <code>Failed to receive frame from channel …</code>) and the channel hangs up: the destination is not
+reached, only an <code>h</code> extension runs. The service ends the call with result <code>hangup</code>.</p>
+<h3 id="voice-requests-voice_requests">Voice requests (<code>voice_requests</code>)</h3>
+<p>The caller says what they want (&ldquo;could I get two more towels?&rdquo;); the service recognises it with a
+speech-to-text model, matches it to one of the application&rsquo;s <strong>intents</strong>, confirms it by voice and
+hands the intent to the dialplan. Code: <code>calls.py</code> (the call), <code>voice_requests.py</code> (configs, VAD,
+results), <code>intents.py</code> (matching).</p>
+<p><strong>Config push</strong> (bearer token). The portal pushes the application&rsquo;s config; the service keeps it in
+<code>$AIPBX_AI_DATA/apps/&lt;id&gt;.json</code> (atomic write) and loads it on start.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PUT /v1/apps/{id}</code> (id 1–1000000, JSON body ≤ 4 MB)</td>
+<td><code>200</code> the stored config with <code>"id"</code>; <code>400 {"error"}</code> when invalid</td>
+</tr>
+<tr>
+<td><code>GET /v1/apps</code></td>
+<td><code>{"apps":[{"id":902,"type":"voice_requests",…}]}</code></td>
+</tr>
+<tr>
+<td><code>GET /v1/apps/{id}</code></td>
+<td>the config, or 404</td>
+</tr>
+<tr>
+<td><code>DELETE /v1/apps/{id}</code></td>
+<td><code>{"deleted":true\|false}</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{&quot;type&quot;:&quot;voice_requests&quot;,&quot;tts_model&quot;:&quot;ema-lightning&quot;,&quot;stt_model&quot;:&quot;vosk-tr-small&quot;,&quot;speed&quot;:1.0,
+ &quot;greeting&quot;:&quot;Merhaba, nasıl yardımcı olabilirim?&quot;,&quot;retry&quot;:&quot;Anlayamadım, isteğinizi tekrar söyler misiniz?&quot;,
+ &quot;not_understood&quot;:&quot;Sizi resepsiyona aktarıyorum.&quot;,&quot;listen_seconds&quot;:7,&quot;retries&quot;:1,&quot;threshold&quot;:0.5,
+ &quot;intents&quot;:[{&quot;id&quot;:&quot;towels&quot;,&quot;name&quot;:&quot;Havlu&quot;,&quot;keywords&quot;:[&quot;havlu&quot;],&quot;examples&quot;:[&quot;İki havlu daha alabilir miyim?&quot;],
+             &quot;reply&quot;:&quot;Havlu talebiniz alındı, en kısa sürede getirilecek.&quot;}]}
+</code></pre>
+<p>Checks: <code>type</code> must be <code>voice_requests</code>; <code>tts_model</code>/<code>stt_model</code> known models of the right kind
+(they may still be downloading — calls are refused until they are ready); <code>greeting</code> required;
+<code>retry</code>, <code>not_understood</code> and each <code>reply</code> may be empty (then nothing is said); every text ≤ 1000
+characters; <code>speed</code> 0.5–2 (default 1); <code>listen_seconds</code> 2–15 whole seconds (default 7); <code>retries</code>
+0–2 (default 1); <code>threshold</code> 0–1 (default 0.5); 1–30 intents with unique ids <code>[a-z0-9_-]{1,40}</code>
+(<code>none</code> is reserved), each with ≤ 30 keywords and ≤ 30 examples and <strong>at least one keyword or
+example</strong>. Unknown fields are ignored. The prompts (greeting, retry, not_understood, replies) are
+synthesised on first use and cached until the next <code>PUT</code>/<code>DELETE</code>; the first call of a config makes
+the greeting and the rest in the background.</p>
+<p><strong>Dialplan.</strong> <code>POST /v1/calls/start</code> with <code>app</code>, <code>key</code>, <code>max</code>, <code>caller</code>, <code>did</code>, <code>uniqueid</code> and <strong>no
+<code>text</code> and no <code>model</code></strong> starts a voice_requests call when a config exists for the app (else: empty
+answer). It is refused (empty answer) when there is no config, the TTS or STT model is not ready, the
+app has <code>max</code> live calls (default 4), or the greeting cannot be made. Afterwards:</p>
+<pre><code>[aipbx-ai-app-&lt;id&gt;]
+exten =&gt; s,1,Answer()
+ same =&gt; n,Set(AI_CALL=${CURL(http://127.0.0.1:8790/v1/calls/start,app=&lt;id&gt;&amp;key=&lt;key&gt;&amp;max=&lt;n&gt;&amp;caller=${URIENCODE(${CALLERID(num)})}&amp;did=${URIENCODE(${AI_DID})}&amp;uniqueid=${UNIQUEID})})
+ same =&gt; n,GotoIf($[&quot;${LEN(${AI_CALL})}&quot; != &quot;36&quot;]?done)
+ same =&gt; n,AudioSocket(${AI_CALL},127.0.0.1:8791)
+ same =&gt; n,Set(AI_INTENT=${CURL(http://127.0.0.1:8790/v1/calls/${AI_CALL}/result?key=&lt;key&gt;)})
+ ...                       (AI_INTENT: the intent id, &quot;none&quot;, or empty)
+ same =&gt; n(done),Goto(&lt;destination&gt;)
+</code></pre>
+<p><strong>The call.</strong> greeting → listen → (if not understood and retries left: retry prompt → listen) → the
+intent&rsquo;s reply, or <code>not_understood</code> → the result is saved → <em>terminate</em>, so the result is there as
+soon as <code>AudioSocket()</code> returns. There is no barge-in: what the caller says while a prompt plays is
+ignored. Between prompts the service sends silence frames — Asterisk&rsquo;s <code>AudioSocket()</code> hangs up
+after 2 s without a message from the server.</p>
+<p><strong>Listening</strong> (energy VAD on 20 ms frames, <code>voice_requests.Listener</code>): the first 300 ms set the noise
+floor (mean RMS of the quieter half of the frames, 20–800); before speech the floor follows the
+quiet frames (quickly down, slowly up). Speech level is RMS ≥ max(3 × floor, 250) (≈ +10 dB over the
+noise, ≥ −42 dBFS); 3 frames in a row (60 ms) start the utterance (300 ms before it are kept); 800
+ms below speech level end it (300 ms after the last loud frame are kept); <code>listen_seconds</code> after
+the start of listening cut it. Nothing at speech level within 4 s (or <code>listen_seconds</code>, if shorter)
+is silence. A DTMF digit ends listening (the digits are stored in <code>dtmf</code>; speech heard before it is
+still transcribed). When Asterisk sends no frames for more than 200 ms (a channel without audio)
+the missing time counts as silence. The utterance goes to the STT model as an 8 kHz WAV in a
+thread of its own while the socket keeps being read and fed.</p>
+<p><strong>Matching</strong> (<code>intents.match(transcript, intents, threshold)</code>, pure Python):</p>
+<ul>
+<li>Text is lower-cased the Turkish way (İ→i, I→ı), diacritics are folded (ç c, ğ g, ı i, ö o, ş s,
+  ü u, ä a, ß ss), punctuation removed; so keywords may be typed with or without Turkish letters.</li>
+<li>A keyword hits a word that starts with it (&ldquo;temiz&rdquo; → &ldquo;temizliği&rdquo;); weaker <em>stem hits</em> (×0.85): a
+  final p/ç/t/k/g softened to b/c/d/ğ (&ldquo;hesap&rdquo; → &ldquo;hesabımı&rdquo;, &ldquo;yemek&rdquo; → &ldquo;yemeğine&rdquo;), and keywords
+  of ≥ 8 letters may differ in their last 4 (&ldquo;açılmıyor&rdquo; → &ldquo;açılmayan&rdquo;). Several words: a phrase.</li>
+<li>Specificity: a keyword&rsquo;s weight is divided by the number of intents having the same keyword stem;
+  and when hits of two different intents are adjacent words, the first is a modifier and dropped
+  (noun phrases are head-final: &ldquo;temiz havlu&rdquo; is towels, not cleaning).</li>
+<li>keyword score = min(1, 0.7 × best weight + 0.1 × the other hits&rsquo; weights) (0.7 for one keyword,
+  +0.1 per further keyword); similarity = best cosine of TF-IDF vectors of character 3/4-grams
+  between the transcript and the intent&rsquo;s examples; <strong>score = max(keyword score, 0.6 × similarity)</strong>.</li>
+<li>The best intent wins unless its score &lt; <code>threshold</code>, or both best and second are &gt; 0 and differ by
+  less than 0.1: then the attempt is not understood.</li>
+</ul>
+<p>Similarity alone stays below 0.6 (paraphrases score about 0.2–0.4), so with the default threshold
+0.5 keywords decide and examples only help with a threshold of about 0.3. On 24 Turkish hotel
+requests as Vosk wrote them from telephone audio, keywords alone got 20 right (the other 4: the
+request word was misrecognised or never said — &ldquo;aldım getirebilir misiniz&rdquo; for &ldquo;havlu getirebilir
+misiniz&rdquo; — they end as <code>none</code>, never as a wrong intent); with examples and threshold 0.3: 23.</p>
+<p><strong>Results</strong> (kept 24 hours: memory and <code>$AIPBX_AI_DATA/calls/&lt;uuid&gt;.json</code>, the caller&rsquo;s last
+utterance as <code>&lt;uuid&gt;.wav</code>; a cleanup runs every 5 minutes):</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Auth</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /v1/calls/{uuid}/result?key=&lt;dialplan key&gt;</code></td>
+<td>dialplan key</td>
+<td><code>200 text/plain</code>: the intent id, <code>none</code> (not understood, silence, hang-up), or empty (unknown call, wrong key)</td>
+</tr>
+<tr>
+<td><code>GET /v1/calls/{uuid}</code></td>
+<td>bearer token or <code>?key=&lt;dialplan key&gt;</code></td>
+<td>the result JSON, 404 unknown</td>
+</tr>
+<tr>
+<td><code>GET /v1/calls/{uuid}/audio</code></td>
+<td>bearer token or <code>?key=</code></td>
+<td><code>audio/wav</code> (8 kHz mono), 404 when there is none</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>?key=</code> alternative is for the portal&rsquo;s script that the dialplan starts as the <code>asterisk</code> user
+(which cannot read the token); a request with an <code>Authorization</code> header is checked as bearer only.
+Requests with <code>X-Forwarded-For</code>/<code>Forwarded</code> are refused (<code>/result</code> answers empty).</p>
+<pre><code class="language-json">{&quot;uuid&quot;:&quot;a7fc3dcd-…&quot;,&quot;type&quot;:&quot;voice_requests&quot;,&quot;app&quot;:902,&quot;caller&quot;:&quot;101&quot;,&quot;did&quot;:&quot;&quot;,&quot;uniqueid&quot;:&quot;1760…&quot;,
+ &quot;started&quot;:1791616715,&quot;ended&quot;:1791616726,&quot;intent&quot;:&quot;towels&quot;,&quot;intent_name&quot;:&quot;Havlu&quot;,&quot;score&quot;:0.7,
+ &quot;transcripts&quot;:[&quot;odaya iki havlu daha gönderir misiniz&quot;],&quot;dtmf&quot;:&quot;&quot;,
+ &quot;result&quot;:&quot;matched|not_understood|silence|hangup&quot;,&quot;audio&quot;:true,
+ &quot;attempts&quot;:[{&quot;reason&quot;:&quot;speech|timeout|silence|dtmf&quot;,&quot;transcript&quot;:&quot;…&quot;,&quot;intent&quot;:&quot;towels&quot;,&quot;score&quot;:0.7,
+   &quot;second&quot;:0.0,&quot;scores&quot;:{&quot;towels&quot;:0.7,…},&quot;dtmf&quot;:&quot;&quot;,&quot;listened_seconds&quot;:3.69,&quot;speech_seconds&quot;:2.52,&quot;stt_ms&quot;:434}],
+ &quot;timings&quot;:{&quot;speech_end_to_reply_ms&quot;:1259}}
+</code></pre>
+<p><code>GET /v1/calls</code> shows voice_requests calls with <code>"type":"voice_requests"</code>, <code>intent</code> and <code>transcript</code>
+(the last non-empty transcript); each call also writes a journal line with result, intent and score.</p>
+<p><strong>Measured</strong> on the CI VM (2 cores, Asterisk 22, EMA Lightning + vosk-tr-small, the caller&rsquo;s
+phrases synthesised by EMA Lightning and played into the call): &ldquo;Odaya iki havlu daha gönderir
+misiniz?&rdquo; → <code>odaya iki havlu daha gönderir misiniz</code> → towels 0.7; &ldquo;Odadaki klima çalışmıyor.&rdquo; →
+fault 0.7; &ldquo;Hesabımı kapatmak istiyorum, çıkış yapacağım.&rdquo; → checkout 0.785; &ldquo;Yarın sabah yedide
+beni uyandırır mısınız?&rdquo; → <code>… uyandır musunuz</code> → wakeup 0.8; a silent caller → retry →
+not_understood → <code>none</code>. From the end of speech to the start of the reply: 1.25–1.43 s (0.8 s of
+it is the VAD&rsquo;s end-of-speech wait, 0.42–0.58 s the transcription).</p>
+<h2 id="removing">Removing</h2>
+<ul>
+<li>One model: <em>Remove</em> on the page (<code>POST /v1/models/{id}/remove</code>) unloads it and deletes its files.</li>
+<li>Everything: <em>Remove runtime</em> on the page, or <code>sudo aipbx-ai-setup remove</code>. Stops and disables
+  the service and deletes <code>/opt/aipbx-ai/venv</code> and every downloaded model (<code>/var/lib/aipbx-ai/models</code>, and the <code>hf</code> and
+  <code>cache</code> folders of 1.9.0–1.9.1). The service code, the unit, the <code>aipbx-ai</code> user and the token stay, so the
+  runtime can be installed again at any time.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>Runtime install failed</strong>: see <code>/var/log/aipbx-ai-setup.log</code>; <code>sudo aipbx-ai-setup status</code>
+  shows the step that failed. Installing again resumes.</li>
+<li><strong>Model in state <em>error</em></strong>: the message is shown on the page; <code>journalctl -u aipbx-ai</code> has the
+  details. <em>Install</em> again retries (the files are not downloaded twice).</li>
+<li><strong>Service does not start</strong>: <code>systemctl status aipbx-ai</code>, <code>journalctl -u aipbx-ai</code>. It needs
+  <code>/etc/aipbx/ai.token</code>; <code>sudo bash install.sh --upgrade</code> (or <code>aipbx-update</code>) recreates a
+  missing token.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

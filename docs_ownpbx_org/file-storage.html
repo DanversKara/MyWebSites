@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File storage — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html" class="current">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="file-storage">File storage</h1>
+<p><strong>System → File storage</strong> (admin only) decides where the chat service keeps chat files: message
+attachments, their thumbnails and group pictures.</p>
+<table>
+<thead>
+<tr>
+<th>Storage</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local disk</strong> (default)</td>
+<td><code>/var/lib/aipbx/chat_files</code> on the PBX (<code>CHAT_UPLOAD_DIR</code> in <code>/etc/ai-pbx.env</code>)</td>
+</tr>
+<tr>
+<td><strong>S3-compatible storage</strong></td>
+<td>a bucket at AWS S3, MinIO, Wasabi, Backblaze B2, Cloudflare R2 or any other S3-compatible service</td>
+</tr>
+</tbody>
+</table>
+<p>With a bucket, large files stay off the PBX&rsquo;s disk and out of its backups.</p>
+<p><strong>Call recordings</strong> and <strong>faxes</strong> can go into the same bucket: tick <em>Call recordings in the bucket
+too</em> (see <a href="recordings.html#in-an-s3-bucket">Call recordings</a>) and/or <em>Faxes in the bucket too</em> (below).
+<strong>Heard voicemail</strong> can be archived there too (below).</p>
+<h3 id="faxes-in-the-bucket">Faxes in the bucket</h3>
+<p>The PDF and TIFF of received and sent faxes move to the bucket <strong>an hour after the fax finished</strong>
+(<code>/usr/local/bin/fax_to_bucket.php</code>, every 5 minutes, 200 files per run), so the e-mail with the PDF
+and a quick <em>Send again</em> still use the local files. A file that a pending fax still uses (a fax sent
+again reuses the same TIFF) waits until that fax has finished too.</p>
+<ul>
+<li>Viewing and downloading work as before, with the same access rules; the files come through the PBX.</li>
+<li><em>Send again</em> on a fax whose files are in the bucket brings the TIFF back to the disk first.</li>
+<li>Deleting a fax, and the retention period (<em>System → Fax Mail → Fax Archive Retention Period</em>), delete the files in
+  the bucket too.</li>
+<li>When the bucket cannot be reached, the files stay on the disk and move on a later run.</li>
+</ul>
+<h3 id="voicemail-archive">Voicemail archive</h3>
+<p><em>Archive heard voicemail older than (days)</em> (0 = never): once an hour, messages that were already
+listened to (the mailbox&rsquo;s <em>Old</em> folder) and are older than that move to the bucket
+(<code>/usr/local/bin/voicemail_to_bucket.php</code>) and leave Asterisk&rsquo;s spool. <strong>New messages are never
+moved</strong>, so the voicemail lamp and listening from a desk phone stay as they are.</p>
+<p>Archived messages are listed as <em>Archive</em> under <em>My Phone → Voicemail</em> and in the mobile apps,
+where they can be played, downloaded and deleted; a desk phone (*97) no longer offers them. A
+mailbox that Asterisk changed in the last two minutes (someone listening) waits for the next run.</p>
+<h2 id="access-stays-the-same">Access stays the same</h2>
+<p>Files are always downloaded through the chat service (<code>/chat/media/…</code>), which checks that the
+person is a participant of a chat that contains the file. The bucket is never shown to browsers or
+apps, so it can, and should, stay <strong>private</strong>: no public access and no bucket policy for anonymous
+reads.</p>
+<h2 id="setting-up-a-bucket">Setting up a bucket</h2>
+<ol>
+<li>Create a bucket at your provider, plus a key that may only use that bucket. It needs
+   <code>s3:PutObject</code>, <code>s3:GetObject</code> and <code>s3:DeleteObject</code> on the bucket&rsquo;s objects. For example, on AWS:</li>
+</ol>
+<p><code>json
+   {
+     "Version": "2012-10-17",
+     "Statement": [{
+       "Effect": "Allow",
+       "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+       "Resource": "arn:aws:s3:::aipbx-chat/*"
+     }]
+   }</code></p>
+<ol start="2">
+<li>On <strong>System → File storage</strong> choose <em>S3-compatible storage</em> and fill in:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endpoint URL</td>
+<td>empty for AWS S3; otherwise the provider&rsquo;s S3 address, e.g. <code>https://s3.eu-central-003.backblazeb2.com</code>, <code>https://s3.wasabisys.com</code>, <code>https://&lt;account&gt;.r2.cloudflarestorage.com</code> or <code>https://minio.example.com:9000</code></td>
+</tr>
+<tr>
+<td>Region</td>
+<td>the bucket&rsquo;s region, e.g. <code>eu-central-1</code> (<code>auto</code> for Cloudflare R2; any value for MinIO, usually <code>us-east-1</code>)</td>
+</tr>
+<tr>
+<td>Bucket</td>
+<td>the bucket&rsquo;s name</td>
+</tr>
+<tr>
+<td>Folder in the bucket</td>
+<td>optional; lets several PBXs share one bucket (<code>pbx1</code>, <code>pbx2</code> …)</td>
+</tr>
+<tr>
+<td>Access key / Secret key</td>
+<td>the key from step 1</td>
+</tr>
+<tr>
+<td>Path-style addresses</td>
+<td>on for MinIO and most self-hosted servers, off for AWS S3</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li><em>Test connection</em> writes a small file, reads it back and deletes it, and shows the provider&rsquo;s
+   error when something is wrong (for example <code>AccessDenied</code> or <code>NoSuchBucket</code>). <em>Save</em> runs the
+   same test first, so the PBX never switches to a bucket it cannot write to.</li>
+</ol>
+<p>The secret key is <strong>encrypted</strong> in the database with the same key as the <a href="cloud-tts.html">Cloud TTS</a>
+credentials (<code>AIPBX_SETTINGS_KEY</code> or <code>/var/lib/aipbx/settings.key</code>) and is never sent back to the
+browser. Leave the field empty to keep the stored secret.</p>
+<p>The chat service picks up a change within about ten seconds; no restart is needed.</p>
+<h2 id="files-from-before-the-switch">Files from before the switch</h2>
+<p>Files that were on the local disk before the switch are still served from there. Once S3 is in
+use, the page shows how many files are left on the disk, and <strong>Move files to the bucket</strong> moves
+them in the background. Each file is removed from the disk only after the bucket holds it with the
+same size. A file that fails stays on the disk, the page shows the last error, and the move can be
+run again.</p>
+<p>Switching back to the local disk is possible at any time: new files are written to the disk again,
+and files already in the bucket stay readable as long as the bucket settings are kept.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>&ldquo;the chat service did not answer&rdquo;</strong>: check <code>systemctl status aipbx-chat</code> and
+  <code>journalctl -u aipbx-chat</code>.</li>
+<li><strong>Uploads fail after saving</strong>: the key may have lost its rights; <em>Test connection</em> shows the
+  provider&rsquo;s answer. The chat service&rsquo;s log names the failing file.</li>
+<li><strong><code>SignatureDoesNotMatch</code></strong>: usually a wrong secret key or region.</li>
+<li><strong>TLS errors with a bucket name that contains dots</strong>: turn on <em>Path-style addresses</em>.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto dialer & AMD campaigns (Plugin) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html" class="current">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="auto-dialer-amd-campaigns-plugin">Auto dialer &amp; AMD campaigns (Plugin)</h1>
+<blockquote>
+<p>🔌 <strong>Plugin (<code>auto-dialer</code>)</strong>: Community plugin (OwnPBX 1.72.12+) from the community catalog. Install and enable it under <strong>Integration → Plugin Catalog</strong> (see <a href="plugin-development.html">Plugin system &amp; developer guide</a>).</p>
+</blockquote>
+<p><strong>Integration → Auto Dialer &amp; AMD Campaigns</strong> (<code>/plugins/auto-dialer</code>) runs automated outbound calling campaigns with Asterisk <strong>Answering Machine Detection (<code>AMD()</code>)</strong>, queue free-agent pacing, optional voicemail audio drop, and real-time call result tracking.</p>
+<hr>
+<h2 id="database-tables-plg_-sandbox">🗄️ Database Tables (<code>plg_</code> Sandbox)</h2>
+<p>When the <code>auto-dialer</code> plugin is enabled, <code>PluginManager</code> automatically applies <a href="https://github.com/DanversKara/plugins.OwnPBX.org/blob/main/plugins/community/auto-dialer/schema.sql"><code>plugins/auto-dialer/schema.sql</code></a> and creates two isolated <code>plg_*</code> tables:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📋 <code>plg_autodial_campaigns</code></td>
+<td>Campaign configuration (name, status, caller ID, max concurrency, queue free-agent pacing flag, retry count/interval, AMD on/off, machine action <code>hangup</code> or <code>play_sound</code>, target destination type &amp; ID)</td>
+</tr>
+<tr>
+<td>📞 <code>plg_autodial_numbers</code></td>
+<td>Phone numbers and per-call results (<code>status</code>, <code>attempts</code>, <code>call_result</code>, <code>amd_status</code> [<code>HUMAN</code>/<code>MACHINE</code>/<code>NOTSURE</code>/<code>BYPASSED</code>], <code>amd_cause</code>, <code>duration</code>, <code>uniqueid</code>, <code>last_attempt_at</code>, <code>next_attempt_at</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Disabling the plugin keeps both tables and their campaign history intact; uninstalling the plugin drops its <code>plg_*</code> tables.</p>
+<hr>
+<h2 id="global-per-campaign-amd-settings">🎛️ Global &amp; Per-Campaign AMD Settings</h2>
+<ol>
+<li>⚙️ <strong>Global AMD Timings (<code>System → PBX Settings → AMD</code>):</strong>
+   - Configures the 8 parameters passed to Asterisk&rsquo;s <code>AMD(initial_silence,greeting,after_greeting_silence,total_analysis_time,min_word_length,between_words_silence,maximum_number_of_words,silence_threshold)</code> application (defaults: <code>2500,1500,800,5000,100,50,2,256</code>).</li>
+<li>🤖 <strong>Per-Campaign AMD Toggle &amp; Machine Behavior:</strong>
+   - Each campaign can enable or disable AMD independently.
+   - 🧑 When <code>AMDSTATUS</code> is <strong><code>HUMAN</code></strong> (or <code>NOTSURE</code>), the call is transferred to the campaign&rsquo;s chosen destination (<strong>Call Queue</strong>, <strong>IVR</strong>, <strong>Extension</strong>, <strong>Ring Group</strong>, <strong>Announcement</strong>, or <strong>AI Application</strong>).
+   - 📼 When <code>AMDSTATUS</code> is <strong><code>MACHINE</code></strong>, the campaign either:<ul>
+<li>📴 <strong>Hangs up immediately (<code>hangup</code>)</strong>, or</li>
+<li>🔊 <strong>Waits for the voicemail beep (<code>WaitForSilence</code>) and plays a selected custom sound (<code>play_sound</code>)</strong> before hanging up.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="queue-free-agent-pacing">👥 Queue Free-Agent Pacing</h2>
+<p>When a campaign&rsquo;s target destination is a <strong>Call Queue (<code>queue</code>)</strong> and <strong>Queue Free-Agent Pacing</strong> is checked:
+- 🔍 Before originating new calls, the worker inspects <code>queue show &lt;queue_name&gt;</code> in Asterisk.
+- 🧮 It counts logged-in, unpaused, idle (<code>Not in use</code>) agents and subtracts any callers already waiting in that queue.
+- 🛡️ Concurrency is automatically capped to the number of free agents so customers are never called when no agent is available to talk to them.</p>
+<h2 id="active-calls-and-callback-correlation">Active calls and callback correlation</h2>
+<p>Answered calls retain their concurrency slot until hangup; they use the <code>answered</code> status while the
+conversation is active. The generated outbound leg installs a hangup handler so routing into another
+context does not lose the completion callback. Callbacks carry the attempt number from the generated
+Local channel and are ignored when it differs from the current attempt. Failure updates also check
+the current status and attempt before rescheduling a number.</p>
+<p>After updating, apply the PBX configuration before starting campaigns so the dialplan supplies the new
+callback parameter. Older callbacks without an attempt number are ignored. Recovery checks live Local
+channels before releasing a stale slot and retains slots when the Asterisk CLI cannot be queried.</p>
+<h2 id="moving-from-the-bundled-version">Moving from the bundled version</h2>
+<p>Existing bundled installations move to <code>/var/lib/aipbx/plugins/auto-dialer</code> during the next core
+upgrade, using an offline package. The migration preserves campaign and number tables, settings,
+API tokens and enabled/worker flags. It does not reset campaigns or place calls itself. The installer
+stops the event/campaign worker before migration and restarts it after configuration generation.
+New installations install the plugin from the community catalog. Disabling preserves campaign data;
+uninstalling drops the plugin tables. Later updates come from the plugin catalog.</p>
+<p>Callback authentication requires exact loopback origin and per-installation HTTP Basic credentials. Apply configuration before starting campaigns after upgrading. The installer performs file migration as <code>www-data</code>, avoiding privileged writes into plugin-controlled directories.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

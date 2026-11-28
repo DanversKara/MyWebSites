@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk phones (provisioning) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html" class="current">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="desk-phones-provisioning">Desk phones (provisioning)</h1>
+<p><strong>Provisioning → Phones</strong> sets up SIP desk phones without typing anything on them: the phone fetches its
+configuration over HTTPS from OwnPBX and registers with the right extension, keys and settings.
+Supported: <strong>Yealink</strong>, <strong>Grandstream</strong>, <strong>Fanvil</strong>, <strong>Snom</strong> (including the D865), <strong>Cisco SPA</strong>, <strong>Poly</strong> and <strong>NEC</strong> DT700/DT800 (models listed
+on the page).
+Cisco&rsquo;s enterprise <strong>7900/8800 series</strong> (CallManager firmware) are supported too, but they need firmware, an
+Asterisk patch and a folder of shared files that OwnPBX cannot ship: see <a href="cisco-callmanager.html">Cisco 7900 / 8800 series</a>.
+A 7900 that is still running SCCP firmware is switched to Cisco&rsquo;s SIP load as part of provisioning — name the
+load for each model on the settings tab, and restart the phone once so it reads its file.</p>
+<p>The page is admin-only, like <em>Users</em> and <em>Firewall</em>: the provisioning URLs it shows hand out the
+SIP password of the extension.</p>
+<h2 id="adding-phones">Adding phones</h2>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One phone</td>
+<td><strong>+</strong> → MAC address (any format: <code>00:15:65:AA:BB:CC</code>, <code>001565aabbcc</code>), model, extension</td>
+</tr>
+<tr>
+<td>Many phones</td>
+<td><strong>CSV import</strong>: one phone per line, <code>mac,model,extension</code> (<code>;</code> or tab also work, a header line is skipped). Model is the name on the page (<code>Yealink T46U</code>), its short name (<code>T46U</code>) or its key (<code>yealink-t46u</code>). A known MAC is updated.</td>
+</tr>
+<tr>
+<td>Waiting phones</td>
+<td>A phone that asked by MAC address but is not known yet (see <em>Zero touch</em> below) is listed under <strong>Waiting phones</strong> with its MAC, vendor, IP and User-Agent; pick a model and an extension and press ✓.</td>
+</tr>
+<tr>
+<td>Found on the network</td>
+<td>The discovery engine (<em>Phones found on the network</em>, below) records phones it sees on the network without asking anybody; press ✓, ignore them, or let an extension pool provision them.</td>
+</tr>
+</tbody>
+</table>
+<p>Each phone gets:</p>
+<ul>
+<li>a <strong>provisioning URL</strong> with a random token: <code>https://&lt;portal&gt;/provision/&lt;token&gt;/</code> (<em>Copy URL</em>);</li>
+<li>its own <strong>web admin password</strong> (generated, kept encrypted; the lock button shows it). It is
+  written to the phone, so the factory password stops working after the first provisioning.</li>
+</ul>
+<p><strong>New URL</strong> replaces the token; the old URL stops working at once (use it when a URL leaked).</p>
+<h2 id="phones-found-on-the-network-discovery">Phones found on the network (discovery)</h2>
+<p>A phone does not have to be typed in. The <strong>discovery engine</strong> (<code>engine/</code>, a Python module the install puts on a
+5-minute cron entry) looks at the network and records what it found under <em>Discovered on the network</em> at the
+top of the page; from there a phone is one click, or none at all.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Sends packets?</th>
+<th>What it sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OwnPBX&rsquo;s DHCP lease file</td>
+<td>no</td>
+<td>phones that took an address from OwnPBX&rsquo;s own DHCP server</td>
+</tr>
+<tr>
+<td>the ARP table</td>
+<td>no</td>
+<td>anything on the local segment that talked recently</td>
+</tr>
+<tr>
+<td>dnsmasq&rsquo;s DHCP log</td>
+<td>no</td>
+<td>phones that asked for DHCP, even after the lease file was rotated or dnsmasq restarted</td>
+</tr>
+<tr>
+<td>a bounded ARP sweep</td>
+<td><strong>yes</strong></td>
+<td>the same as the ARP table, but for every address, so an idle phone answers too</td>
+</tr>
+</tbody>
+</table>
+<p>Only a MAC whose prefix is a desk-phone vendor (<code>PhoneModels::OUI</code>) counts: laptops, printers, access points and
+the PBX itself are filtered out, and anything unrecognised is not even recorded. The sweep is off by default
+(it is the only source that puts traffic on the wire) and bounded to 1024 addresses per network, two networks
+and about 30 seconds per run; the rest of a network is left for the next run.</p>
+<p><strong>What happens to a discovered phone:</strong></p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>How it gets there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>the engine saw it. On the page: ✓ <em>Provision this phone</em> (pick the model and an extension), or ✗ <em>Ignore</em>.</td>
+</tr>
+<tr>
+<td><strong>Ignored</strong></td>
+<td>an administrator said no. It stays on the page, and the automatic step never touches it again.</td>
+</tr>
+<tr>
+<td><strong>Provisioned</strong></td>
+<td>a phone exists for that MAC. It is shown as a phone that is on the network.</td>
+</tr>
+<tr>
+<td><strong>Was a phone, now deleted</strong></td>
+<td>the phone was deleted. Nothing re-creates it on its own; ✓ provisions it again if you mean it.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Automatic provisioning</strong> happens only when you ask for it, in <em>Provisioning → Phones → Discovery</em>:</p>
+<ul>
+<li><strong>Extension pool</strong> (e.g. <code>5000-5099</code>): a discovered phone takes the next extension in the pool that is an
+  active SIP user without a phone yet. Empty: every phone is only recorded, and you press ✓ yourself.</li>
+<li><strong>Model per vendor</strong> (e.g. <code>yealink=yealink-t46u</code>): the MAC tells us who made the phone, never which model it
+  is, so a vendor without a line here is never provisioned automatically.</li>
+</ul>
+<p>A MAC that is already a phone is <strong>never</strong> provisioned again — not by the automatic step, and not by ✓, which
+refuses and says so. Only a phone seen in the last 24 hours is taken automatically, at most 25 per run, and the
+whole path goes through the same code as the +, the CSV import and the waiting list, so tokens, admin passwords,
+vendor templates and the TFTP export all keep working the same way.</p>
+<p>On a shell: <code>php web/bin/aipbx_phone_discovery.php status</code> shows what the engine saw and what the settings would
+do about it (read-only), and <code>python3 -m aipbx_engine check</code> (as <code>www-data</code>) verifies the engine could run.</p>
+<h2 id="pointing-a-phone-at-ownpbx">Pointing a phone at OwnPBX</h2>
+<p><strong>Per-phone URL (works everywhere).</strong> Enter the copied URL as the provisioning / auto-provision
+server in the phone&rsquo;s web interface:</p>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yealink</td>
+<td><em>Settings → Auto Provision → Server URL</em></td>
+</tr>
+<tr>
+<td>Grandstream</td>
+<td><em>Maintenance → Upgrade and Provisioning → Config Server Path</em> (HTTPS)</td>
+</tr>
+<tr>
+<td>Fanvil</td>
+<td><em>Maintenance → Auto Provision → Server Address</em> (HTTPS)</td>
+</tr>
+<tr>
+<td>Snom</td>
+<td><em>Setup → Advanced → Update → Setting URL</em>: the copied URL</td>
+</tr>
+<tr>
+<td>Cisco SPA</td>
+<td><em>Admin login → Advanced → Voice → Provisioning → Profile Rule</em>: the copied URL</td>
+</tr>
+<tr>
+<td>Poly</td>
+<td><em>Settings → Provisioning Server</em>: server type HTTPS, the copied URL as server address</td>
+</tr>
+<tr>
+<td>NEC</td>
+<td>The phone&rsquo;s file (configuration) server setting, or DHCP option 66: the copied URL</td>
+</tr>
+<tr>
+<td>Cisco 79xx/88xx (CallManager)</td>
+<td>Not a URL: these phones ask their server for <code>SEP&lt;MAC&gt;.cnf.xml</code> by name, so they are pointed at the PBX by DHCP <strong>option 150</strong> and read the file from the TFTP folder. See <a href="cisco-callmanager.html">Cisco 7900 / 8800 series</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Files are served over both HTTP and HTTPS. <strong>Copy URL</strong> gives the provisioning address of the phone&rsquo;s region (<em>Provisioning → Regions</em>); when that is plain HTTP, an <strong>HTTPS</strong> button gives the one under the portal&rsquo;s name. HTTP on an internal address needs nothing from the phone, but the file, with its SIP password, travels unencrypted. HTTPS needs the phone to reach that name and trust its certificate.</p>
+<p>The phone then asks for its own file under that URL; OwnPBX checks that the MAC in the file name
+is the phone&rsquo;s:</p>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Per-phone file(s)</th>
+<th>Shared file (not served)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yealink</td>
+<td><code>&lt;mac&gt;.cfg</code></td>
+<td><code>y0000000000xx.cfg</code></td>
+</tr>
+<tr>
+<td>Grandstream</td>
+<td><code>cfg&lt;mac&gt;.xml</code> (or <code>cfg&lt;mac&gt;</code>)</td>
+<td><code>cfg.xml</code></td>
+</tr>
+<tr>
+<td>Fanvil</td>
+<td><code>&lt;mac&gt;.cfg</code></td>
+<td><code>f0&lt;model&gt;.cfg</code></td>
+</tr>
+<tr>
+<td>Snom</td>
+<td><code>snom&lt;model&gt;-&lt;MAC&gt;.htm</code> (plug and play) or <code>snom-&lt;mac&gt;.xml</code> (setting URL)</td>
+<td><code>snom&lt;model&gt;.htm</code></td>
+</tr>
+<tr>
+<td>Cisco SPA</td>
+<td><code>spa&lt;mac&gt;.xml</code></td>
+<td><code>spa&lt;model&gt;.cfg</code></td>
+</tr>
+<tr>
+<td>Poly</td>
+<td><code>&lt;mac&gt;.cfg</code> (master file, names the next one) and <code>phone&lt;mac&gt;.cfg</code> (settings)</td>
+<td><code>000000000000.cfg</code></td>
+</tr>
+<tr>
+<td>Cisco 79xx/88xx</td>
+<td><code>SEP&lt;MAC&gt;.cnf.xml</code></td>
+<td><code>SIPDefault.cnf.xml</code>, <code>Softkeys.xml</code>, <code>DialTemplate.xml</code></td>
+</tr>
+<tr>
+<td>NEC</td>
+<td><code>dt-&lt;mac&gt;.cfg</code> (master), <code>dt-&lt;mac&gt;-phone.cfg</code>, <code>dt-&lt;mac&gt;-local.cfg</code></td>
+<td><code>dt-000000000000.cfg</code>, <code>dt-sip.cfg</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cisco SPA phones only ask for a MAC-based name when their Profile Rule says so, so zero touch
+(below) needs the Profile Rule set once.</p>
+<p><strong>Zero touch (DHCP option 66).</strong> Fill <strong>Allowed networks</strong> in <em>Provisioning → Regions</em> with your
+phone networks (e.g. <code>192.168.10.0/24</code>) and hand out <code>https://&lt;portal&gt;/provision/</code> (or the
+<em>provisioning address</em>, below) as option 66.
+Phones inside these networks then ask for their MAC-based file directly; a known MAC gets its
+configuration, an unknown one appears under <em>Waiting phones</em>.
+OwnPBX can also be that DHCP server for a phone network or VLAN, or serve TFTP next to your own
+DHCP server: see <a href="network-services.html">Network services</a>.</p>
+<h2 id="server-addresses-networks-without-dns">Server addresses (networks without DNS)</h2>
+<p>Phone networks often have no DNS or no internet access, so a phone cannot resolve the PBX&rsquo;s name.
+<em>Provisioning → Regions</em> (the general addresses above the regions) takes IP addresses instead (empty: the domain):</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Written to / used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SIP server (registration)</strong></td>
+<td>the registrar in every vendor&rsquo;s file</td>
+</tr>
+<tr>
+<td><strong>Outbound proxy</strong></td>
+<td>the outbound proxy of the line (Yealink, Grandstream, Fanvil, Snom, Poly, Cisco SPA, NEC), same port as the SIP server; empty: none</td>
+</tr>
+<tr>
+<td><strong>Provisioning address</strong></td>
+<td>where phones fetch their files, e.g. <code>192.168.1.70</code> (no scheme: HTTP), <code>192.168.1.70:8080</code> or <code>https://pbx.example.com:8443</code>: the per-phone URLs on the page and DHCP option 66/160</td>
+</tr>
+<tr>
+<td><strong>NTP server</strong></td>
+<td>a name or an IP address (NEC: IP address only); this server&rsquo;s IP with <a href="network-services.html#ntp-server-time">NTP server</a> on under Network services</td>
+</tr>
+<tr>
+<td><strong>Syslog server</strong></td>
+<td>where phones send their log (UDP 514), an IPv4 address (NEC); this server&rsquo;s IP with <em>Syslog</em> on under Network services: read on <a href="network-services.html#syslog-phone-logs">Provisioning → Phone logs</a></td>
+</tr>
+</tbody>
+</table>
+<p>Re-provision the phones after changing them. <code>/provision/</code> is also answered over plain <strong>HTTP</strong>
+(no redirect to HTTPS), for phones that cannot do HTTPS to an IP address or do not follow a
+redirect; the allowed networks and the per-phone token still apply. With an IP over HTTPS the
+certificate does not match the address: most phones accept that, some need HTTP.</p>
+<p><strong>TFTP / FTP.</strong> For phones that read their file from TFTP or FTP (NEC), tick <em>Also write the
+phones&rsquo; files into the TFTP/FTP folder</em>: every assigned phone&rsquo;s file (<code>dt-&lt;mac&gt;.cfg</code>, <code>&lt;mac&gt;.cfg</code>,
+…) is written into the folder of <a href="network-services.html">Network services</a> and kept current — right
+after a change on this page and every 5 minutes (<code>bin/provision_tftp.php</code>, so a SIP password
+changed elsewhere follows). Files of removed phones are deleted, and all of them when the option
+is switched off. The files contain the SIP password; TFTP and FTP answer only the allowed networks.</p>
+<h2 id="provisioning-settings">Provisioning settings</h2>
+<p><strong>Provisioning settings</strong> on <em>Provisioning → Phones</em> holds what every phone gets unless its region
+sets its own (see <a href="#regions">Regions</a>): SIP transport, SRTP, codecs and their order, time zone, phone
+language, the request limit per IP, <em>Also write the phones&rsquo; files into the TFTP/FTP folder</em> and the
+Cisco firmware loads (<a href="cisco-callmanager.html">Cisco 7900 / 8800</a>). The addresses phones are given and
+the allowed networks are on <em>Provisioning → Regions</em> since 1.70.0.</p>
+<h2 id="what-is-written-to-the-phone">What is written to the phone</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIP server</td>
+<td>the <em>SIP server</em> of the phone&rsquo;s region or the general one (<em>Provisioning → Regions</em>), else the installation&rsquo;s domain (the same setting as the links in e-mails: <code>PORTAL_DOMAIN</code>, else the external domain on <em>PBX Settings</em>), never the address the phone used</td>
+</tr>
+<tr>
+<td>Outbound proxy</td>
+<td>the <em>Outbound proxy</em> of the region or the general one (empty: none)</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>UDP, TCP or TLS, from the region or <em>Provisioning settings</em>; the port is the region&rsquo;s <em>SIP port</em>, else the PBX&rsquo;s port for that protocol (<em>PBX Settings</em>, default 5060 / 5061). A region with SIP over TLS on port 443 gets TLS on 443</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>the extension number as user and authentication name, its SIP password, the user&rsquo;s name as display name</td>
+</tr>
+<tr>
+<td>SRTP</td>
+<td>off, optional or required</td>
+</tr>
+<tr>
+<td>Codecs</td>
+<td>the selected ones, in the order Opus, G.722, PCMA, PCMU, G.729. A phone without Opus uses the next one it has</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>NTP server and the offset of the chosen time zone</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>the phone&rsquo;s display language</td>
+</tr>
+<tr>
+<td>Voicemail</td>
+<td><code>*97</code> on the message key</td>
+</tr>
+<tr>
+<td>Keys</td>
+<td>the user&rsquo;s key layout (below)</td>
+</tr>
+<tr>
+<td>Admin password</td>
+<td>the phone&rsquo;s own web admin password</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Show the phone&rsquo;s file</strong> (the file icon in a phone&rsquo;s row) opens exactly what the phone downloads, one
+tab per file (Poly: the master file and the settings file), with a copy button. The SIP and admin
+passwords are hidden; users who may edit phones can show them, which is written to the audit log.
+A phone without an active user gets no file, so the button is shown only for assigned phones.</p>
+<p>Changes reach a phone at its next configuration download. <strong>Re-provision</strong> (↻) sends it a SIP
+NOTIFY through Asterisk so it reloads at once; <strong>Reboot</strong> (⏻) restarts it. Both need the phone to be
+registered.</p>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Re-provision (<code>pjsip_notify.conf</code>)</th>
+<th>Reboot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yealink</td>
+<td><code>yealink-check-cfg</code></td>
+<td><code>yealink-reboot</code></td>
+</tr>
+<tr>
+<td>Grandstream</td>
+<td><code>grandstream-check-cfg</code></td>
+<td>— (restarts after re-provisioning anyway)</td>
+</tr>
+<tr>
+<td>Fanvil</td>
+<td><code>fanvil-check-cfg</code></td>
+<td><code>fanvil-reboot</code></td>
+</tr>
+<tr>
+<td>Snom</td>
+<td><code>snom-check-cfg</code></td>
+<td><code>snom-reboot</code></td>
+</tr>
+<tr>
+<td>Cisco SPA</td>
+<td><code>sipura-check-cfg</code> (<code>resync</code>)</td>
+<td><code>linksys-cold-restart</code></td>
+</tr>
+<tr>
+<td>Poly</td>
+<td><code>polycom-check-cfg</code></td>
+<td>— (restarts by itself when the new settings need it)</td>
+</tr>
+<tr>
+<td>NEC</td>
+<td><code>nec-check-sync</code> (the phone restarts and reads its file)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="key-layout">Key layout</h2>
+<p><strong>Phone keys</strong> (from the Phones page, or the ⊞ button on <em>Extensions</em>) draws the keys of the user&rsquo;s
+phone model, plus one page per expansion module where the model takes one. Each key has a type,
+a number and a label:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Number</th>
+<th>On the phone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLF</td>
+<td>extension to watch</td>
+<td>lamp shows free / ringing / busy; pressing calls, a ringing key picks up with <code>*21</code> + extension</td>
+</tr>
+<tr>
+<td>Speed dial</td>
+<td>any number</td>
+<td>calls it</td>
+</tr>
+<tr>
+<td>Call park</td>
+<td>parking slot</td>
+<td>parks / retrieves</td>
+</tr>
+<tr>
+<td>Do not disturb</td>
+<td>—</td>
+<td>toggles DND</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>—</td>
+<td>the account&rsquo;s line key (usually key 1)</td>
+</tr>
+</tbody>
+</table>
+<p>Empty keys are cleared on the phone, so a key removed on the page disappears from the phone too.
+<strong>Copy to other users</strong> gives the same layout to several users at once (&ldquo;the same 15 keys for the
+sales team&rdquo;).</p>
+<p>Limits in this first version:</p>
+<ul>
+<li><strong>Grandstream:</strong> only the first 7 multi-purpose keys are written (the P-values of later keys and
+  of the GXP2200EXT module differ by model and firmware).</li>
+<li><strong>Fanvil:</strong> expansion modules are not written yet; codecs stay at the phone&rsquo;s defaults.</li>
+<li><strong>Snom:</strong> keys are one list (<code>fkey</code> 0…): the D7 module keys follow the phone&rsquo;s own keys. Park
+  keys are <code>orbit</code> keys.</li>
+<li><strong>Cisco SPA:</strong> line keys use <em>Extended Function</em> (<code>fnc=blf+sd+cp</code>, <code>sd</code>, <code>prk</code>, <code>dnd</code>), SPA500S
+  keys <code>Unit_&lt;n&gt;_Key_&lt;k&gt;</code>. Three preferred codecs at most; Opus is not offered.</li>
+<li><strong>Poly:</strong> keys use line key reassignment; BLF keys watch the number, speed dial and park keys
+  are <em>automata</em> entries of the same list (they dial without a lamp). Expansion module keys follow
+  the phone&rsquo;s own keys.</li>
+<li><strong>NEC:</strong> the file follows NEC&rsquo;s data file template for DT700/DT800 group by group. The phone
+  checks every value against its schema and rejects the <strong>whole file</strong> when one is out of range
+  (syslog: <em>XmlConfig: configuration is invalid</em>, then it restarts), so OwnPBX keeps to the schema:
+  the NTP and syslog servers are written only as IP addresses (a name is left empty), the display
+  name is the extension (no spaces allowed), all six codecs get a distinct rank, the time zone is
+  whole hours with daylight saving off. The admin password is <strong>not</strong> written: the phone&rsquo;s menu
+  takes digits only, so it keeps its own (<code>6633222</code> by default). Telnet stays on. Keys are not
+  written (the phone keeps its own line key layout). The phone&rsquo;s firmware files are NEC&rsquo;s and are
+  not part of OwnPBX. Turkish is not among the phone&rsquo;s languages, English is used instead.
+  The phone reads three files: <code>dt-&lt;mac&gt;.cfg</code> is its <strong>master file</strong> (as NEC&rsquo;s
+  <code>dt-000000000000.cfg</code>) and only names the data file <code>dt-&lt;mac&gt;-phone.cfg</code>, which holds the
+  settings; a data file under the master name is not applied (the phone logs <em>data config file
+  name is unavailable</em>). Line ends are Unix (LF); the phones read them as well as NEC&rsquo;s CRLF. After
+  the data file the phone reads <code>dt-&lt;mac&gt;-local.cfg</code>, its <em>local override</em> (settings changed on the
+  phone&rsquo;s menu); OwnPBX writes it too, in the phone&rsquo;s own format with the same values, so an old
+  local file cannot override OwnPBX&rsquo;s settings and the phone does not log a missing file.
+  The local file starts with <code>&lt;VERSION Version="n"/&gt;</code>: the phone applies it only when <code>n</code> is higher
+  than the version it applied last. OwnPBX keeps <code>n</code> per phone and raises it by one whenever any of
+  the three files changes (a setting, the SIP password, the server address …); an unchanged file
+  keeps its number. Numbering starts at 3, above the version-2 files the first phones were set up
+  with. When files are copied to another file server by hand, copy all three after every change.
+  The file server (where the phone fetches <code>dt-&lt;mac&gt;.cfg</code>) cannot be set from the file: set it in
+  the phone&rsquo;s menu (FTP, user <code>NECSDT700</code>) or by DHCP.</li>
+</ul>
+<h2 id="logging-and-protection">Logging and protection</h2>
+<ul>
+<li>Every request is logged (time, MAC, file, result, IP, User-Agent) on <em>Provisioning → Phone logs</em>;
+  rows are kept 90 days. Passwords and tokens are never logged.</li>
+<li><strong>Rate limit:</strong> requests per minute per IP address (default 60); more get HTTP 429.</li>
+<li><strong>Allowed networks:</strong> when set, phones outside them get nothing, not even with a valid URL.
+  When empty, only the per-phone URLs work (from anywhere, e.g. home workers), and MAC-based file
+  names are refused.</li>
+<li>Apache&rsquo;s access log records request paths, which contain the token of a per-phone URL. Keep
+  access to the server&rsquo;s logs as restricted as access to the portal.</li>
+</ul>
+<h2 id="adding-a-vendor">Adding a vendor</h2>
+<p>The templates live in <code>web/src/services/phones/</code>: a <code>PhoneTemplate</code> subclass per vendor (file
+names, rendering, NOTIFY events), the models with their key counts in <code>PhoneModels</code>, and the
+NOTIFY sections in <code>conf/asterisk/pjsip_notify.conf</code>. Values go through <code>PhoneTemplate::clean()</code>
+(line-based files) or <code>PhoneTemplate::xml()</code> (XML), so a name or label cannot add settings.</p>
+<h2 id="regions">Regions</h2>
+<p><strong>Provisioning → Regions</strong> gives groups of phones their own addresses and settings, for example one set inside your network
+and another for phones outside it. Installations start with <strong>Internal</strong> (the default) and <strong>External</strong>. You can add
+more, rename them and delete any but the default; a region that still has phones stays until they are moved.</p>
+<p>You choose the region on each phone. A new phone starts in the default region, however it was added: the form, CSV
+import, discovery or the automatic pool.</p>
+<p>Each region can set the SIP server, SIP port, outbound proxy, address for phone files, transport, SRTP, codecs, NTP, syslog, time
+zone and language. An empty field takes the general value, so a region changes nothing until you fill it. Write <code>none</code>
+in the proxy or syslog field when these phones should use none.</p>
+<p>Some limits:</p>
+<ul>
+<li><strong>A phone has to reach the server once.</strong> It learns its first address from DHCP, plug and play or a URL you enter; the region&rsquo;s settings arrive with its file.</li>
+<li><strong>Outside phones need more than this.</strong> The server&rsquo;s NAT settings, firewall and certificate have to be right too.</li>
+<li><strong>Allowed networks stay general.</strong> To give a region its own SIP port, add a transport for it first (<em>System → Transports</em>).</li>
+<li><strong>TCP is written for Yealink, Grandstream, Fanvil, Snom, Cisco SPA and Poly.</strong> NEC and Cisco CallManager phones stay on UDP when TCP is chosen, as their values for it are not confirmed.</li>
+</ul>
+<h3 id="sip-over-tls-on-port-443">SIP over TLS on port 443</h3>
+<p>Some networks let TLS out only on 443. Tick <strong>SIP over TLS on port 443</strong> on the region of those phones: they get TLS and port 443, and nginx on 443 hands their connections to Asterisk&rsquo;s TLS transport instead of the portal or the TURN server. nginx cannot read inside TLS, so it tells a phone from a browser in one of two ways:</p>
+<ul>
+<li><strong>By the region&rsquo;s own name (best).</strong> Give the region a SIP server name of its own, for example <code>sip1.example.com</code> for one region and <code>sip2.example.com</code> for another, with the portal on <code>sip.example.com</code>. Each name must point to this server in DNS. A connection that names it goes to Asterisk; everything else on 443 stays as it was, so browsers and the apps keep TURN on 443 from those networks too. The phones are known by that name, so save the region and press Apply. With Let&rsquo;s Encrypt, press <strong>Renew now</strong> on the Certificates page once the name points here: one certificate then carries all the names, for phones that check it (<a href="certificates.html">Certificates</a>).</li>
+<li><strong>By address, when the region has no name of its own</strong> (empty, an IP address or the portal&rsquo;s name): list the addresses or networks of those phones, separated by commas. A TLS connection from them that asks for no web protocol goes to Asterisk. Browsers ask for none when they use TURN either, so from these addresses TURN on 443 does not work.</li>
+</ul>
+<p>Either way the phones&rsquo; calls still need their audio (RTP over UDP) to get through, and Asterisk sees them as 127.0.0.1: fail2ban does not block them and address checks do not apply.</p>
+<p>Checking it on the server:</p>
+<ul>
+<li><code>/etc/nginx/aipbx-sip443/names.conf</code> and <code>addresses.conf</code> hold the lists the regions wrote. An update writes them again from the saved regions.</li>
+<li><code>/var/log/nginx/stream.log</code>: a phone&rsquo;s connection shows <code>backend=unix:/run/aipbx-sip443.sock</code>. <code>backend=127.0.0.1:15349</code> means it went to the TURN server: the name or address is not in the lists. A registered phone keeps its connection open, so its line appears when the connection ends.</li>
+<li><code>asterisk -rx "pjsip show contacts"</code>: the phone appears with a <code>127.0.0.1</code> contact and <code>transport=TLS</code>.</li>
+</ul>
+<p>Tried on a live installation (v1.71.1): a Snom desk phone registers over 443 with a region name in another domain than the portal&rsquo;s. Calls with audio from a network that allows only 443 are not tried yet.</p>
+<h2 id="model-settings">Model settings</h2>
+<p><strong>Provisioning → Phones → Model settings</strong> adds settings to the files of every phone of one model, one <code>name = value</code> per line; <code>#</code> starts a comment. A setting OwnPBX also writes takes the value given here, whatever its case, and the file holds only that value. On Snom, <code>name.2</code> means idx 2 of a setting and <code>fkey.0</code> sets a function key. They are kept in the database, so updates keep them. Available for NEC, Yealink, Grandstream and Poly.</p>
+<p>Snom models also take Snom&rsquo;s own XML, single lines or a whole file, so you can paste from Snom&rsquo;s documentation. Attributes such as <code>perm</code> and a key&rsquo;s <code>label</code> reach the phone:</p>
+<pre><code class="language-xml">&lt;language perm=&quot;RW&quot;&gt;Deutsch&lt;/language&gt;
+&lt;fkey idx=&quot;0&quot; context=&quot;active&quot; label=&quot;Boss&quot; perm=&quot;&quot;&gt;speed 100&lt;/fkey&gt;
+</code></pre>
+<p>For example, to make NEC phones dial known numbers without waiting:</p>
+<pre><code>line.1.digitmap = [36789]xxx|1[3-9]xxx|0[2-58]xxxxxxxxx|x.T|[*]x.T|[#]x.T
+</code></pre>
+<p>Names and values go to the phone as they are, so a wrong one can stop a phone working: try a new setting on a model with one phone first where you can. Phones read them when they next fetch their configuration, usually at a restart. Delete the lines to go back to what OwnPBX writes.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

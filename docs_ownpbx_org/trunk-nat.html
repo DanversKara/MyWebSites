@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trunks behind NAT: when inbound calls stop but the trunk says "Registered" — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html" class="current">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="trunks-behind-nat-when-inbound-calls-stop-but-the-trunk-says-registered">Trunks behind NAT: when inbound calls stop but the trunk says &ldquo;Registered&rdquo;</h1>
+<p>A registering trunk behind a router fails in a way that hides itself. Outbound calls work, the
+portal shows the trunk up, Asterisk reports <strong>Registered</strong>, the keep-alive probe is answered in a
+few milliseconds — and not one call comes in. Hours later somebody places a call and inbound
+starts working again, so it looks like the PBX &ldquo;went to sleep&rdquo;.</p>
+<p>It is not the PBX. It is the port the router gives you.</p>
+<h2 id="what-actually-happens">What actually happens</h2>
+<p>The PBX sends its registration from a port on your network. The router rewrites that to a port of
+its own on the public address, and the carrier remembers <strong>the address and port it saw</strong>. Every
+inbound call is then sent there.</p>
+<p><img alt="A registering trunk behind NAT" src="img/trunk-nat.svg"></p>
+<p>When the router hands out a different outside port — the mapping was dropped, rotated, or the WAN
+reconnected — the carrier carries on sending to the old one. Nothing tells the PBX:</p>
+<table>
+<thead>
+<tr>
+<th>What you check</th>
+<th>What it says</th>
+<th>Why it is useless here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pjsip show registrations</code></td>
+<td>Registered</td>
+<td>Asterisk trusts its own registration until it expires</td>
+</tr>
+<tr>
+<td><code>pjsip show aor &lt;trunk&gt;</code></td>
+<td>Avail, 18 ms</td>
+<td>The probe makes its own path out and back</td>
+</tr>
+<tr>
+<td>Outbound calls</td>
+<td>Work</td>
+<td>They also make their own path out</td>
+</tr>
+<tr>
+<td>Firewall, fail2ban</td>
+<td>Nothing blocked</td>
+<td>The packets never reach the PBX</td>
+</tr>
+</tbody>
+</table>
+<p>Only the carrier knows, and it has no way to tell you. The gap lasts until the next registration,
+which is why a long registration period turns a momentary network event into an hour of silence.</p>
+<p>The tell-tale sign is in an inbound INVITE: the port is not 5060.</p>
+<pre><code>asterisk -rx &quot;pjsip set logger on&quot;
+# place a call to one of your numbers
+grep -m1 &quot;^INVITE sip:&quot; /var/log/asterisk/messages.log
+INVITE sip:15555550123@203.0.113.10:30306 SIP/2.0     &lt;-- a port the router picked
+</code></pre>
+<h2 id="the-fix-in-three-parts">The fix, in three parts</h2>
+<h3 id="1-keep-the-outside-port-still-the-real-fix">1. Keep the outside port still (the real fix)</h3>
+<p>Tell the router to stop rewriting the PBX&rsquo;s SIP source port. On <strong>pfSense</strong>:</p>
+<ol>
+<li><strong>Firewall → NAT → Outbound</strong>, set Mode to <strong>Hybrid Outbound NAT</strong>, Save.</li>
+<li>Add a mapping above the automatic rules: Interface <strong>WAN</strong>, Protocol <strong>UDP</strong>, Source <strong>the PBX&rsquo;s
+   address /32</strong>, Destination <strong>any</strong> (or just the carrier&rsquo;s network), and tick <strong>Static Port</strong>.</li>
+<li>Save, then <strong>Apply Changes</strong>.</li>
+<li><strong>Firewall → Advanced → Firewall Optimization Options: Conservative</strong>, so UDP states live longer.</li>
+<li>Turn off any SIP ALG or <code>siproxd</code>: rewriting SIP packets causes this same failure in other ways.</li>
+</ol>
+<p>Other routers call it <em>SIP port preservation</em>, <em>symmetric NAT off</em> or <em>consistent NAT</em>. A port
+forward of UDP 5060 to the PBX does the same job and is worth adding if you are happy to accept
+unsolicited SIP on that port; the static-port mapping alone does not expose anything, because
+replies arrive on a state the PBX itself opened.</p>
+<p>After changing this, make the carrier learn the new port at once — otherwise it keeps using the old
+one until the registration expires:</p>
+<pre><code>asterisk -rx &quot;pjsip send unregister &lt;trunk&gt;-reg&quot;
+sleep 3
+asterisk -rx &quot;pjsip send register &lt;trunk&gt;-reg&quot;
+sleep 5
+asterisk -rx &quot;pjsip show registrations&quot;
+</code></pre>
+<h3 id="2-re-register-often-the-safety-net">2. Re-register often (the safety net)</h3>
+<p>Since OwnPBX 1.75.33 a registering trunk refreshes every <strong>180 seconds</strong> instead of every hour, and
+the keep-alive probe runs every <strong>30 seconds</strong> (Trunks → <em>Authentication</em> and <em>Network &amp; NAT</em>). If
+the outside port ever does change, the carrier is corrected within minutes rather than within the
+hour. Existing trunks were moved down from an hour by a migration. There is no reason to raise it
+again: a registration is two small packets.</p>
+<h3 id="3-or-sidestep-nat-entirely">3. Or sidestep NAT entirely</h3>
+<p>A TCP or TLS trunk holds one connection open to the carrier, and inbound calls come back down that
+same connection, so a changing outside port stops mattering. Set the carrier&rsquo;s account to accept
+encrypted SIP, then set the trunk&rsquo;s transport to <strong>TLS</strong> and its port to <strong>5061</strong>. The port number
+is not what makes this safer — TLS is; 5061 is only the convention.</p>
+<h2 id="what-does-not-fix-it">What does not fix it</h2>
+<ul>
+<li><strong>Whitelisting the carrier</strong> in the firewall or fail2ban. Check first whether anything is blocked
+  (<code>fail2ban-client banned</code>); if the PBX already accepts SIP on 5060, the packets are being lost
+  before they arrive, and a whitelist changes nothing.</li>
+<li><strong>An edge proxy (Kamailio, an SBC)</strong> <em>inside</em> the same network. It is behind the same NAT. One on
+  a public VPS does fix it, by moving the carrier-facing side out of NAT altogether, but that is a
+  second server to run and secure for something a router setting solves.</li>
+<li><strong>A Cloudflare tunnel.</strong> It carries the portal, the browser phone and the mobile apps, because
+  those are HTTP and WebSocket. A SIP trunk is neither, so it leaves through the router as usual
+  and is subject to everything on this page. Seeing the apps work through the tunnel while inbound
+  trunk calls fail is expected, not a clue.</li>
+</ul>
+<h2 id="related">Related</h2>
+<ul>
+<li>🌐 <a href="trunks.html">Trunks</a> — the trunk form, identification, registration settings</li>
+<li>🎧 <a href="webrtc-nat.html">WebRTC, NAT and TURN</a> — the same subject for the browser phone and the apps</li>
+<li>🩺 <a href="health.html">Health checks</a> — the alarm that fires when a trunk stops being registered; set a
+  recipient, or it only ever appears in the portal</li>
+<li>🛠️ <a href="troubleshooting.html">Troubleshooting</a> — symptom to fix, across the whole system</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

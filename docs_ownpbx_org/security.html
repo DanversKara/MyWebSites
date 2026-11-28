@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html" class="current">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="security">Security</h1>
+<h2 id="firewall">Firewall</h2>
+<p>The installer configures <strong>firewalld</strong> (ufw is disabled) and opens the ports listed in
+<a href="INSTALL.html#34-firewall-firewalld">INSTALL.md</a>. Manage them on <strong>Security → Firewall</strong> or with <code>firewall-cmd</code>.</p>
+<ul>
+<li><strong>Common tab:</strong> the rules every network card uses. Adding, removing or turning off a rule there
+  applies to all cards. A card button closes or reopens a common rule on that one card.</li>
+<li><strong>One tab per card:</strong> only what differs on it: rules for that card alone and the common rules closed
+  on it, so you can close the web page on the internet card and keep it on the office card. <strong>Use
+  general rules</strong> takes a card back to the common rules.</li>
+<li><strong>Virtual interfaces</strong> with rules of their own (a VPN, for example) do not take the common rules:
+  their tab lists everything they open.</li>
+<li><strong>Turn off / Turn on:</strong> try a change without deleting the rule; it comes back as it was. A custom
+  rule can only be removed.</li>
+<li><strong>Source:</strong> with an address or network, only that source may use the port.</li>
+<li><strong>Nothing is locked.</strong> Before a rule goes, the page says when removing it can cut your own
+  connection, drop phones registered through that card, or leave a service unreachable from outside.
+  A firewall change does not come back by itself.</li>
+<li><strong>Opened by other pages:</strong> a new transport port (<a href="transports.html">Transports</a>) and the TFTP/FTP,
+  NTP and syslog services (<a href="network-services.html">Network services</a>) open what they need.</li>
+</ul>
+<p><strong>Recommended:</strong> SIP (5060/udp+tcp, 5061/tcp) is scanned constantly on the internet. If only your
+carrier and local phones use SIP, remove the open ports and allow the sources instead:</p>
+<pre><code class="language-bash">for src in 203.0.113.10 10.0.0.0/8; do            # carrier IP, internal networks
+  for pp in 5060/udp 5060/tcp 5061/tcp; do
+    firewall-cmd --permanent --add-rich-rule=&quot;rule family=\&quot;ipv4\&quot; source address=\&quot;$src\&quot; port port=\&quot;${pp%/*}\&quot; protocol=\&quot;${pp#*/}\&quot; accept&quot;
+  done
+done
+for pp in 5060/udp 5060/tcp 5061/tcp; do firewall-cmd --permanent --remove-port=$pp; done
+firewall-cmd --reload
+</code></pre>
+<p>The web softphone and the mobile apps connect over 443 and are not affected. RTP (10000–20000/udp) must
+stay open for carrier audio, and UDPTL (4100–4999/udp) for T.38 fax. The <strong>Firewall</strong> page shows these rules and can remove them.</p>
+<p><strong>Sign-in alerts.</strong> The lockouts and Fail2ban react to wrong passwords, so they cannot see a stolen
+password that works. For that, a user gets a mail when their account signs in from an internet network
+(same /24 or /64) it has not used in the last 90 days. An account&rsquo;s first sign-in and addresses on your own
+LAN or VPN send nothing. It needs the E-mail settings and an e-mail address on the user. Turn it off under
+<strong>Appearance → Sign-in alerts</strong>.</p>
+<p><strong>Sign-in check.</strong> The sign-in and forgotten password pages ask a simple sum. Under <strong>Appearance</strong> you can
+use Cloudflare Turnstile instead (site key and secret key from your Cloudflare account). The keys are checked
+when you save. Turnstile loads a script from Cloudflare and sends the visitor&rsquo;s IP address to it, so the
+browser needs internet access. If the server cannot reach Cloudflare, the sum comes back for ten minutes. If
+browsers cannot load Turnstile, for example on a closed network, turn it off from the server:</p>
+<pre><code class="language-bash">sudo mysql asterisk -e &quot;UPDATE sys_settings SET setting_value='math' WHERE setting_key='login_captcha_provider'&quot;
+</code></pre>
+<p>Asterisk&rsquo;s own TLS WebSocket (8089) listens on loopback only: browsers and the mobile apps use 443
+<code>/ws</code>, which goes through the nginx/Apache edge. Earlier versions opened 8089 publicly; installing or
+updating closes it.</p>
+<p><strong>SSH</strong> is left as the operating system configured it. If root can log in with a password, the
+installer prints a warning; prefer key-only logins and allow port 22 only from trusted networks.</p>
+<h2 id="fail2ban">fail2ban</h2>
+<p>Jails: <code>asterisk</code> (failed SIP registrations/auth), <code>aipbx-web</code> (portal logins, using the real client IP
+from the PROXY protocol) and <code>sshd</code>. Ban time, find time, max retries and the ignore list are set on the
+<strong>fail2ban</strong> page; the portal writes them to <code>/etc/fail2ban/jail.d/zz-ai-pbx.local</code>, which is read last so
+it overrides the installer&rsquo;s defaults. Add your internal networks and carrier to the ignore list so a
+misconfigured phone cannot lock them out.</p>
+<ul>
+<li><strong>Failed registration alarm:</strong> The <a href="health.html#checks">Failed registrations</a> health check monitors
+  Asterisk&rsquo;s security log and alarms in the bell and by e-mail when failed SIP authentication attempts
+  exceed the configured threshold (see <a href="pbx-tuning.html#failed-registration-alarm">PBX fine tuning</a>).</li>
+</ul>
+<h2 id="admin-pin">Admin PIN</h2>
+<p>Administrators sign in in three steps: password, then TOTP, then a personal PIN
+(6–12 digits). The PIN is set on first sign-in and is stored as a hash, like a
+password. It is a third factor for the accounts that can change the system — a stolen
+password and a stolen TOTP code are still not enough on their own.</p>
+<p>Admin-only settings pages ask for the PIN again (sudo-mode, 15-minute window) before
+they open. An administrator signing in from outside the local network never gets a PIN
+prompt at all: remote and domain sign-ins get basic user functions only, and the
+admin-only pages answer 403.</p>
+<p><strong>Three wrong PINs in 60 minutes</strong> locks the account out of new sign-ins for the rest
+of the hour, and — if the vault seal is configured — seals the OpenBao vault. The
+lockout blocks new logins only; a session that is already signed in keeps working
+until it ends. To recover: unseal the vault (BaoLock or 3 of the 5 unseal keys), wait
+out the hour, or reset the counter in the database:</p>
+<pre><code class="language-sql">UPDATE sys_users SET admin_pin_failures = 0, admin_pin_failures_at = NULL
+WHERE username = '611';
+</code></pre>
+<p>Wrong PINs do not feed the password throttle or fail2ban, so a wrong PIN cannot lock
+you out of the password step. The PIN page tells you how many attempts remain, and
+when you are locked out it tells you how many minutes are left.</p>
+<p>The seal itself is fail-closed: if the seal call to the vault fails, the session is
+still destroyed and the counter stays at 3. The seal uses a least-privilege token
+that may only seal (<code>sys/seal</code>); the token and its setup are in
+<code>web/docs/openbao-seal-token.md</code>. Leaving the token empty disables the seal while the
+lockout still applies.</p>
+<h2 id="toll-fraud">Toll fraud</h2>
+<p>Three brakes, all off until switched on:</p>
+<ul>
+<li><strong>Night dialling protection</strong> (<em>Dial permissions</em> page): outside the night hours set there (and all
+  weekend if wanted), calls to protected prefixes (default <code>00</code> international and <code>0900</code> premium) are
+  blocked (&ldquo;Your call cannot be completed as dialled&rdquo;, without answering the call) or need a night PIN
+  (three tries). It runs before the permission groups, so it also covers trunk-to-trunk transit;
+  portal faxes are exempt. Blocked calls carry <code>NIGHT_GUARD</code> in the CDR user field.</li>
+<li><strong>Trunk limits</strong> (<em>Trunks → Routing</em>): concurrent channels and calls per minute, with the health
+  alarm <em>Trunk limits</em> (see <a href="trunks.html#limits">Trunks</a>).</li>
+<li><strong>Dial permission groups</strong>: which numbers a group of users may dial at all.</li>
+</ul>
+<p>One brake is on from the start: a user can send 30 faxes an hour (<em>System → Fax Mail</em>; 0 turns it off,
+administrators are not limited). Deleting faxes does not free the limit, so a stolen account cannot
+hide what it sends and carry on.</p>
+<h2 id="root-helper-aipbx-priv">Root helper (<code>aipbx-priv</code>)</h2>
+<p>The portal never runs arbitrary commands as root. <code>/etc/sudoers.d/aipbx</code> allows <code>www-data</code> to run only
+<code>/usr/local/sbin/aipbx-priv</code>, whose subcommands each map to one fixed operation with validated
+arguments (service reloads, postfix relay, firewall rules, fail2ban, update check/start).</p>
+<h2 id="apache-sandbox">Apache sandbox</h2>
+<p>Ubuntu&rsquo;s <code>apache2.service</code> is hardened with systemd sandboxing. The installer&rsquo;s override
+(<code>/etc/systemd/system/apache2.service.d/override.conf</code>) relaxes only what the portal needs:</p>
+<ul>
+<li><code>/etc/sudoers</code> and <code>/etc/sudoers.d</code> readable, so <code>sudo aipbx-priv</code> works;</li>
+<li><code>/etc/asterisk</code>, <code>/etc/postfix</code> and <code>/etc/fail2ban/jail.d</code> writable (everything else under <code>/etc</code>
+  stays read-only);</li>
+<li><code>/root</code>, <code>/boot</code>, <code>/etc/ssh</code>, <code>/etc/apt</code> stay inaccessible.</li>
+</ul>
+<h2 id="scheduled-task-sandbox">Scheduled task sandbox</h2>
+<p>Scheduled background scripts run in a hardened <code>systemd-run</code> sandbox as the unprivileged user <code>aipbx-task</code> with an isolated filesystem, strict resource limits, and private network namespaces (see <a href="scheduled-tasks.html#sandbox-security">Scheduled tasks</a>).</p>
+<h2 id="read-only-external-databases">Read-only external databases</h2>
+<p>External database queries in IVR data steps and plugins run in strictly enforced read-only sessions with a 2.5-second statement timeout, single statement restrictions, and encrypted credentials (see <a href="external-databases.html#supported-engines-and-security">External databases</a>).</p>
+<h2 id="other-measures">Other measures</h2>
+<p>TOTP two-factor authentication, passkeys, account/IP lockout with CAPTCHA, CSRF tokens on every form
+and API call, sessions revoked on password change, least-privilege database users (runtime vs.
+migrations), secrets only in <code>/etc/ai-pbx.env</code> (<code>640 root:asterisk</code>), Asterisk HTTP/AMI on loopback.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

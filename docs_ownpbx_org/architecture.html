@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnPBX — System Architecture & Design Specification — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html" class="current">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="ownpbx-system-architecture-design-specification">OwnPBX — System Architecture &amp; Design Specification</h1>
+<p><strong>OwnPBX</strong> is an open-source, enterprise-grade IP PBX and Unified Communications platform integrating:
+- <strong>Asterisk 22</strong> as the real-time VoIP &amp; WebRTC telephony engine
+- <strong>Nginx / Apache 2.4</strong> as the high-concurrency ingress, TLS termination, and WebSocket multiplexing layer
+- <strong>PHP 8 MVC</strong> as the strictly layered, secure administration and self-service management portal
+- <strong>Go</strong> as the lightweight, high-performance instant messaging WebSocket service
+- <strong>Android Client (Kotlin)</strong> with dual-engine PJSIP/WebRTC communication and background persistence
+- <strong>coturn</strong> for enterprise-grade STUN/TURN NAT traversal</p>
+<hr>
+<h2 id="1-high-level-system-architecture">1. High-Level System Architecture</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                                      CLIENT LAYER                                       │
+│   ┌───────────────────────────────┐               ┌─────────────────────────────────┐   │
+│   │     Android Mobile App        │               │      Web Browser Client         │   │
+│   │     (Kotlin + WebRTC/SIP)     │               │   (WebRTC Softphone + Portal)   │   │
+│   └───────────────┬───────────────┘               └────────────────┬────────────────┘   │
+└───────────────────┼────────────────────────────────────────────────┼────────────────────┘
+                    │ HTTPS / WSS / TURNS                            │ HTTPS / WSS / TURNS
+                    ▼                                                ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                   EDGE INGRESS: NGINX PORT 443 ALPN MULTIPLEXER                         │
+│   Nginx TCP Stream module with ssl_preread on (Non-decrypting transparent proxy)       │
+│   Evaluates ClientHello Application-Layer Protocol Negotiation (ALPN):                  │
+│                                                                                         │
+│   ├── [ ALPN Present ] (http/1.1, h2 from Web Browsers, Mobile Apps, REST API)          │
+│   │     └──► Streamed directly to Apache 2.4 (127.0.0.1:8443)                           │
+│   │                                                                                     │
+│   ├── [ ALPN Empty / None ] (WebRTC TURNS media relay behind restrictive firewalls)     │
+│   │     └──► coturn TURNS via a PROXY-stripping relay (127.0.0.1:15349 ──► 5349)        │
+│   │                                                                                     │
+│   └── [ SNI = a phone region's name, or no ALPN from its addresses ] (desk phones)      │
+│         └──► Asterisk SIP-TLS via a relay socket (/run/aipbx-sip443.sock ──► 5061)      │
+└───────────────────────────────────┬────────────────────────────────┬────────────────────┘
+                                    │                                │
+                     [ ALPN Present ]                                [ No ALPN ]
+                                    ▼                                │
+┌───────────────────────────────────────────────────────┐            │
+│          APPLICATION &amp; WEBSOCKET PROXY TIER           │            │
+│  Apache 2.4 (127.0.0.1:8443 with TLS Termination)     │            │
+│   ├── /                 ──► PHP 8 MVC Web Portal      │            │
+│   ├── /ws               ──► Asterisk WebRTC (8088/ws) │            │
+│   └── /chat/ws          ──► Go Messaging (8086/ws)    │            │
+│                                                       │            │
+│  Port 80: HTTP Redirect &amp; Certbot ACME HTTP-01 Pass   │            │
+└──────────┬────────────────────────┬───────────────────┘            │
+           │                        │                                │
+           ▼                        ▼                                ▼
+┌─────────────────────┐  ┌─────────────────────┐          ┌─────────────────────┐
+│     PHP 8 MVC       │  │     Asterisk 22     │          │       coturn        │
+│     Web Portal      │  │     VoIP Engine     │          │     TURN / STUN     │
+│     (Runtime)       │  │    (PJSIP/WebRTC)   │          │     (Port 5349)     │
+└──────────┬──────────┘  └──────────┬──────────┘          └─────────────────────┘
+           │                        │
+           │    AMI (Port 5038)     │
+           ├────────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────┐
+│                                       DATA LAYER                                        │
+│  MariaDB 11 (utf8mb4_unicode_ci)                                                        │
+│   ├── aipbx_portal   (Runtime DML: SELECT, INSERT, UPDATE, DELETE)                      │
+│   └── aipbx_migrator (Phinx DDL: Database Schema Migrations)                            │
+└─────────────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr>
+<h2 id="2-ingress-reverse-proxy-tier-nginx-alpn-multiplexer-apache-backend">2. Ingress &amp; Reverse Proxy Tier (Nginx ALPN Multiplexer + Apache Backend)</h2>
+<p>The system deploys <strong>Nginx at the edge on Port 443</strong> paired with <strong>Apache 2.4 on Port 8443</strong> (and Port 80 for HTTP/ACME verification).</p>
+<h3 id="21-the-core-challenge-sharing-port-443-between-web-webrtc-turns">2.1 The Core Challenge: Sharing Port 443 between Web &amp; WebRTC TURNS</h3>
+<p>In enterprise, hospital, and university environments, corporate firewalls strictly block all outbound UDP traffic as well as non-standard TCP ports, permitting only <strong>Port 80</strong> and <strong>Port 443</strong>.
+- WebRTC clients inside these restrictive networks cannot establish peer-to-peer audio or reach standard STUN/TURN ports (<code>3478</code>, <code>5349</code>).
+- Therefore, the TURN server (<strong>coturn</strong>) <strong>MUST be reachable over TLS on Port 443 (TURNS)</strong> to relay audio packets through corporate firewalls.
+- Simultaneously, the HTTPS Web Portal, Asterisk WebRTC SIP WebSocket (<code>/ws</code>), and Go Chat WebSocket (<code>/chat/ws</code>) <strong>must ALSO be accessible on Port 443</strong>.</p>
+<h3 id="22-the-solution-nginx-tcp-stream-with-alpn-pre-read-ssl_preread-on">2.2 The Solution: Nginx TCP Stream with ALPN Pre-Read (<code>ssl_preread on</code>)</h3>
+<p>Nginx is deployed as a transparent L4 TCP stream router on Port 443:
+1. When an incoming TLS connection arrives on port 443, Nginx parses the initial TLS <code>ClientHello</code> packet using <code>ssl_preread on;</code> <strong>without decrypting or terminating TLS</strong>.
+2. <strong>ALPN Inspection</strong>:
+   - <strong>Web Browsers &amp; Mobile HTTPS/WSS Clients</strong> always advertise ALPN protocols (e.g. <code>http/1.1</code> or <code>h2</code>). Nginx matches this and forwards the raw TLS stream to <strong>Apache 2.4 on <code>127.0.0.1:8443</code></strong>.
+   - <strong>WebRTC TURNS Clients</strong> (browsers, the apps) send no ALPN (<code>""</code>); RFC 7443 TURN clients announce <code>stun.turn</code>. Both go to <strong>coturn</strong> through a local relay on <code>127.0.0.1:15349</code> that strips the PROXY protocol header coturn cannot parse.
+3. <strong>No Decryption at the Edge</strong>: Nginx never decrypts TLS. Apache and coturn terminate it with the same certificate (<code>/etc/ssl/aipbx/active.*</code>, copied to coturn and Asterisk by <code>aipbx-cert</code>; see <a href="certificates.md">docs/certificates.md</a>).
+4. <strong>Real Client Address</strong>: Nginx sends a PROXY protocol header (<code>proxy_protocol on</code>); Apache reads it with <code>RemoteIPProxyProtocol On</code>, so login throttling, fail2ban and audit logs see the client, not <code>127.0.0.1</code>.</p>
+<pre><code class="language-nginx"># /etc/nginx/aipbx-stream.conf (written by install.sh)
+stream {
+    map $ssl_preread_alpn_protocols $aipbx_backend {
+        default      127.0.0.1:8443;    # Web portal, WebRTC /ws, chat /chat/ws (Apache)
+        &quot;&quot;           127.0.0.1:15349;   # TURNS from browsers and the apps (no ALPN)
+        ~stun\.turn  127.0.0.1:15349;   # RFC 7443 TURN clients
+    }
+
+    server {
+        listen 443;
+        listen [::]:443;
+        ssl_preread on;
+        proxy_pass $aipbx_backend;
+        proxy_protocol on;
+        proxy_timeout 3600s;
+        proxy_connect_timeout 5s;
+    }
+
+    server {                            # coturn cannot read the PROXY header
+        listen 127.0.0.1:15349 proxy_protocol;
+        proxy_pass 127.0.0.1:5349;
+        proxy_timeout 3600s;
+    }
+}
+</code></pre>
+<h3 id="23-port-80-and-lets-encrypt-acme-http-01-challenge-handling">2.3 Port 80 and Let&rsquo;s Encrypt ACME HTTP-01 Challenge Handling</h3>
+<p>Apache listens on Port 80 (<code>*:80</code>):
+- All general web traffic is permanently 301-redirected to <code>https://%{HTTP_HOST}%{REQUEST_URI}</code>.
+- Crucially, <code>/.well-known/acme-challenge/</code> requests from Certbot / Let&rsquo;s Encrypt are <strong>exempted from HTTPS redirect</strong>:
+  <code>apache
+  RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [END,NE,R=permanent]</code>
+  <em>Rationale:</em> Let&rsquo;s Encrypt&rsquo;s automated validation bot does not send ALPN. If port 80 redirected ACME challenges to port 443, Nginx would misroute the validation traffic to coturn, causing SSL certificate renewals to fail. Serving ACME HTTP-01 directly over port 80 guarantees automated, uninterrupted certificate renewals.</p>
+<h3 id="24-apache-24-application-websocket-proxy-layer-1270018443">2.4 Apache 2.4 Application &amp; WebSocket Proxy Layer (127.0.0.1:8443)</h3>
+<p>Apache terminates TLS and acts as the internal application multiplexer:
+- <strong>Web Portal</strong>: Executes PHP 8 via <code>libapache2-mod-php</code> or PHP-FPM.
+- <strong>Asterisk WebRTC SIP (<code>/ws</code>)</strong>: Proxied via <code>mod_proxy_wstunnel</code> to <code>ws://127.0.0.1:8088/ws</code> with <code>timeout=3600</code>.
+- <strong>Go Chat Hub (<code>/chat/ws</code>)</strong>: Proxied via <code>mod_proxy_wstunnel</code> to <code>ws://127.0.0.1:8086/ws</code> with <code>timeout=3600 keepalive=On</code>.</p>
+<hr>
+<h2 id="3-voip-telephony-engine-asterisk-22">3. VoIP &amp; Telephony Engine (Asterisk 22)</h2>
+<h3 id="31-pjsip-architecture">3.1 PJSIP Architecture</h3>
+<ul>
+<li>Modular configuration managed under <code>/etc/asterisk/pbx/</code>:</li>
+<li><code>endpoints.conf</code>: Dynamic SIP extensions and WebRTC endpoints.</li>
+<li><code>transports.conf</code>: UDP (5060), TCP (5060), and WebSocket (<code>transport-ws</code> on 8088).</li>
+<li><code>aors.conf</code>: Address-of-Record definitions with multi-device registration support.</li>
+<li><code>auths.conf</code>: User authentication credentials.</li>
+</ul>
+<h3 id="32-dual-endpoint-extension-model">3.2 Dual-Endpoint Extension Model</h3>
+<p>Each PBX user is allocated a twin-endpoint structure:
+1. <strong>Physical Desk Phone (<code>{ext}-sip</code>)</strong>: Standard SIP over UDP/TCP port 5060.
+2. <strong>WebRTC &amp; Mobile Client (<code>{ext}-webrtc</code>)</strong>: WebRTC with DTLS-SRTP, ICE, and Opus audio over WSS <code>/ws</code>.</p>
+<p>Both endpoints share the same user extension number via Asterisk ring groups or simultaneous dialing (<code>PJSIP/1001-sip&amp;PJSIP/1001-webrtc</code>).</p>
+<h3 id="33-media-audio-pipelines">3.3 Media &amp; Audio Pipelines</h3>
+<ul>
+<li><strong>Codecs</strong>: Opus (48kHz WebRTC HD voice), G.722 (wideband), G.711 A-law/U-law (PSTN compatibility).</li>
+<li><strong>Faxing</strong>: SpanDSP integration (<code>res_fax_spandsp</code>) with T.38 gateway and fallback to inband G.711 audio faxing.</li>
+<li><strong>RTP Port Allocation</strong>: Dedicated UDP range <code>10000-20000</code> with strict symmetrical RTP (<code>rtp_symmetric=yes</code>) to ensure two-way audio through corporate firewalls.</li>
+</ul>
+<h3 id="34-in-band-disconnect-supervision">3.4 In-Band Disconnect Supervision</h3>
+<p>Legacy and analog trunks frequently fail to issue out-of-band signaling (e.g. SIP BYE / ISDN release) when remote callers hang up. To prevent channels from lingering indefinitely in IVR or queue loops:
+- Wrapper dialplan context <code>[from-trunk-kapanma-tonu]</code> activates Asterisk cadence-based busy tone detection:
+  <code>ini
+  same =&gt; n,Set(TONE_DETECT(0,,bg(kapanma-tonu,s,1))=)</code>
+- Upon detecting regular busy cadence, execution branches immediately to <code>[kapanma-tonu]</code>, issuing a clean <code>Hangup()</code> and releasing all allocated bridges.</p>
+<h3 id="35-dynamic-star-code-execution-engine">3.5 Dynamic Star Code Execution Engine</h3>
+<p>Asterisk feature codes (*81 queue login, *80 queue logout, *60 DND, *72 forward) interface directly with the database and live channels without requiring full dialplan regenerations:
+- <code>System(/usr/local/bin/feature_code_action.php ...)</code> asynchronously applies state changes to live Asterisk queues (<code>QueueHelper::setMembership</code>) and MariaDB.
+- Provides immediate audio verification (<code>queue-agentlogin-success</code> / double confirmation beeps).
+- Queue transfers implement bridge-traversal caller preservation (<code>findCallerChannelForAgent</code>), ensuring attended transfers redirect the caller channel rather than dropping the caller when separating the agent leg.</p>
+<hr>
+<h2 id="4-web-management-portal-php-8-mvc">4. Web Management Portal (PHP 8 MVC)</h2>
+<h3 id="41-architectural-pattern">4.1 Architectural Pattern</h3>
+<ul>
+<li><strong>Strict Layered MVC</strong>:</li>
+<li><code>Controllers</code>: HTTP request handling, input sanitization, and view rendering.</li>
+<li><code>Services</code>: Business logic (Asterisk config generator, CDR billing calculators, Brand management).</li>
+<li><code>Repositories</code>: Clean database abstraction using PDO with prepared statements.</li>
+<li><code>Models / Entities</code>: Domain representations.</li>
+</ul>
+<h3 id="42-asterisk-synchronization-rollback">4.2 Asterisk Synchronization &amp; Rollback</h3>
+<ul>
+<li>Changes made in the portal are saved to the database and listed as pending (<code>sys_pending_sync</code>, grouped by domain: extensions, trunks, inbound/outbound dialplan, queues, …).</li>
+<li><strong>Apply</strong> runs the generator of each pending domain (<code>web/src/sync/</code>), writes the <code>.conf</code> files under <code>/etc/asterisk/pbx/</code> atomically and reloads the matching Asterisk modules.</li>
+<li>If a file cannot be written or Asterisk reports a reload failure, the previous working file is restored and reloaded; the domain stays pending and the error is recorded in the audit log.</li>
+</ul>
+<h3 id="43-role-based-access-control-rbac">4.3 Role-Based Access Control (RBAC)</h3>
+<p>Granular security policies are enforced via the <code>sys_role_permissions</code> database matrix:
+- <strong>Matrix Dimensions</strong>: Roles (<code>admin</code>, <code>read_only_admin</code>, <code>cc_manager</code>, <code>cc_agent</code>, <code>fax_user</code>, <code>user</code>, plus custom roles) mapped against modules (<code>extensions</code>, <code>trunks</code>, <code>inbound_routes</code>, <code>outbound_routes</code>, <code>queues</code>, <code>ivrs</code>, <code>time_conditions</code>, <code>sounds</code>, <code>call_center</code>, <code>fax</code>, <code>my_phone</code>, <code>chat</code>, <code>settings</code>, etc.) with discrete flags: <code>can_view</code>, <code>can_access</code>, <code>can_edit</code>, <code>can_delete</code>.
+- <strong>Strict Read-Only Viewer Mode (<code>read_only_admin</code>)</strong>: All form submissions, destructive API endpoints, and modal modification triggers are denied at the controller layer and visually disabled in the UI.
+- <strong>Self-Service Boundaries</strong>: <code>user</code> (the default role for new extensions and users) is restricted to personal phone settings (<code>my_phone</code>), chat (<code>chat</code>) and their own CDRs; system <code>fax_user</code> accounts are automatically excluded from interactive chat directories.
+- <strong>Landing pages</strong>: every sign-in path (password, 2FA, Google, passkey) uses <code>roleHomePath()</code> in <code>auth.php</code>.</p>
+<h3 id="44-mobile-first-responsive-ux-adaptive-layouts">4.4 Mobile-First Responsive UX &amp; Adaptive Layouts</h3>
+<ul>
+<li><strong>Master-Detail Sliding Navigation</strong>: On mobile viewport widths (&lt; 768px), dual-pane views such as <code>/chat</code> automatically collapse into single-screen sliding panels. Selecting a conversation slides the message history into view while hiding the conversation drawer.</li>
+<li><strong>Browser History Integration (<code>popstate</code>)</strong>: Mobile chat panel transitions push a state to HTML5 <code>history.pushState()</code>. Tapping the hardware or gesture Back button emits a <code>popstate</code> event, cleanly returning the user to the conversation list without reloading the page.</li>
+<li><strong>Touch-Optimized Responsive Views</strong>: Administrative pages (<code>my_phone</code>, <code>roles</code>, <code>push_settings</code>, and <code>pending_sync</code>) dynamically adapt from wide desktop data-grids into card-based and stacked form elements with large tap targets and contextual action bars.</li>
+</ul>
+<h3 id="45-rest-api-v1-outbound-webhooks-first-class-plugin-system">4.5 REST API v1, Outbound Webhooks &amp; First-Class Plugin System</h3>
+<ul>
+<li><strong>Stateless REST API (<code>/api/v1/*</code>)</strong>:</li>
+<li>Authenticated via Bearer API tokens (<code>apbx_&lt;40-hex&gt;</code>, SHA-256 hashed in <code>sys_api_tokens</code>) with per-token scopes (<code>extensions:read/write</code>, <code>calls:read/write</code>, <code>trunks:read/write</code>, <code>system:read/write</code>, etc.), IPv4/IPv6 CIDR allowlists, and per-token sliding-window rate limits (<code>X-RateLimit-*</code>).</li>
+<li>Covered by an OpenAPI 3.1 specification (<code>/api/v1/openapi.json</code> / <code>web/openapi.json</code>) and <code>ResourceNormalizer</code> which strips sensitive database columns before serialization.</li>
+<li><strong>Outbound Webhooks (<code>/webhooks</code> &amp; <code>aipbx-webhook-worker</code>)</strong>:</li>
+<li>Event-driven notifications (<code>call.started</code>, <code>call.answered</code>, <code>call.ended</code>, <code>voicemail.received</code>, <code>fax.received</code>, <code>sync.applied</code>, etc.) queued in <code>sys_webhook_deliveries</code> and delivered asynchronously by <code>aipbx-webhook-worker.service</code>.</li>
+<li>Payloads are signed with <code>X-AiPBX-Signature: sha256=&lt;hmac&gt;</code> and protected against SSRF and DNS rebinding via DNS resolution validation and <code>CURLOPT_RESOLVE</code> IP pinning.</li>
+<li><strong>First-Class Plugin System (<code>/plugins</code>)</strong>:</li>
+<li>Bundled plugins live in <code>/opt/aipbx/plugins/&lt;slug&gt;</code> and custom uploaded <code>.zip</code> plugins live in <code>/var/lib/aipbx/plugins/&lt;slug&gt;</code> (backed up and restored across <code>aipbx-update</code>).</li>
+<li>Plugins declare hooks in <code>plugin.json</code> (<code>admin_page</code>, <code>sync_domain</code>, <code>events</code>, <code>auth_provider</code>, <code>ai_provider</code>, <code>public_endpoints</code>) and only execute when explicitly enabled in <code>sys_plugins</code>.</li>
+<li><strong>Fault Isolation &amp; Safe Mode</strong>: <code>PluginManager</code> wraps every plugin hook in <code>try / catch (\Throwable)</code> and tracks consecutive failures; after 5 errors, the plugin is automatically disabled (<strong>Safe Mode</strong>) so a buggy third-party plugin can never break Asterisk sync or portal pages.</li>
+</ul>
+<h3 id="46-web-video-meetings-confbridge-sfu-architecture-spec-004-v160">4.6 Web Video Meetings &amp; ConfBridge SFU Architecture (Spec 004, v1.60+)</h3>
+<ul>
+<li><strong>Dual Video Telephony Modes</strong>:</li>
+<li><strong>SFU Mode (<code>video_mode=sfu</code>)</strong>: Leverages Asterisk 22 <code>app_confbridge</code> Selective Forwarding Unit capabilities. RTP video streams (VP8, VP9, H.264) are forwarded directly between WebRTC endpoints without server-side video transcoding, keeping server CPU utilization minimal and allowing modern browsers to render high-definition gallery grid layouts.</li>
+<li><strong>Follow-Talker Mode (<code>video_mode=follow_talker</code>)</strong>: Evaluates active speaker audio levels in real time and routes the dominant speaker&rsquo;s video track to all participants, ensuring compatibility with standard single-stream hardware SIP video phones.</li>
+<li><strong>Bridge Optimization Flags</strong>: Generated ConfBridge profiles automatically configure <code>video_update_discard=0</code> for instant keyframe delivery on speaker transition, and REMB bandwidth adaptation (<code>remb_send_interval=1000</code>, <code>remb_behavior=average</code>).</li>
+<li><strong>WebRTC PJSIP Stream Expansion</strong>: Multi-stream endpoints configure <code>max_audio_streams=10</code> and <code>max_video_streams=10</code> to support concurrent stream forwarding.</li>
+<li><strong>Meeting Scheduler &amp; Public Guest Gateway (<code>/meetings</code> &amp; <code>/meet/{token}</code>)</strong>:</li>
+<li>Internal scheduling interface with calendar integration, RFC 5545 <code>.ics</code> MIME generation, and transactional email dispatch via <code>MailTemplateService</code> (<code>meeting_invite</code>).</li>
+<li>Anonymous guest access gateway with zero installation, pre-join camera/mic hardware checks, responsive auto-resizing video grid (1 to 9+ tiles), and screen sharing via <code>getDisplayMedia</code>.</li>
+</ul>
+<hr>
+<h2 id="5-android-mobile-application-kotlin">5. Android Mobile Application (Kotlin)</h2>
+<h3 id="51-architecture-components">5.1 Architecture &amp; Components</h3>
+<ul>
+<li><strong>Architecture</strong>: Single Activity (<code>DialerActivity</code>) hosting 5 primary navigation tabs:
+  1. Keypad (dialer &amp; call control)
+  2. History (call history / CDR)
+  3. Contacts (company directory &amp; local contacts)
+  4. Chat (real-time 1-to-1 and group chat)
+  5. PBX (features, diagnostics &amp; log viewer)</li>
+<li><strong>VoIP Subsystem</strong>: Headless WebRTC WebView executing an optimized JsSIP engine with DTLS-SRTP.</li>
+<li><strong>Group &amp; Direct Chat Integration</strong>:</li>
+<li>Full parity with Go chat backend: 1-to-1 direct messaging and multi-user group chat rooms.</li>
+<li>Conversation filtering chips (<code>ChatFilter.ALL</code>, <code>ChatFilter.DIRECT</code>, <code>ChatFilter.GROUP</code>).</li>
+<li>Deterministic sender color-coding algorithms and group role badges (admin / member).</li>
+<li>Real-time event subscription via <code>ChatWebSocketManager</code> and <code>ChatEventListener</code> for incoming messages, typing notifications, and group lifecycle events.</li>
+<li>Interactive group management modal with multi-selection contact picker (<code>ContactSelectionAdapter</code>).</li>
+<li><strong>Keepalive &amp; Stability Engine</strong>:</li>
+<li>Mobile NAT keepalive ping every 30 seconds.</li>
+<li><code>register_expires</code> optimized to 300s.</li>
+<li>Watchdog race-condition guards preventing spurious <code>DISCONNECTED</code> restarts.</li>
+<li>Foreground Service (<code>PbxForegroundService</code>) with ongoing status notification for high-reliability background survival.</li>
+<li>Firebase Cloud Messaging (FCM) wakeup service with conversation-level notification grouping.</li>
+<li><strong>Diagnostics System</strong>: Integrated <code>AppLogManager</code> capturing runtime system parameters and Logcat traces with one-click export/sharing (see <a href="https://github.com/DanversKara/android.OwnPBX.org">android.OwnPBX.org</a>).</li>
+</ul>
+<h3 id="52-android-15-api-35-edge-to-edge-architectural-standard">5.2 Android 15 (API 35+) Edge-to-Edge Architectural Standard</h3>
+<ul>
+<li><strong>Centralized Pattern</strong>: All UI activities strictly extend <code>BaseActivity</code> in the <a href="https://github.com/DanversKara/android.OwnPBX.org">AiPBX-Android repository</a>, which invokes standard <code>enableEdgeToEdge()</code> prior to <code>super.onCreate()</code>.</li>
+<li><strong>Zero Deprecation Guarantee</strong>: Direct calls to <code>Window.setDecorFitsSystemWindows</code>, <code>WindowCompat.setDecorFitsSystemWindows</code>, <code>setStatusBarColor</code>, <code>setNavigationBarColor</code>, or custom <code>SystemBarStyle</code> parameters are strictly forbidden.</li>
+<li><strong>Window Insets Management</strong>: Layout roots dynamically dispatch insets with <code>applyEdgeToEdgeInsets(view, consumeIme)</code> to preserve padding against status/navigation bars, display cutouts, and IME soft keyboards.</li>
+<li><strong>Automated Guardrails</strong>: <code>EdgeToEdgeComplianceTest</code> (JUnit) and <code>android/bin/edge_to_edge_audit.sh</code> run on every build to halt builds upon any violation.</li>
+</ul>
+<hr>
+<h2 id="6-real-time-messaging-engine-go">6. Real-Time Messaging Engine (Go)</h2>
+<ul>
+<li>High-throughput WebSocket server built in Go (<code>aipbx-chat</code>), running as a systemd service on <code>127.0.0.1:8086</code>.</li>
+<li>Proxied via <code>/chat/ws</code> with TLS termination at Nginx / Apache.</li>
+<li>Capabilities:</li>
+<li><strong>Direct &amp; Group Messaging</strong>: 1-to-1 direct messaging and multi-user group chat rooms.</li>
+<li><strong>Group Management</strong>:<ul>
+<li>Group creation with custom title, description, and avatar.</li>
+<li>Role-based membership (<code>admin</code> and <code>member</code>) with up to 256 members per group.</li>
+<li>Admin actions: member invitation, removal, role promotion/demotion, and group deletion.</li>
+<li>Member self-service: leave group (with automatic admin reassignment if the last admin leaves).</li>
+</ul>
+</li>
+<li><strong>System Audit Messages</strong>: Real-time system notifications (<code>msg_type = 'system'</code>, <code>system_event</code>, <code>system_meta</code>) for member join/leave/removal/role updates.</li>
+<li><strong>Media &amp; File Attachments</strong>: Image compression, thumbnailing, and document sharing with fail-closed participant access validation (<code>CH-G5</code>).</li>
+<li><strong>Real-time Synchronization</strong>: Instant event broadcasting (<code>group_created</code>, <code>group_updated</code>, <code>group_member_added</code>, <code>group_member_removed</code>, <code>group_role_updated</code>, <code>group_deleted</code>).</li>
+<li><strong>Presence &amp; Receipts</strong>: Online/offline presence tracking, typing indicators, and message read receipts.</li>
+<li><strong>Push Notifications</strong>: Firebase Cloud Messaging (FCM) integration with conversation-level notification grouping.</li>
+</ul>
+<hr>
+<h2 id="7-nat-traversal-media-relay-coturn">7. NAT Traversal &amp; Media Relay (coturn)</h2>
+<ul>
+<li><strong>STUN/TURN</strong>: Provides ICE candidates for WebRTC clients behind symmetric NATs or restrictive cellular carriers.</li>
+<li><strong>Ports</strong>: Port 3478 (STUN/TURN) and Port 5349 (TURNS over TLS). Clients are only given TURNS on 443 (<code>turns:&lt;domain&gt;:443</code>, <code>TURNS_PORT</code> in <code>/etc/ai-pbx.env</code>); nginx hands it to coturn on 5349.</li>
+<li><strong>Relay address</strong>: <code>relay-ip</code> is the server&rsquo;s own address. TURNS through the 443 edge arrives from <code>127.0.0.1</code>, and without it coturn relayed on loopback, where Asterisk&rsquo;s media never arrived.</li>
+<li><strong>NAT mapping</strong>: with an external IP set, <code>rtp.conf</code> gets an <code>[ice_host_candidates]</code> section (<code>private =&gt; public</code>, <code>include_local_address=yes</code>) and every PJSIP transport <code>external_media_address</code> / <code>external_signaling_address</code> / <code>local_net</code>. <code>stunaddr</code> is off: it blocked each WebRTC call for ~6 s.</li>
+<li><strong>Dynamic Credentials</strong>: Ephemeral username/password generation based on HMAC-SHA1 tokens tied to active user sessions via <code>/api/sip_credentials.php</code>.</li>
+<li><strong>Client Keep-Alive &amp; Renewal</strong>: In-browser softphones (<code>header_phone.js</code>) automatically renew ephemeral coturn credentials in-place every 30 minutes, preventing media relay timeouts and silent audio during continuous, all-day agent shifts.</li>
+</ul>
+<hr>
+<h2 id="8-network-ports-firewall-specification">8. Network Ports &amp; Firewall Specification</h2>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Protocol</th>
+<th>Layer / Service</th>
+<th>Description</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>80</strong></td>
+<td>TCP</td>
+<td>Ingress (Nginx / Apache)</td>
+<td>HTTP (ACME challenge &amp; HTTPS redirect)</td>
+<td>Public</td>
+</tr>
+<tr>
+<td><strong>443</strong></td>
+<td>TCP</td>
+<td>Ingress (Nginx / Apache)</td>
+<td>HTTPS Web Portal, WebRTC WSS (<code>/ws</code>), Chat WSS (<code>/chat/ws</code>)</td>
+<td>Public</td>
+</tr>
+<tr>
+<td><strong>5060</strong></td>
+<td>UDP/TCP</td>
+<td>Asterisk PJSIP</td>
+<td>SIP Signaling for IP Desk Phones &amp; Trunks</td>
+<td>Trusted IPs / LAN</td>
+</tr>
+<tr>
+<td><strong>10000–20000</strong></td>
+<td>UDP</td>
+<td>Asterisk RTP</td>
+<td>Voice &amp; Video Media Streams</td>
+<td>Public</td>
+</tr>
+<tr>
+<td><strong>4100–4999</strong></td>
+<td>UDP</td>
+<td>Asterisk UDPTL</td>
+<td>T.38 Fax</td>
+<td>Public</td>
+</tr>
+<tr>
+<td><strong>3478</strong></td>
+<td>UDP/TCP</td>
+<td>coturn STUN/TURN</td>
+<td>WebRTC NAT Traversal</td>
+<td>Public</td>
+</tr>
+<tr>
+<td><strong>5349</strong></td>
+<td>TCP</td>
+<td>coturn TURNS</td>
+<td>WebRTC Secure TLS NAT Traversal</td>
+<td>Public</td>
+</tr>
+<tr>
+<td><strong>49152–65535</strong></td>
+<td>UDP</td>
+<td>coturn Relay</td>
+<td>Relayed WebRTC Media Streams</td>
+<td>Public</td>
+</tr>
+<tr>
+<td><strong>5038</strong></td>
+<td>TCP</td>
+<td>Asterisk AMI</td>
+<td>Manager Interface (Call control, monitoring)</td>
+<td>Localhost (127.0.0.1)</td>
+</tr>
+<tr>
+<td><strong>8088</strong></td>
+<td>TCP</td>
+<td>Asterisk HTTP</td>
+<td>Internal WebRTC WebSocket backend</td>
+<td>Localhost (127.0.0.1)</td>
+</tr>
+<tr>
+<td><strong>8086</strong></td>
+<td>TCP</td>
+<td>Go Chat Service</td>
+<td>Internal Chat WebSocket backend</td>
+<td>Localhost (127.0.0.1)</td>
+</tr>
+<tr>
+<td><strong>3306</strong></td>
+<td>TCP</td>
+<td>MariaDB</td>
+<td>Database Server</td>
+<td>Localhost (127.0.0.1)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="9-security-architecture">9. Security Architecture</h2>
+<ol>
+<li><strong>Principle of Least Privilege (Database)</strong>:
+   - <code>aipbx_portal</code>: Restricted solely to runtime DML (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).
+   - <code>aipbx_migrator</code>: Dedicated user for schema migrations (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>).</li>
+<li><strong>Strict Environment Isolation</strong>: All production secrets, AMI passwords, and TLS paths are stored in <code>/etc/ai-pbx.env</code> (<code>640 root:asterisk</code>), completely detached from source code.</li>
+<li><strong>fail2ban Protection</strong>: Pre-configured jails monitor Asterisk SIP registration failures, Web Portal login brute-force attacks, and Nginx rate limit triggers.</li>
+<li><strong>HSTS &amp; TLS Hardening</strong>: TLS 1.2 and TLS 1.3 only, modern cipher suites, and mandatory HTTP-to-HTTPS redirection.</li>
+<li><strong>Single Root Entry Point</strong>: the portal reaches root only through <code>sudo /usr/local/sbin/aipbx-priv</code>, whose subcommands map to fixed operations with validated arguments.</li>
+<li><strong>Apache Sandbox</strong>: Ubuntu&rsquo;s hardened <code>apache2.service</code> is kept; the installer&rsquo;s override only makes <code>/etc/sudoers*</code> readable and <code>/etc/asterisk</code>, <code>/etc/postfix</code>, <code>/etc/fail2ban/jail.d</code> writable.</li>
+<li><strong>Optional Global Privacy &amp; Telecom Compliance Engine (<code>/privacy</code>)</strong>: 100% opt-in compliance controls (<code>PrivacyService</code> + <code>PrivacyDataSubjectHelper</code>) supporting KVKK, GDPR, US CCPA/FCC, HIPAA, PCI-DSS v4.0, and LGPD presets, <code>[sub-privacy-consent]</code> pre-call disclosure/opt-in/opt-out dialplan generation, <code>MixMonitor B(n)</code> periodic recording beeps, live AGI/AI transcript Luhn payment card &amp; PII redaction (<code>[REDACTED-CARD]</code>), nightly dual-DB (<code>asteriskcdr</code> + <code>cdrs</code>) retention purge (<code>privacy_purge.php</code>), SAR JSON export, Right to Erasure (<code>PRIVACY_ERASURE</code>), and Cross-Border Cloud AI Lock.</li>
+</ol>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

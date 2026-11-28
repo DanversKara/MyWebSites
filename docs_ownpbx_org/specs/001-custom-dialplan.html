@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 001: Custom Asterisk Dialplan & Context Injection — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="../logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="../index.html">OwnPBX Documentation</a></li>
+<li><a href="../advanced-config.html">Advanced Configuration</a></li>
+<li><a href="../ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="../ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="../assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="../auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="../backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="../blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="../blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="../business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="../call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="../call-quality.html">Call quality</a></li>
+<li><a href="../certificates.html">Certificates</a></li>
+<li><a href="../cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="../cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="../cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="../cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="../cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="../custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="../extensions.html">Extensions</a></li>
+<li><a href="../external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="../fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="../fax-users.html">Fax users and numbers</a></li>
+<li><a href="../file-storage.html">File storage</a></li>
+<li><a href="../health.html">Health checks</a></li>
+<li><a href="../inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="../incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="../linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="../local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="../lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="../mail.html">E-mail</a></li>
+<li><a href="../network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="../network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="../network-settings.html">Network settings and a new server address</a></li>
+<li><a href="../number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="../outbound-routes.html">Outbound routes</a></li>
+<li><a href="../pbx-settings.html">PBX Settings</a></li>
+<li><a href="../pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="../phones.html">Desk phones (provisioning)</a></li>
+<li><a href="../plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="../portal.html">Portal basics</a></li>
+<li><a href="../privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="../provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="../recordings.html">Call recordings</a></li>
+<li><a href="../reports.html">Reports</a></li>
+<li><a href="../rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="../reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../root-log-paths.html">Privileged job logs</a></li>
+<li><a href="../root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="../scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="../security-regression-tests.html">Security regression tests</a></li>
+<li><a href="../security.html">Security</a></li>
+<li><a href="../signaling.html">Signaling capture</a></li>
+<li><a href="../sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="../sounds.html">Sounds & languages</a></li>
+<li><a href="../sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="../system-map.html">System map (for administrators)</a></li>
+<li><a href="../threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="../translating.html">Translating OwnPBX</a></li>
+<li><a href="../transports.html">Transports</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="../trunks.html">Trunks</a></li>
+<li><a href="../users-and-roles.html">Users & roles</a></li>
+<li><a href="../video-calls.html">Video calls</a></li>
+<li><a href="../voicemail.html">Voicemail</a></li>
+<li><a href="../vpn.html">VPN server and VPN client</a></li>
+<li><a href="../web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="../webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="../architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="../install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="spec-001-custom-asterisk-dialplan-context-injection">Spec 001: Custom Asterisk Dialplan &amp; Context Injection</h1>
+<ul>
+<li><strong>Status:</strong> Implemented</li>
+<li><strong>Author:</strong> Mahir Gül</li>
+<li><strong>Target Release:</strong> v1.50.35</li>
+<li><strong>Date:</strong> 2026-10-31</li>
+</ul>
+<hr>
+<h2 id="1-problem-goal-what-why">1. Problem &amp; Goal (What &amp; Why)</h2>
+<h3 id="11-problem-statement">1.1 Problem Statement</h3>
+<p>OwnPBX administrators frequently need to configure custom star codes, paging groups, supervisor whisper/spy codes, CRM webhooks, or direct Asterisk application routines (*80, *55, *700, DISA) without opening an SSH terminal or editing <code>/etc/asterisk/extensions_*.conf</code> files manually. Manual file modifications are prone to syntax errors and get overwritten or desynchronized during system updates.</p>
+<h3 id="12-proposed-solution">1.2 Proposed Solution</h3>
+<p>Provide a dedicated Web Management UI under <strong>PBX → Custom Dialplan</strong> (<code>/custom-dialplan</code>) that allows administrators to define custom Asterisk contexts safely, validate syntax before saving, preview the compiled <code>.conf</code> file, and automatically link internal contexts to the PBX internal dialplan (<code>[from-internal-pbx-ortak]</code>).</p>
+<hr>
+<h2 id="2-user-stories-acceptance-criteria-dod">2. User Stories &amp; Acceptance Criteria (DoD)</h2>
+<h3 id="user-stories">User Stories</h3>
+<ul>
+<li>As an <strong>Administrator</strong>, I want to define custom Asterisk contexts and dialplans from the web interface so I can inject custom star codes without SSH access.</li>
+<li>As an <strong>Administrator</strong>, I want to use pre-built recipe templates (Intercom, Spy, Paging, CRM Webhook) so I do not have to write Asterisk dialplans from scratch.</li>
+<li>As an <strong>Administrator</strong>, I want live syntax validation so that unbalanced brackets or syntax errors are caught before Asterisk reloads.</li>
+</ul>
+<h3 id="acceptance-criteria-definition-of-done">Acceptance Criteria (Definition of Done)</h3>
+<ul>
+<li>[x] <strong>AC-1:</strong> Dedicated database table <code>pbx_custom_dialplans</code> with fields for context name, content, internal inclusion, order, and active state.</li>
+<li>[x] <strong>AC-2:</strong> Safe dialplan compilation to <code>/etc/asterisk/pbx/extensions_custom.conf</code> with automatic atomic rollback on failure.</li>
+<li>[x] <strong>AC-3:</strong> Internal aggregator context <code>[custom-dialplan-pbx]</code> included in <code>[from-internal-pbx-ortak]</code> for active entries with <code>include_in_internal = 1</code>.</li>
+<li>[x] <strong>AC-4:</strong> Syntax validator catching unbalanced <code>()</code>, <code>[]</code>, and <code>${}</code> before save.</li>
+<li>[x] <strong>AC-5:</strong> Reserved Asterisk context names (<code>from-internal</code>, <code>from-trunk</code>, <code>default</code>, etc.) protected against overwriting.</li>
+<li>[x] <strong>AC-6:</strong> Strict administrative circuit breaker in <code>web/auth.php</code> restricting access strictly to Admin (<code>role_id === 1</code>).</li>
+<li>[x] <strong>AC-7:</strong> 100% 22-language translation parity (5,574 / 5,574 keys).</li>
+<li>[x] <strong>AC-8:</strong> Automated PHPUnit tests covering CRUD, syntax validation, config generation, and pending sync.</li>
+</ul>
+<hr>
+<h2 id="3-technical-design-how">3. Technical Design (How)</h2>
+<h3 id="31-architecture-diagram">3.1 Architecture Diagram</h3>
+<pre><code>Dahili Arama (PJSIP/1001)
+         │
+         ▼
+[from-internal-pbx-ortak]
+         │
+         ├── include =&gt; custom-dialplan-pbx ───► [custom-dialplan-pbx]
+         │                                              ├── include =&gt; app-intercom (*80EXT)
+         │                                              ├── include =&gt; app-supervisor-spy (*55EXT)
+         │                                              └── include =&gt; app-group-paging (*700)
+         ├── include =&gt; local-extensions
+         └── include =&gt; outbound-routes
+</code></pre>
+<h3 id="32-database-schema">3.2 Database Schema</h3>
+<p>Table: <code>pbx_custom_dialplans</code>
+- <code>id</code>: INT AUTO_INCREMENT PRIMARY KEY
+- <code>title</code>: VARCHAR(150) NOT NULL
+- <code>context_name</code>: VARCHAR(80) NOT NULL UNIQUE
+- <code>dialplan_content</code>: TEXT NOT NULL
+- <code>include_in_internal</code>: TINYINT(1) DEFAULT 1
+- <code>description</code>: VARCHAR(255) NULL
+- <code>sort_order</code>: INT DEFAULT 10
+- <code>is_active</code>: TINYINT(1) DEFAULT 1
+- <code>created_at</code> / <code>updated_at</code>: DATETIME</p>
+<h3 id="33-core-components">3.3 Core Components</h3>
+<ul>
+<li><strong>Repository:</strong> <a href="../../../web/src/repositories/CustomDialplanRepository.php"><code>CustomDialplanRepository.php</code></a></li>
+<li><strong>Service:</strong> <a href="../../../web/src/services/CustomDialplanService.php"><code>CustomDialplanService.php</code></a> (Syntax validator, reserved context guard, recipe templates)</li>
+<li><strong>Generator:</strong> <a href="../../../web/src/sync/SyncCustomDialplan.php"><code>SyncCustomDialplan.php</code></a> (Generates <code>[custom-dialplan-pbx]</code> aggregator and custom context blocks)</li>
+<li><strong>Controller:</strong> <a href="../../../web/src/controllers/CustomDialplanController.php"><code>CustomDialplanController.php</code></a></li>
+<li><strong>View:</strong> <a href="../../../web/templates/views/custom_dialplan/index.php"><code>templates/views/custom_dialplan/index.php</code></a></li>
+</ul>
+<h3 id="34-security-circuit-breaker">3.4 Security Circuit Breaker</h3>
+<ul>
+<li>Added <code>'custom_dialplan'</code> to the hardcoded circuit breaker in <a href="../../../web/auth.php"><code>web/auth.php</code></a>.</li>
+<li>Marked with <code>'admin_only' =&gt; true</code> in <a href="../../../web/src/repositories/RoleRepository.php"><code>RoleRepository.php</code></a>.</li>
+</ul>
+<hr>
+<h2 id="4-implementation-tasks-verification">4. Implementation Tasks &amp; Verification</h2>
+<ul>
+<li>[x] Create Phinx migration <code>20261031200000_create_pbx_custom_dialplans.php</code></li>
+<li>[x] Implement Repository and Service classes with static linter</li>
+<li>[x] Implement <code>SyncCustomDialplan</code> and integrate into <code>syncEverything()</code></li>
+<li>[x] Build web controller, routes, and modal view with syntax checking</li>
+<li>[x] Seed 6 production-grade recipe templates (Intercom, Spy, Paging, CRM Webhook, VIP, DISA)</li>
+<li>[x] Translate into all 22 languages</li>
+<li>[x] Write unit tests in <a href="../../../web/tests/unit/CustomDialplanTest.php"><code>CustomDialplanTest.php</code></a> (7 tests, 83 assertions passing)</li>
+<li>[x] Publish system documentation in <a href="../custom-dialplan.html"><code>docs/custom-dialplan.md</code></a> and release v1.50.35</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="../index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

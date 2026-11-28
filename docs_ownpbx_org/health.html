@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health checks — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html" class="current">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="health-checks">Health checks</h1>
+<p><strong>System → Health checks</strong> watches the server and e-mails the chosen people when something stops
+working — and again when it works again. Every morning it can send a <strong>daily summary</strong> for
+managers: yesterday&rsquo;s calls and faxes and the state of every check.</p>
+<h2 id="checks">Checks</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Default</th>
+<th>Warning / failed when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asterisk</td>
+<td>5 min</td>
+<td>Asterisk does not answer (failed); a security update (OpenSSL, the C library, SRTP …) waits for an Asterisk restart and the <a href="pbx-tuning.html#safe-night-maintenance-restart-window">night restart window</a> is off (warning). Updates of other libraries are not reported</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>5 min</td>
+<td>MariaDB does not answer</td>
+</tr>
+<tr>
+<td>Web portal</td>
+<td>5 min</td>
+<td>the sign-in page does not answer 200</td>
+</tr>
+<tr>
+<td>Chat service</td>
+<td>5 min</td>
+<td><code>aipbx-chat</code> is not running</td>
+</tr>
+<tr>
+<td>Trunks</td>
+<td>5 min</td>
+<td>an active trunk is unreachable (qualify) or its registration is rejected/unregistered</td>
+</tr>
+<tr>
+<td>Disk space</td>
+<td>1 h</td>
+<td>warning from 85 %, failed from 95 % (<code>/</code>, <code>/var</code>, <code>/var/spool/asterisk</code>)</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>15 min</td>
+<td>warning under 10 % available, failed under 5 %</td>
+</tr>
+<tr>
+<td>E-mail sending</td>
+<td>1 h</td>
+<td>postfix not running (failed); messages queued for over an hour (warning)</td>
+</tr>
+<tr>
+<td>Pending changes</td>
+<td>1 h</td>
+<td>changes not applied for over an hour</td>
+</tr>
+<tr>
+<td>Outgoing faxes</td>
+<td>1 h</td>
+<td>faxes waiting to be sent for over an hour</td>
+</tr>
+<tr>
+<td>Call records</td>
+<td>15 min</td>
+<td>Asterisk has handled calls since it started (15 min or more ago) but none reached the call history — the CDR database connection is broken; restart Asterisk</td>
+</tr>
+<tr>
+<td>Trunk limits</td>
+<td>5 min</td>
+<td>a trunk refused calls over its channel or calls-per-minute limit in the last 15 minutes (see <a href="trunks.html#limits">Trunks</a>)</td>
+</tr>
+<tr>
+<td>Failed registrations</td>
+<td>15 min</td>
+<td>failed SIP registrations or auth attempts in Asterisk&rsquo;s security log exceed the threshold in 15 minutes (see <a href="pbx-tuning.html#failed-registration-alarm">PBX tuning</a>)</td>
+</tr>
+<tr>
+<td>Call quality</td>
+<td>5 min</td>
+<td>a trunk or extension is losing audio (from RTCP, see <a href="call-quality.html">Call quality</a>); not used while signaling capture is off</td>
+</tr>
+<tr>
+<td>Other alerts</td>
+<td>5 min</td>
+<td>problems raised in the alert bell (plugins, failed <a href="scheduled-tasks.html#alarms-and-audit-log">scheduled tasks</a>), so they are e-mailed too</td>
+</tr>
+<tr>
+<td>DHCP / TFTP / FTP</td>
+<td>15 min</td>
+<td>switched on, but the service does not run</td>
+</tr>
+<tr>
+<td>Server address</td>
+<td>60 min</td>
+<td>a stored address (server, phones, coturn, mDNS) is not this server&rsquo;s any more: see <a href="network-settings.html#when-the-servers-ip-address-changed">Network settings</a></td>
+</tr>
+<tr>
+<td>Local AI service</td>
+<td>15 min</td>
+<td>installed and enabled, but not running</td>
+</tr>
+<tr>
+<td>TLS certificate</td>
+<td>daily</td>
+<td>warning 14 days before it ends, failed 3 days before</td>
+</tr>
+<tr>
+<td>Daily backup</td>
+<td>daily</td>
+<td>the newest file in <code>/var/backups/aipbx-daily</code> is older than 26 h</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>daily</td>
+<td>something <code>install.sh</code> sets up is missing or has the wrong owner/rights (helper, sudo rule, cron, TFTP folder, voicemail folders, masked vsftpd unit)</td>
+</tr>
+<tr>
+<td>OwnPBX version</td>
+<td>daily</td>
+<td>a newer release is out — information only, never an alarm</td>
+</tr>
+</tbody>
+</table>
+<p>Each check&rsquo;s <strong>interval</strong> can be changed on the page (off, 5 or 15 minutes, 1 or 6 hours, daily).
+A check that does not apply to the server (no trunks, FTP switched off) shows <em>Not used</em>.</p>
+<h2 id="alarms">Alarms</h2>
+<ul>
+<li>E-mails go to the <strong>users</strong> ticked on the page (in their own language) and to <strong>other e-mail
+  addresses</strong>.</li>
+<li>Checks that run every 15 minutes or more often report a problem only after <strong>two bad results in
+  a row</strong>, so a short hiccup stays quiet. Less frequent checks report the first bad result.</li>
+<li>While a problem lasts, the alarm is <strong>repeated</strong> after the chosen number of hours; a check that gets
+  worse (warning → failed) is reported at once.</li>
+<li><strong>One problem, one e-mail per window.</strong> A check that fails, recovers and fails again inside that
+  window is the same incident, so it does not mail again: the window starts at the last e-mail the
+  check sent, and a different check is a different problem.</li>
+<li><strong>Quiet hours</strong> (off by default) hold e-mails for warnings and for &ldquo;back to normal&rdquo; inside the
+  chosen window (<code>HH:MM-HH:MM</code>, crossing midnight is fine). A <strong>failed</strong> check is never held: it is
+  mailed at once. Nothing is lost by holding: the alarm is not recorded as reported, so the first run
+  after the window ends mails whatever is still wrong, in one e-mail — and a warning that fixed itself
+  overnight mails nothing, because there is nothing left to say. The daily summary is not held; it is
+  a digest at the time you chose, not an alarm. Empty, malformed or zero-length hours mean no window,
+  so a typo cannot silence alarms; the clock is the server&rsquo;s, the same one the summary time uses.</li>
+<li>When it works again, a <strong>back to normal</strong> e-mail follows.</li>
+<li>All problems found in one run go into one e-mail.</li>
+</ul>
+<p>The texts are e-mail templates (<em>E-mail → Templates</em>: Health alarm, Health back to normal, Daily
+summary). A server that is completely down cannot send an e-mail itself: watch it from outside
+for that (e.g. a monitoring service that opens the sign-in page).</p>
+<h2 id="alert-bell">Alert bell</h2>
+<p>Administrators have a <strong>bell</strong> in the top bar. Its number is how many problems are open now (red when one
+has failed); a dot marks changes since you last opened it. It lists:</p>
+<ul>
+<li>every check that is <em>warning</em> or <em>failed</em> now;</li>
+<li>problems plugins report (see <a href="plugin-development.html#d-other-hooks">Plugin development</a>) and failed <a href="scheduled-tasks.html#alarms-and-audit-log">scheduled tasks</a>, e-mailed through the check <em>Other alerts</em>;</li>
+<li><strong>the alarm path itself</strong>: no recipient chosen (&ldquo;Alarm e-mails go to nobody&rdquo;), or no check has run for
+  30 minutes (&ldquo;Health checks are not running&rdquo;, i.e. the cron job stopped);</li>
+<li>below, the changes of the last 7 days (went wrong / back to normal).</li>
+</ul>
+<p>It shows state, not a log: an item goes away by itself when its problem is fixed, nothing has to be
+cleared. Everything in it is also e-mailed to the recipients above when they are set; the bell works
+without e-mail, so a PBX whose mail is not set up or broken still shows its problems.</p>
+<h2 id="daily-summary">Daily summary</h2>
+<p>At the chosen time (default 08:00), to the same people:</p>
+<ul>
+<li>yesterday&rsquo;s calls: total, incoming, outgoing, internal, answered, missed, busy, average and total
+  talk time (counted per call, as on the call report), and faxes received / sent / failed;</li>
+<li>the state of every check now;</li>
+<li>the checks that raised an alarm yesterday.</li>
+</ul>
+<p><em>Send the summary now</em> on the page sends it at once (to check the recipients and the mail settings).</p>
+<h2 id="command-line">Command line</h2>
+<pre><code>sudo aipbx-selftest
+</code></pre>
+<p>runs every check at once and prints the results; the exit code is 1 when a check fails. It sends no
+e-mail. <code>install.sh</code> runs it at the end of every installation and update, and CI runs it after a
+fresh install.</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><code>/etc/cron.d/aipbx</code> runs <code>/usr/local/bin/aipbx_health.php</code> every minute as root; it runs the checks
+  whose interval has passed (most need root: Asterisk CLI, systemd, file owners), stores the
+  results in <code>health_checks</code>, status changes in <code>health_events</code> (kept 30 days) and sends the
+  e-mails. <em>Check now</em> on the page asks the next run to do every check.</li>
+<li>Checks only read; none of them changes anything on the server.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialplan editor / AI assistant (Plugin) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html" class="current">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="dialplan-editor-ai-assistant-plugin">Dialplan editor / AI assistant (Plugin)</h1>
+<blockquote>
+<p><strong>Plugin (<code>ai-assistant</code>)</strong>: Community plugin by Gregory Merriweather (<a href="https://github.com/shido6">@shido6</a>), bundled with OwnPBX. Enable it under <strong>Integration → Plugin Catalog</strong> (see <a href="plugin-development.html">Plugin system &amp; developer guide</a>).</p>
+</blockquote>
+<p>The page at <strong>AI → Dialplan editor</strong> turns a plain-language sentence into a
+PBX change — with three hard rules that are not excuses, they are the design:</p>
+<ol>
+<li><strong>You always see the change before it happens.</strong> &ldquo;Forward 101 to 203&rdquo;
+   shows <em>Forward an extension: 101 → 203</em> and waits for your Apply. A
+   preview nobody confirmed does nothing.</li>
+<li><strong>It applies nothing on its own.</strong> A confirmed change goes through the
+   exact same services as the portal&rsquo;s own forms (extensions, ring groups,
+   queues, time conditions) — the same validation, the same pending sync,
+   the same alarms. The assistant is one more way to fill a form, not a
+   different way to touch Asterisk.</li>
+<li><strong>A language model may only NAME a change.</strong> Every value it names is
+   checked against what exists on this server, and anything outside a fixed
+   list of actions is refused outright. A wrong model produces a refusal,
+   never a broken phone system.</li>
+</ol>
+<h2 id="what-it-understands">What it understands</h2>
+<p>Without any AI configured (English and Turkish, rule-based, offline):</p>
+<table>
+<thead>
+<tr>
+<th>You type</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>forward 101 to 203 · 101&rsquo;i 203&rsquo;e yönlendir</td>
+<td>Forward extension 101 → 203</td>
+</tr>
+<tr>
+<td>turn off voicemail for 102</td>
+<td>Voicemail off for 102</td>
+</tr>
+<tr>
+<td>add 101 and 102 to the sales ring group</td>
+<td>Ring group members</td>
+</tr>
+<tr>
+<td>ring group sales timeout 45</td>
+<td>Ring group ring time</td>
+</tr>
+<tr>
+<td>queue support timeout 30</td>
+<td>Queue ring time</td>
+</tr>
+<tr>
+<td>announcement on 101 saying &ldquo;we are closed&rdquo;</td>
+<td>Voicemail greeting (quoted text)</td>
+</tr>
+</tbody>
+</table>
+<p>When the rules are not confident, a language model is asked — first the
+local runtime (<code>aipbx-ai</code>, offline), then a cloud provider from <strong>AI → Cloud
+AI services</strong> (Gemini, Groq, NVIDIA, OpenRouter, Qwen, or any
+OpenAI-compatible address, which is how a local <strong>Ollama</strong> on
+<code>127.0.0.1:11434/v1</code> plugs in with zero extra code). No model is a single
+point of failure: with none configured, the rules still resolve the everyday
+phrasings and everything else is refused with an explanation.</p>
+<h2 id="the-audit-trail-and-undo">The audit trail and undo</h2>
+<p>Every applied change lands in the table at the bottom of the page: when,
+who, the sentence you typed, what was changed, and whether it was resolved
+by the rules or a model. Forwards and voicemail switches record the previous
+value and can be undone with one click from the same table. Changes made by
+a colleague stay visible — this page is also &ldquo;who did the phones change&rdquo;.</p>
+<h2 id="the-echo-box">The Echo box</h2>
+<p>&ldquo;Ask about the phone system&rdquo; on the same page answers <em>questions about
+calls</em> — read-only, from this server&rsquo;s own data: calls today, the last
+hour, answered vs. unanswered, busiest callers, and (with signaling capture
+on) captured SIP messages and error responses. The numbers come from fixed
+queries; a configured model only narrates them. When it cannot answer a
+question it lists what it can answer — it does not improvise.</p>
+<p>See <a href="signaling.html">Signaling capture</a> for the capture side of the Echo box.</p>
+<h2 id="api">API</h2>
+<p>The page uses <code>api/assistant.php</code> (admin session + CSRF token):
+<code>action=plan</code> (preview only), <code>action=apply</code> (one plan, re-validated
+server-side — the browser&rsquo;s copy is a suggestion, the server&rsquo;s validation
+is what lands), <code>action=changes</code>, <code>action=rollback</code>, <code>action=echo</code>.</p>
+<h2 id="separate-community-api-assistant">Separate community API assistant</h2>
+<p>The community <a href="https://github.com/DanversKara/plugins.OwnPBX.org/tree/main/plugins/community/ai-assistant">AI Assistant plugin</a> by Gregory Merriweather (shido6) has its own console at <code>/plugins/ai-assistant</code> and previews REST API requests. It is separate from this core <code>/assistant</code> dialplan editor. The next upgrade migrates existing bundled copies without changing their enabled state, settings, API tokens, drafts or history; new installations install it from the community catalog.</p>
+<p>Legacy assistant tokens retain their values and expiry during migration. Tokens with PBX read/write rights gain the matching queue read/write scope required by the queue API; a read-only token does not gain queue write access.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

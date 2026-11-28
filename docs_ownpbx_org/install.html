@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnPBX — Installation & Deployment Guide — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html" class="current">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="ownpbx-installation-deployment-guide">OwnPBX — Installation &amp; Deployment Guide</h1>
+<p>This guide covers installing and configuring <strong>OwnPBX</strong> on <strong>Ubuntu 26.04 LTS+</strong>, <strong>Debian 13+</strong>, and <strong>64-bit Raspberry Pi OS / Armbian</strong> (x86_64 &amp; aarch64/ARM64).</p>
+<blockquote>
+<p>📺 <strong>Prefer to watch?</strong> The installation step by step, narrated and subtitled:
+<a href="https://www.youtube.com/watch?v=lH1-k_z5jFE">English</a> · <a href="https://www.youtube.com/watch?v=eDHHHW6ZcvQ">Türkçe</a> ·
+<a href="https://www.youtube.com/watch?v=1QuOM6Rtcbg">Deutsch</a> — more on the <a href="https://www.youtube.com/@aipbx">OwnPBX YouTube channel</a>.</p>
+</blockquote>
+<hr>
+<h2 id="system-requirements">System Requirements</h2>
+<ul>
+<li><strong>Operating System</strong>: Clean 64-bit OS: Ubuntu Server (26.04 LTS+), Debian 13 (Trixie)+, 64-bit Raspberry Pi OS, or Armbian</li>
+<li><strong>Supported Architectures</strong>: <code>x86_64</code> (amd64) and <code>aarch64</code> (arm64 — e.g. Raspberry Pi 4/5, AWS Graviton, Ampere)</li>
+<li><strong>Minimum Specs</strong>: 2 GB RAM, 2 vCPU, 15 GB SSD storage</li>
+<li><strong>Recommended Specs (Production)</strong>: 4 GB+ RAM, 4 vCPU, 40 GB+ NVMe SSD</li>
+<li><strong>Network</strong>: Static Public IPv4 and/or configured FQDN (e.g. <code>pbx.company.com</code>)</li>
+<li><strong>Privileges</strong>: Root access (<code>sudo -i</code>)</li>
+</ul>
+<blockquote>
+<p>☁️ <strong>Need a Cloud Server?</strong> We recommend <strong><a href="https://signup.upcloud.com/?promo=affiliate-aipbx250&amp;utm_source=aipbx&amp;utm_medium=affiliate&amp;utm_campaign=affiliate-aipbx250">UpCloud</a></strong> for low VoIP jitter and enterprise-grade MaxIOPS storage. Sign up with promo code <code>affiliate-aipbx250</code> for <strong>$250 in free cloud credits</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="1-quick-automated-install-recommended">🚀 1. Quick Automated Install (Recommended)</h2>
+<p>The installer sets up Asterisk 22, MariaDB, the web portal, the 443 edge (nginx + Apache), coturn,
+the Go chat service and the security tooling in one command. It installs the <strong>latest published
+release</strong> (see <a href="CHANGELOG.html">CHANGELOG.md</a>).</p>
+<pre><code class="language-bash"># Ultra-fast one-liner installation
+curl -fsSL https://raw.githubusercontent.com/DanversKara/OwnPBX.org/main/install.sh | sudo bash
+</code></pre>
+<p>Or via direct GitHub raw URL:</p>
+<pre><code class="language-bash"># Alternative direct GitHub script
+curl -fsSL https://raw.githubusercontent.com/DanversKara/OwnPBX.org/main/install.sh | sudo bash
+</code></pre>
+<p>Or clone manually:</p>
+<pre><code class="language-bash">git clone https://github.com/DanversKara/OwnPBX.org.git /opt/aipbx
+cd /opt/aipbx
+git checkout &quot;$(git tag -l 'v*' --sort=-v:refname | head -1)&quot;   # latest release
+sudo bash install.sh
+</code></pre>
+<p>On a server where OwnPBX is already installed, <code>install.sh</code> stops: a new install would reset the admin password
+and the secrets. Update with <code>sudo aipbx-update</code>. If an install stopped half way and you want to run it again,
+use <code>sudo bash install.sh --reinstall</code>.</p>
+<p>Useful variables: <code>AIPBX_FQDN=pbx.example.com</code> (skip the domain prompt), <code>AIPBX_REF=main</code> (install the
+development branch instead of the latest release), <code>AIPBX_INSTALL_DIR</code> (default <code>/opt/aipbx</code>).</p>
+<p>To run it in a container instead of on the server itself, see <a href="incus-lxd.md">Incus or LXD</a>. Docker is not supported.</p>
+<h3 id="what-the-installer-automates">What the installer automates:</h3>
+<ol>
+<li><strong>Interactive FQDN &amp; TLS Provisioning</strong>: Prompts for your domain. If your DNS is pointed to the server, it obtains a free <strong>Let&rsquo;s Encrypt TLS</strong> certificate via Certbot. If you do not have an active domain yet, it automatically provisions a secure <strong>self-signed TLS certificate</strong> with SAN support.</li>
+<li><strong>Dynamic Cryptographic Credentials</strong>: Automatically generates unique, random secrets for:
+   - MariaDB application runtime user (<code>aipbx_portal</code>)
+   - MariaDB schema migration user (<code>aipbx_migrator</code>)
+   - Asterisk Manager Interface user (<code>aipbx-manager</code>)
+   - Asterisk → MariaDB ODBC user (<code>asterisk_odbc</code>, CDR and queue_log)
+   - coturn WebRTC TURN secret key
+   - Web portal initial <code>admin</code> user</li>
+<li><strong>Software Stack Setup</strong>: Installs Asterisk 22, MariaDB, nginx, Apache 2.4 + PHP 8 with all necessary extensions, Go, coturn, firewalld and fail2ban.</li>
+<li><strong>Database Migration</strong>: Builds (or upgrades) the schema with the Phinx migrations in <code>web/db/migrations</code> and loads initial data from <code>db/seed.sql</code>; creates the ODBC user Asterisk uses to write CDRs and queue logs.</li>
+<li><strong>Edge &amp; Reverse Proxy</strong>: nginx on 443 routes TLS by ALPN to Apache (portal, <code>/ws</code> Asterisk WebRTC, <code>/chat/*</code> chat service) or coturn (TURNS), passing the real client address with the PROXY protocol.</li>
+<li><strong>Credential Safe</strong>: Prints full credentials in a formatted terminal summary and writes a protected file to <code>/root/aipbx-credentials.txt</code> (<code>chmod 600</code>).</li>
+</ol>
+<hr>
+<h2 id="2-how-traffic-flows">🌐 2. How Traffic Flows</h2>
+<p><img alt="How traffic reaches the server" src="img/traffic-flow.svg"></p>
+<ul>
+<li>nginx stream config: <code>/etc/nginx/aipbx-stream.conf</code></li>
+<li>Apache virtual host: <code>/etc/apache2/sites-available/aipbx.conf</code></li>
+<li>Apache only listens on loopback for HTTPS, so client addresses come from the PROXY protocol header
+  (fail2ban, login throttling and audit logs see the real IP).</li>
+</ul>
+<p>These files are managed by the installer and rewritten on every update — do not edit them by hand.</p>
+<hr>
+<h2 id="3-post-installation-verification">🔒 3. Post-Installation &amp; Verification</h2>
+<h3 id="31-access-the-management-portal">3.1 Access the Management Portal</h3>
+<p>Open your browser and navigate to:</p>
+<pre><code>https://&lt;your-server-ip-or-domain&gt;
+</code></pre>
+<p>Log in using:
+- <strong>Username</strong>: <code>admin</code>
+- <strong>Password</strong>: <em>(Found in <code>/root/aipbx-credentials.txt</code>)</em></p>
+<h3 id="32-service-health-check">3.2 Service Health Check</h3>
+<p>Run the following command to verify that all system services are active and running:</p>
+<pre><code class="language-bash">systemctl status asterisk mariadb nginx apache2 coturn aipbx-chat
+</code></pre>
+<h3 id="33-updating">3.3 Updating</h3>
+<p>Releases are published as git tags (<code>vX.Y.Z</code>, see <code>CHANGELOG.md</code>). To update an installation:</p>
+<pre><code class="language-bash">sudo aipbx-update --check   # installed vs. latest version
+sudo aipbx-update           # update to the latest release
+</code></pre>
+<p>or from the portal: <strong>System → System Update</strong> (admin only). The update:
+1. saves files under <code>/opt/aipbx</code> that were edited by hand and keeps them, unless the release changes the same file (then the release&rsquo;s version is used and the log names it). Asterisk is restarted only when the release needs it (an
+   Asterisk configuration file or package changed); you choose what happens to calls in progress: <code>--wait-calls</code> waits until they end, <code>--allow-calls</code> ends them. At a terminal it asks, and keys e and c end the calls or cancel while it waits.
+   Otherwise Asterisk is only reloaded and calls stay up. <code>--check</code> and the portal page say which applies;
+2. backs up the database, <code>/etc/ai-pbx.env</code> and <code>/etc/asterisk</code> to <code>/var/backups/aipbx/</code> (last 5 kept);
+3. checks out the release and runs <code>install.sh --upgrade</code> — database migrations, new packages and system settings are applied, <strong>passwords, certificate, admin password and firewall choices are kept</strong>;
+4. verifies the services and the portal; on a failure it restores the previous code, database and settings automatically. Then it tests every page in the background (minutes on a small server): a problem found there does not undo the update, and the System Update page reports it.</p>
+<p><strong>Installations older than 1.50.0</strong> are updated in two steps: <code>aipbx-update</code> first installs 1.50.0
+(the bridge release, which carries the old-to-new migrations), then the latest release. It does both
+steps in one run. An installation on 1.34.0–1.34.2 must
+first run <code>sudo git -C /opt/aipbx checkout -- web/bin/aipbx_ops.php</code>, see
+<a href="troubleshooting.md#system-update-fails-with-code-was-modified-by-hand">Troubleshooting</a>.</p>
+<p>Keep local customisations out of <code>/opt/aipbx</code> (use the portal, <code>/etc/ai-pbx.env</code> and <code>*_custom.conf</code> files) — they survive updates.</p>
+<h3 id="34-firewall-firewalld">3.4 Firewall (firewalld)</h3>
+<p>The installer configures <strong>firewalld</strong> and disables <code>ufw</code> (running both makes one
+close what the other opens). Afterwards, manage ports and allowed networks from the
+portal&rsquo;s <strong>Firewall</strong> page, or with <code>firewall-cmd</code>. Ports opened by default:</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80/tcp, 443/tcp</td>
+<td>Portal, WebRTC (WSS <code>/ws</code>), chat; TURNS too with <code>TURNS_PORT=443</code> (<a href="webrtc-nat.md">WebRTC, NAT and TURN</a>)</td>
+</tr>
+<tr>
+<td>5060/udp+tcp, 5061/tcp</td>
+<td>SIP / SIP-TLS</td>
+</tr>
+<tr>
+<td>10000-20000/udp</td>
+<td>RTP media</td>
+</tr>
+<tr>
+<td>4100-4999/udp</td>
+<td>T.38 fax (UDPTL)</td>
+</tr>
+<tr>
+<td>3478/udp+tcp, 5349/udp+tcp</td>
+<td>STUN/TURN</td>
+</tr>
+<tr>
+<td>49152-65535/udp</td>
+<td>TURN relay media</td>
+</tr>
+</tbody>
+</table>
+<p>Do not enable <code>ufw</code> on top of this.</p>
+<p><strong>Recommended:</strong> if only your carrier and local phones use SIP, allow 5060/5061 only from those
+addresses instead of the whole internet — see <a href="security.md#firewall">docs/security.md</a>.</p>
+<h3 id="35-certificates">3.5 Certificates</h3>
+<p>One certificate serves the portal, TURNS and SIP-TLS. Manage it on <strong>Security → Certificates</strong>: get a
+Let&rsquo;s Encrypt certificate (the domain in <code>PORTAL_DOMAIN</code> must point to the server and port 80 must be
+reachable), upload your own (PEM or PFX/P12), or go back to self-signed. Renewals are applied to
+Apache, coturn and Asterisk automatically. The same operations are available as <code>sudo aipbx-cert …</code>.
+A self-signed certificate breaks WebRTC TURNS — see <a href="certificates.md">docs/certificates.md</a>.</p>
+<h3 id="36-e-mail-relay">3.6 E-mail Relay</h3>
+<p>Fax-to-e-mail, voicemail notifications and invitations are sent through postfix. Set your relay on
+<strong>System → E-Mail</strong> — see <a href="mail.md">docs/mail.md</a>.</p>
+<h3 id="37-backups">3.7 Backups</h3>
+<p><code>aipbx-backup</code> runs every night at 02:30 (<code>/etc/cron.d/aipbx</code>) and writes
+<code>/var/backups/aipbx-daily/aipbx-YYYYmmdd-HHMM/</code> with a full database dump (<code>db.sql.gz</code>) and
+<code>config.tgz</code> (<code>/etc/ai-pbx.env</code>, <code>/etc/asterisk</code>, uploaded sounds, music on hold, certificates,
+the settings key <code>/var/lib/aipbx/settings.key</code> and the AI service token <code>/etc/aipbx/ai.token</code>).
+The settings key decrypts the secrets kept in the database (cloud AI and TTS keys, S3, mail): restore
+it together with the database, or those secrets have to be entered again. The backup is readable by
+root only; keep off-server copies just as private. Backups older than 14 days are removed. Optional settings in <code>/etc/ai-pbx.env</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AIPBX_BACKUP_DIR</code></td>
+<td><code>/var/backups/aipbx-daily</code></td>
+<td>where backups are written</td>
+</tr>
+<tr>
+<td><code>AIPBX_BACKUP_KEEP_DAYS</code></td>
+<td><code>14</code></td>
+<td>retention</td>
+</tr>
+<tr>
+<td><code>AIPBX_BACKUP_COPY_TO</code></td>
+<td>—</td>
+<td>rsync destination for an off-server copy (<code>user@host:/path</code>, root&rsquo;s SSH key)</td>
+</tr>
+</tbody>
+</table>
+<p>Run one by hand with <code>sudo aipbx-backup</code>; results are logged to <code>/var/log/aipbx/backup.log</code>.
+Call recordings are not included — copy <code>/var/spool/asterisk/monitor</code> separately. Restore a database
+with <code>zcat db.sql.gz | sudo mysql</code> and the files with <code>sudo tar xzf config.tgz -C /</code>. Other databases on the same server are not backed up.</p>
+<h3 id="38-next-steps">3.8 Next Steps</h3>
+<p>Trunks, routes, roles, recordings, sounds and troubleshooting: <a href="README.md">documentation</a>.</p>
+<hr>
+<h2 id="key-file-locations">📁 Key File Locations</h2>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>File Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installed code (git checkout of a release)</td>
+<td><code>/opt/aipbx</code> (<code>VERSION</code> = installed version)</td>
+</tr>
+<tr>
+<td>Generated credentials (delete after noting)</td>
+<td><code>/root/aipbx-credentials.txt</code></td>
+</tr>
+<tr>
+<td>Service secrets</td>
+<td><code>/etc/ai-pbx.env</code> (<code>640 root:asterisk</code>)</td>
+</tr>
+<tr>
+<td>Web document root</td>
+<td><code>/var/www/html</code> → <code>/opt/aipbx/web</code></td>
+</tr>
+<tr>
+<td>Generated Asterisk configuration</td>
+<td><code>/etc/asterisk/pbx/</code></td>
+</tr>
+<tr>
+<td>nginx 443 edge</td>
+<td><code>/etc/nginx/aipbx-stream.conf</code></td>
+</tr>
+<tr>
+<td>Apache virtual host</td>
+<td><code>/etc/apache2/sites-available/aipbx.conf</code></td>
+</tr>
+<tr>
+<td>coturn</td>
+<td><code>/etc/turnserver.conf</code></td>
+</tr>
+<tr>
+<td>Chat service unit</td>
+<td><code>/etc/systemd/system/aipbx-chat.service</code></td>
+</tr>
+<tr>
+<td>Root helper used by the portal</td>
+<td><code>/usr/local/sbin/aipbx-priv</code></td>
+</tr>
+<tr>
+<td>Updater</td>
+<td><code>/usr/local/sbin/aipbx-update</code></td>
+</tr>
+<tr>
+<td>Update backups / log</td>
+<td><code>/var/backups/aipbx/</code> · <code>/var/log/aipbx/update.log</code></td>
+</tr>
+<tr>
+<td>Daily backups / log</td>
+<td><code>/var/backups/aipbx-daily/</code> · <code>/var/log/aipbx/backup.log</code></td>
+</tr>
+<tr>
+<td>Fax archive</td>
+<td><code>/var/www/faxes/</code></td>
+</tr>
+<tr>
+<td>Call recordings (converted to MP3 every 5 min)</td>
+<td><code>/var/spool/asterisk/monitor/</code></td>
+</tr>
+<tr>
+<td>Uploaded / Turkish sounds</td>
+<td><code>/var/lib/asterisk/sounds/custom/</code> · <code>/var/lib/asterisk/sounds/tr/</code> (from the <code>asterisk-core-sounds-tr-*.tar.xz</code> packages)</td>
+</tr>
+<tr>
+<td>Apache sandbox override</td>
+<td><code>/etc/systemd/system/apache2.service.d/override.conf</code></td>
+</tr>
+<tr>
+<td>Portal fail2ban overrides</td>
+<td><code>/etc/fail2ban/jail.d/zz-ai-pbx.local</code></td>
+</tr>
+<tr>
+<td>Maintenance cron jobs</td>
+<td><code>/etc/cron.d/aipbx</code></td>
+</tr>
+</tbody>
+</table>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

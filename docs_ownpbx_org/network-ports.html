@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnPBX Network Ports & Firewall Matrix — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html" class="current">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="ownpbx-network-ports-firewall-matrix">OwnPBX Network Ports &amp; Firewall Matrix</h1>
+<p>This document details all network ports, protocols, and access scopes required by OwnPBX for VoIP signaling, RTP media, WebRTC, administration, and provisioning.</p>
+<hr>
+<h2 id="1-complete-port-matrix">1. Complete Port Matrix</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Port Range</th>
+<th style="text-align: left;">Protocol</th>
+<th style="text-align: left;">Service / Purpose</th>
+<th style="text-align: left;">Default Scope</th>
+<th style="text-align: center;">Reverse Proxy Bypass</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>5060</strong></td>
+<td style="text-align: left;">UDP / TCP</td>
+<td style="text-align: left;">SIP Signaling</td>
+<td style="text-align: left;">Public / LAN</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">Desk phones, external trunks, softphones.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5061</strong></td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">SIP-TLS Signaling</td>
+<td style="text-align: left;">Public / LAN</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">Encrypted SIP signaling over TLS.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>10000–20000</strong></td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">RTP / SRTP Media Streams</td>
+<td style="text-align: left;">Public / LAN</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">2-way audio &amp; video RTP packets. Must route directly.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>80</strong></td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">HTTP Web &amp; Provisioning</td>
+<td style="text-align: left;">Public / LAN</td>
+<td style="text-align: center;">NO</td>
+<td style="text-align: left;">Web portal, phone auto-provisioning, ACME HTTP-01.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>443</strong></td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">HTTPS Web Portal &amp; API</td>
+<td style="text-align: left;">Public / LAN</td>
+<td style="text-align: center;">NO</td>
+<td style="text-align: left;">Secure web interface, REST API, WebRTC WSS upgrade, TURNS, and SIP over TLS for phone regions that use it (<a href="phones.html#sip-over-tls-on-port-443">phones</a>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8089</strong></td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Asterisk WSS</td>
+<td style="text-align: left;">Localhost (127.0.0.1)</td>
+<td style="text-align: center;">NO</td>
+<td style="text-align: left;">Not used by clients and never opened: browsers and the mobile apps use 443 <code>/ws</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8088</strong></td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">Asterisk HTTP / WS</td>
+<td style="text-align: left;">Localhost (127.0.0.1)</td>
+<td style="text-align: center;">NO</td>
+<td style="text-align: left;">Behind <code>/ws</code> of the portal. A reverse proxy connects to the portal, not to this port.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3478</strong></td>
+<td style="text-align: left;">UDP / TCP</td>
+<td style="text-align: left;">STUN / TURN (coturn)</td>
+<td style="text-align: left;">Public</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">NAT traversal candidate discovery &amp; media relay.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5349</strong></td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">TURNS TLS (coturn)</td>
+<td style="text-align: left;">Public</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">Encrypted TLS TURN relay for strict networks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>51820</strong> / <strong>1194</strong></td>
+<td style="text-align: left;">UDP (OpenVPN also TCP)</td>
+<td style="text-align: left;">VPN server, default ports, off by default (<a href="vpn.html">VPN</a>)</td>
+<td style="text-align: left;">Public WAN</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">Opened only while the VPN server is on, on the port chosen on the page</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>69</strong></td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">TFTP Phone Provisioning</td>
+<td style="text-align: left;">LAN only</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">Legacy desk phone configuration and firmware.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>9061</strong></td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">HEP / Homer SIP Capture</td>
+<td style="text-align: left;">Internal / LAN</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">Encapsulated SIP packet capture for monitoring.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5038</strong></td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">AMI (Asterisk Manager)</td>
+<td style="text-align: left;">Localhost (127.0.0.1)</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">Internal PBX daemon management. <strong>Never expose.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3306</strong></td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">MariaDB Database</td>
+<td style="text-align: left;">Localhost (127.0.0.1)</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+<td style="text-align: left;">Internal PBX relational database. <strong>Never expose.</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-traffic-classification-security-zones">2. Traffic Classification &amp; Security Zones</h2>
+<h3 id="a-public-wan-internet-facing">A. Public WAN (Internet-Facing)</h3>
+<p>If you provide remote softphone access, remote mobile app calling, or SIP trunks over the public internet:
+- <strong>Allow Inbound</strong>: <code>80/tcp</code>, <code>443/tcp</code>, <code>5060/udp,tcp</code>, <code>5061/tcp</code>, <code>10000:20000/udp</code>, <code>3478/udp,tcp</code>, <code>5349/tcp</code>.
+- <strong>Behind Reverse Proxy</strong>: Only <code>80/tcp</code> and <code>443/tcp</code> go through the reverse proxy. All SIP and RTP ports (<code>5060</code>, <code>5061</code>, <code>10000-20000/udp</code>) <strong>MUST route directly</strong> to the server host.
+- <strong>Fail2ban Protection</strong>: OwnPBX automatically monitors authentication attempts on SIP and Web with built-in jails.</p>
+<h3 id="b-internal-lan-only">B. Internal LAN Only</h3>
+<ul>
+<li><strong>69/udp (TFTP)</strong>: Desk phones fetching initial bootstrap firmware. Restrict to internal voice VLANs (e.g., <code>192.168.10.0/24</code>).</li>
+<li><strong>9061/udp (HEP)</strong>: Homer or Sipcapture monitoring collector. Restrict to your private monitoring subnet.</li>
+</ul>
+<h3 id="c-localhost-only-127001">C. Localhost Only (<code>127.0.0.1</code>)</h3>
+<ul>
+<li><strong>5038/tcp (AMI)</strong>: Asterisk Manager Interface credentials allow administrative execution. Bound strictly to <code>127.0.0.1</code>.</li>
+<li><strong>3306/tcp (MariaDB)</strong>: Core database. Bound strictly to <code>127.0.0.1</code>.</li>
+</ul>
+<hr>
+<h2 id="3-voip-nat-routing-guidelines">3. VoIP &amp; NAT Routing Guidelines</h2>
+<h3 id="1-disable-sip-alg-application-layer-gateway">1. Disable SIP ALG (Application Layer Gateway)</h3>
+<p>Router and firewall SIP ALG implementations frequently corrupt SIP packet headers, SDP payloads, and Via branches.</p>
+<blockquote>
+<p><strong>IMPORTANT</strong>: Disable SIP ALG, SIP Inspection, or SIP Fixup on all edge routers and firewalls.</p>
+</blockquote>
+<h3 id="2-rtp-port-forwarding">2. RTP Port Forwarding</h3>
+<p>Ensure your edge firewall or NAT gateway forwards the entire UDP port range <code>10000:20000</code> to the OwnPBX host. Asymmetrical or missing UDP forwarding causes &ldquo;one-way audio&rdquo; or dropped calls after 30 seconds.</p>
+<h3 id="3-external-ip-local-networks">3. External IP &amp; Local Networks</h3>
+<p>On the PBX portal at <strong>PBX Settings → PJSIP &amp; Net</strong>:
+- Set <strong>External IP Address</strong> to your public WAN IP or dynamic DNS hostname.
+- Set <strong>Local Network &amp; VPN Subnets</strong> to your internal subnets (e.g., <code>192.168.1.0/24, 10.0.0.0/8</code>). This ensures Asterisk rewrites SDP addresses correctly for public versus internal callers.</p>
+<hr>
+<h2 id="4-the-firewall-page">4. The Firewall page</h2>
+<p><strong>Security → Firewall</strong> holds these rules in the portal, common to every card or per card; see
+<a href="security.html#firewall">Security → Firewall</a>. The recipes below are for servers without it.</p>
+<hr>
+<h2 id="5-production-firewall-recipes">5. Production Firewall Recipes</h2>
+<h3 id="a-ufw-ubuntu-debian">A. UFW (Ubuntu / Debian)</h3>
+<pre><code class="language-bash"># Set default policies
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# Management &amp; Web
+sudo ufw allow 22/tcp comment 'SSH'
+sudo ufw allow 80/tcp comment 'HTTP / ACME'
+sudo ufw allow 443/tcp comment 'HTTPS Portal'
+
+# SIP Signaling
+sudo ufw allow 5060/udp comment 'SIP UDP'
+sudo ufw allow 5060/tcp comment 'SIP TCP'
+sudo ufw allow 5061/tcp comment 'SIP-TLS'
+
+# RTP Audio / Video Media Range
+sudo ufw allow 10000:20000/udp comment 'RTP Audio Media'
+
+# WebRTC STUN / TURNS
+sudo ufw allow 3478/udp comment 'STUN / TURN UDP'
+sudo ufw allow 3478/tcp comment 'STUN / TURN TCP'
+sudo ufw allow 5349/tcp comment 'TURNS TLS'
+
+# Enable firewall
+sudo ufw enable
+</code></pre>
+<h3 id="b-firewalld-rhel-rocky-almalinux">B. firewalld (RHEL / Rocky / AlmaLinux)</h3>
+<pre><code class="language-bash">sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+
+sudo firewall-cmd --permanent --add-port=5060/udp
+sudo firewall-cmd --permanent --add-port=5060/tcp
+sudo firewall-cmd --permanent --add-port=5061/tcp
+sudo firewall-cmd --permanent --add-port=10000-20000/udp
+sudo firewall-cmd --permanent --add-port=3478/udp
+sudo firewall-cmd --permanent --add-port=3478/tcp
+sudo firewall-cmd --permanent --add-port=5349/tcp
+
+sudo firewall-cmd --reload
+</code></pre>
+<h3 id="c-aws-cloud-security-group-rules">C. AWS / Cloud Security Group Rules</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Protocol</th>
+<th style="text-align: left;">Port Range</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">SSH</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">Admin IP / Bastion</td>
+<td style="text-align: left;">Management</td>
+</tr>
+<tr>
+<td style="text-align: left;">HTTP</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">80</td>
+<td style="text-align: left;">0.0.0.0/0</td>
+<td style="text-align: left;">Portal &amp; Auto-Provisioning</td>
+</tr>
+<tr>
+<td style="text-align: left;">HTTPS</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">443</td>
+<td style="text-align: left;">0.0.0.0/0</td>
+<td style="text-align: left;">Encrypted Web Portal</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom UDP</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">5060</td>
+<td style="text-align: left;">0.0.0.0/0 or Trunk IP</td>
+<td style="text-align: left;">SIP Signaling</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom TCP</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">5060–5061</td>
+<td style="text-align: left;">0.0.0.0/0 or Trunk IP</td>
+<td style="text-align: left;">SIP / SIP-TLS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom UDP</td>
+<td style="text-align: left;">UDP</td>
+<td style="text-align: left;">10000–20000</td>
+<td style="text-align: left;">0.0.0.0/0</td>
+<td style="text-align: left;">RTP Two-Way Voice Streams</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom UDP/TCP</td>
+<td style="text-align: left;">UDP/TCP</td>
+<td style="text-align: left;">3478</td>
+<td style="text-align: left;">0.0.0.0/0</td>
+<td style="text-align: left;">STUN / TURN NAT Relay</td>
+</tr>
+<tr>
+<td style="text-align: left;">Custom TCP</td>
+<td style="text-align: left;">TCP</td>
+<td style="text-align: left;">5349</td>
+<td style="text-align: left;">0.0.0.0/0</td>
+<td style="text-align: left;">TURNS TLS Relay</td>
+</tr>
+</tbody>
+</table>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

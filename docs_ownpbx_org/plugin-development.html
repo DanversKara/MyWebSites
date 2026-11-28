@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin System & Developer Guide — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html" class="current">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="plugin-system-developer-guide">Plugin System &amp; Developer Guide</h1>
+<p>OwnPBX includes a modular <strong>Plugin Catalog &amp; Custom <code>.zip</code> Plugin Engine</strong> (<code>PluginManager</code>) integrated with <code>/api/v1/*</code> and Outbound Webhooks.</p>
+<ul>
+<li>📦 <strong>Bundled catalog (<code>plugins/&lt;slug&gt;/</code>)</strong>: Ships in the repository. Official plugins: <code>google-auth</code>, <code>oidc-auth</code>, <code>saml-auth</code>, <code>ms-teams</code>, <code>web-widgets</code>, <code>ai-cloud</code>, <code>ai-tts</code>, <code>ai-apps</code>, <code>ai-models</code>. Fresh installations start lean; administrators enable only the plugins they need under <strong>Integration → Plugin Catalog</strong> (<code>/plugins</code>). Existing installations automatically keep previously configured integrations enabled on upgrade.</li>
+<li>🌐 <strong>Community plugins</strong>: published in <a href="https://github.com/mahirgul/AiPBX-plugins">AiPBX-plugins</a> (<code>plugins/community/&lt;slug&gt;/</code>) and installed as an uploaded <code>.zip</code>. Bundled plugins are maintained in the main repository; community plugins are maintained in the separate plugin repository.</li>
+<li>📤 <strong>Custom Uploaded Plugins (<code>/var/lib/aipbx/plugins/&lt;slug&gt;/</code>)</strong>: Any developer or administrator can package a custom integration into a <code>.zip</code> archive and upload it directly in <strong>Integration → Plugin Catalog → Upload Custom Plugin (<code>.zip</code>)</strong>.</li>
+</ul>
+<p><strong>A working example of every hook:</strong> <a href="https://github.com/mahirgul/AiPBX-plugins/tree/main/examples/sample-plugin"><code>examples/sample-plugin</code></a>
+in AiPBX-plugins. It changes nothing on the PBX; copy it to start a new plugin.</p>
+<hr>
+<h2 id="1-package-layout-plg_-database-tables">📦 1. Package Layout &amp; <code>plg_*</code> Database Tables</h2>
+<p>A plugin is a folder (or <code>.zip</code> archive) containing <code>plugin.json</code> at its root, an optional <code>schema.sql</code> for creating dedicated <code>plg_*</code> MySQL tables, plus optional hook files:</p>
+<pre><code>my-crm-bridge/
+├── plugin.json          # 📋 Required: manifest, tables, hooks, scopes, settings_schema
+├── schema.sql           # 🗄️ Optional: CREATE TABLE IF NOT EXISTS plg_&lt;name&gt; (...) statements
+├── events/
+│   └── handler.php      # ⚡ Optional: async event hook handler (call.*, voicemail.*, fax.*)
+├── worker/
+│   └── tick.php         # ⏱️ Optional: background worker hook run by aipbx-webhook-worker
+├── public/
+│   └── handler.php      # 🌐 Optional: endpoint served at /api/plugins/&lt;slug&gt;/&lt;subPath&gt;
+├── sync/
+│   └── Sync.php         # ☎️ Optional: Asterisk config generator hook
+└── admin/
+    ├── action.php       # 🔄 Optional: pre-render POST / CSV export handler
+    └── page.php         # 🖥️ Optional: custom admin UI rendered on /plugins/&lt;slug&gt;
+</code></pre>
+<h3 id="dedicated-plugin-mysql-tables-plg_-prefix-rule">🗄️ Dedicated Plugin MySQL Tables (<code>plg_</code> Prefix Rule)</h3>
+<p>When a plugin needs relational tables (such as campaigns, call queues, or logs beyond the 500-item <code>sys_plugin_kv</code> store):
+1. 📄 Place a <code>schema.sql</code> file in the plugin root and list the table names under <code>"tables": ["plg_my_table"]</code> in <code>plugin.json</code>.
+2. 🛡️ <strong>Strict Prefix Sandbox</strong>: Every table in <code>schema.sql</code> <strong>must</strong> start with <code>plg_</code> (<code>CREATE TABLE IF NOT EXISTS plg_&lt;name&gt; (...)</code>). <code>PluginManager::parseAndValidatePluginSchemaSql()</code> rejects any statement that touches core tables (<code>sys_*</code>, <code>pbx_*</code>, <code>cdrs</code>) or contains destructive DDL (<code>DROP</code>, <code>ALTER</code>, <code>TRUNCATE</code>).
+3. 🔄 <strong>Lifecycle</strong>: Tables are automatically created when the plugin is enabled, preserved when disabled, and dropped when uninstalled.</p>
+<hr>
+<h2 id="2-pluginjson-manifest-reference">2. <code>plugin.json</code> Manifest Reference</h2>
+<pre><code class="language-json">{
+    &quot;slug&quot;: &quot;my-crm-bridge&quot;,
+    &quot;name&quot;: &quot;My CRM Bridge&quot;,
+    &quot;name_i18n&quot;: {
+        &quot;tr&quot;: &quot;Özel CRM Köprüsü&quot;,
+        &quot;en&quot;: &quot;My CRM Bridge&quot;
+    },
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;author&quot;: &quot;Your Company&quot;,
+    &quot;author_url&quot;: &quot;https://example.com&quot;,
+    &quot;type&quot;: &quot;community&quot;,
+    &quot;category&quot;: &quot;integration&quot;,
+    &quot;icon&quot;: &quot;fas fa-address-book&quot;,
+    &quot;icon_style&quot;: &quot;color: #10b981;&quot;,
+    &quot;description&quot;: &quot;Push call events to CRM and display recent synced calls.&quot;,
+    &quot;description_i18n&quot;: {
+        &quot;tr&quot;: &quot;Çağrı olaylarını CRM sistemine iletir ve son çağrıları gösterir.&quot;,
+        &quot;en&quot;: &quot;Push call events to CRM and display recent synced calls.&quot;
+    },
+    &quot;scopes&quot;: [&quot;calls:read&quot;, &quot;cdr:read&quot;],
+    &quot;hooks&quot;: {
+        &quot;events&quot;: [&quot;call.started&quot;, &quot;call.ended&quot;, &quot;voicemail.created&quot;],
+        &quot;sync_domain&quot;: &quot;general_dialplan&quot;,
+        &quot;admin_page&quot;: {
+            &quot;group&quot;: &quot;integrations&quot;
+        }
+    },
+    &quot;settings_schema&quot;: [
+        {
+            &quot;key&quot;: &quot;enabled_push&quot;,
+            &quot;type&quot;: &quot;boolean&quot;,
+            &quot;default&quot;: &quot;1&quot;,
+            &quot;label&quot;: &quot;Enable CRM Push&quot;,
+            &quot;label_i18n&quot;: { &quot;tr&quot;: &quot;CRM Gönderimini Etkinleştir&quot; }
+        },
+        {
+            &quot;key&quot;: &quot;crm_url&quot;,
+            &quot;type&quot;: &quot;text&quot;,
+            &quot;default&quot;: &quot;https://crm.example.com/api/calls&quot;,
+            &quot;placeholder&quot;: &quot;https://crm.example.com/api/calls&quot;,
+            &quot;label&quot;: &quot;CRM Webhook URL&quot;,
+            &quot;label_i18n&quot;: { &quot;tr&quot;: &quot;CRM Webhook Adresi&quot; }
+        },
+        {
+            &quot;key&quot;: &quot;crm_api_key&quot;,
+            &quot;type&quot;: &quot;password&quot;,
+            &quot;secret&quot;: true,
+            &quot;default&quot;: &quot;&quot;,
+            &quot;label&quot;: &quot;CRM API Key&quot;,
+            &quot;label_i18n&quot;: { &quot;tr&quot;: &quot;CRM API Anahtarı&quot; }
+        }
+    ]
+}
+</code></pre>
+<h3 id="automatic-settings-form-encryption">Automatic Settings Form &amp; Encryption</h3>
+<ul>
+<li>You do <strong>not</strong> need to write HTML forms for your plugin&rsquo;s settings: <code>settings_schema</code> is automatically rendered on <code>/plugins/&lt;slug&gt;</code>.</li>
+<li>Supported field types: <code>text</code>, <code>number</code>, <code>password</code>, <code>boolean</code> (<code>checkbox</code>), <code>select</code> (<code>"options": {"k": "Label"}</code>), and <code>textarea</code>.</li>
+<li>Any field with <code>"secret": true</code> is automatically encrypted at rest using <code>SecretBox</code> (AES-256-GCM / Sodium) in <code>sys_plugin_settings</code> and masked in the UI.</li>
+<li>When <code>"scopes"</code> are declared, <code>PluginManager::enable()</code> automatically issues a dedicated loopback Bearer API key (<code>_worker_api_token</code>) and revokes it when the plugin is disabled or uninstalled.</li>
+</ul>
+<hr>
+<h2 id="3-hook-points">3. Hook Points</h2>
+<h3 id="a-event-hook-eventshandlerphp">A. Event Hook (<code>events/handler.php</code>)</h3>
+<p>Triggered asynchronously by <code>aipbx-webhook-worker.service</code> whenever an event listed in <code>hooks.events</code> occurs (<code>call.started</code>, <code>call.answered</code>, <code>call.ended</code>, <code>call.missed</code>, <code>voicemail.created</code>, <code>fax.received</code>, <code>fax.sent</code>, <code>queue.CallEntered</code>, <code>queue.AgentConnect</code>, <code>queue.Abandon</code>, <code>config.sync_applied</code>).</p>
+<p>Return a callable receiving <code>(string $eventName, array $envelope, array $settings)</code>:</p>
+<pre><code class="language-php">&lt;?php
+return static function (string $eventName, array $envelope, array $settings): void {
+    if (($settings['enabled_push'] ?? '0') !== '1') {
+        return;
+    }
+
+    // Store in the built-in plugin Key-Value store (sys_plugin_kv)
+    $eventId = (string)($envelope['id'] ?? uniqid('ev_', true));
+    PluginManager::kvSet('my-crm-bridge', 'recent_calls', $eventId, [
+        'event' =&gt; $eventName,
+        'data'  =&gt; $envelope['data'] ?? [],
+        'time'  =&gt; $envelope['occurred_at'] ?? gmdate('Y-m-d\TH:i:s\Z'),
+    ]);
+};
+</code></pre>
+<h3 id="b-asterisk-configuration-hook-syncsyncphp">B. Asterisk Configuration Hook (<code>sync/Sync.php</code>)</h3>
+<p>Triggered when Asterisk configuration changes are applied (<code>general_dialplan</code> or full sync).</p>
+<p>Return a callable receiving <code>(string $slug, array $settings)</code>:</p>
+<pre><code class="language-php">&lt;?php
+return static function (string $slug, array $settings): void {
+    $content = &quot;; Auto-generated by plugin {$slug}\n&quot;;
+    writePBXConf(&quot;extensions_plugin_{$slug}.conf&quot;, $content);
+};
+</code></pre>
+<p>Files named <code>pjsip_plugin_&lt;slug&gt;.conf</code>, <code>extensions_plugin_&lt;slug&gt;.conf</code>, or <code>hep_plugin_&lt;slug&gt;.conf</code> inside <code>/etc/asterisk/pbx/</code> are automatically removed when the plugin is disabled or uninstalled.</p>
+<h3 id="c-custom-admin-page-adminpagephp">C. Custom Admin Page (<code>admin/page.php</code>)</h3>
+<p>Rendered below the automatic settings card on <code>/plugins/&lt;slug&gt;</code>. Runs inside an output-buffered error sandbox so any UI exception is caught cleanly without breaking the portal:</p>
+<pre><code class="language-php">&lt;?php
+$recent = PluginManager::kvList('my-crm-bridge', 'recent_calls', 20);
+?&gt;
+&lt;div class=&quot;card&quot;&gt;
+    &lt;div class=&quot;card-header&quot;&gt;
+        &lt;div class=&quot;card-title&quot;&gt;&lt;i class=&quot;fas fa-list&quot;&gt;&lt;/i&gt; Recent Synced Calls (&lt;?php echo count($recent); ?&gt;)&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style=&quot;padding: 16px;&quot;&gt;
+        &lt;pre&gt;&lt;?php echo htmlspecialchars(json_encode($recent, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); ?&gt;&lt;/pre&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h3 id="d-other-hooks">D. Other hooks</h3>
+<ul>
+<li><strong><code>worker/tick.php</code></strong> (<code>"worker": true</code>): returns <code>function (string $slug, array $settings)</code>, called by
+  <code>aipbx-webhook-worker</code> every ~2 s. Keep your own clock (e.g. in <code>sys_plugin_kv</code>) for slower jobs and
+  keep each call short.</li>
+<li><strong><code>public/handler.php</code></strong> (<code>"public_endpoints": true</code>): returns <code>function (string $subPath, array $settings)</code>
+  for <code>/api/plugins/&lt;slug&gt;/&lt;subPath&gt;</code>. <strong>There is no sign-in on this URL</strong>; check the caller yourself.
+  Plain HTTP is accepted only from <code>127.0.0.1</code> (Asterisk <code>CURL()</code>), everyone else is redirected to HTTPS.</li>
+<li><strong><code>admin/action.php</code></strong>: returns <code>function (string $slug, array $settings): array</code>, run on every request
+  to <code>/plugins/&lt;slug&gt;</code> before the page is drawn. Check CSRF (<code>verifyCSRFToken($_POST['csrf_token'])</code>) for
+  your own forms; return <code>['message' =&gt; ...]</code>, <code>['error' =&gt; ...]</code> or <code>[]</code>.</li>
+<li><strong><code>user_page</code></strong> (OwnPBX 1.71+): a page for signed-in users, not only administrators, at <code>/apps/&lt;slug&gt;</code>,
+  with a line in the sidebar under the dashboard group. Declare it in <code>hooks</code>:
+  <code>"user_page": {"label": "Messages", "label_i18n": {"tr": "Mesajlar"}, "icon": "fas fa-comment-sms"}</code>.
+  <code>user/page.php</code> draws it with <code>$slug</code>, <code>$settings</code>, <code>$user</code> (the signed-in user&rsquo;s row) and <code>$csrf_token</code>.
+  <code>user/visible.php</code> (optional) returns <code>function (array $user, array $settings): bool</code> and decides who
+  sees the line and may open the page; without it every signed-in user does. On POST the core checks the
+  CSRF token and runs <code>user/action.php</code>, <code>function (string $slug, array $settings, array $user): array</code>;
+  return <code>['message' =&gt; ...]</code> or <code>['error' =&gt; ...]</code> for a form, or <code>['json' =&gt; [...]]</code> to answer a script.
+  Check what the user may touch yourself: the page is open to every signed-in user <code>visible.php</code> lets in.</li>
+<li><strong>Alerts in the bell</strong> (OwnPBX 1.50.8+): <code>NoticeService::raise($key, 'warn'|'fail', $title, $message, $link, $slug)</code>
+  opens or updates one problem, <code>NoticeService::resolve($key)</code> ends it. Raise the same key on every pass
+  while the problem lasts and resolve it when it is gone; the bell shows it to administrators until then,
+  and the health check <em>Other alerts</em> e-mails it to the health recipients.
+  Prefix keys with your slug, pass your slug as the last argument (a disabled plugin&rsquo;s alerts are hidden),
+  and check <code>class_exists('NoticeService')</code> for older OwnPBX versions.</li>
+</ul>
+<hr>
+<h3 id="requires_aipbx-ownpbx-172"><code>requires_aipbx</code> (OwnPBX 1.72+)</h3>
+<p><code>"requires_aipbx": "1.71.0"</code> in <code>plugin.json</code>: an older OwnPBX refuses to install the plugin and says which
+version it needs, instead of the plugin failing at its first missing hook.</p>
+<h2 id="4-packaging-and-uploading-your-custom-zip-plugin">4. Packaging and Uploading Your Custom <code>.zip</code> Plugin</h2>
+<ol>
+<li>Package your plugin folder into a <code>.zip</code> file:
+   <code>bash
+   zip -r my-crm-bridge.zip my-crm-bridge/</code></li>
+<li>In the OwnPBX portal, go to <strong>Integration → Plugin Catalog</strong> (<code>/plugins</code>).</li>
+<li>Click <strong>Upload Custom Plugin (<code>.zip</code>)</strong> and select <code>my-crm-bridge.zip</code>.</li>
+<li>OwnPBX validates the archive (blocks path traversal, checks <code>plugin.json</code>, and runs <code>php -l</code> syntax checks on every <code>.php</code> file), extracts it to <code>/var/lib/aipbx/plugins/my-crm-bridge/</code>, enables it, and adds it to the sidebar menu (<code>Integrations</code> or <code>AI</code>).</li>
+</ol>
+<hr>
+<h3 id="from-the-community-catalog-ownpbx-172">From the community catalog (OwnPBX 1.72+)</h3>
+<p>Community plugins live in <a href="https://github.com/DanversKara/plugins.OwnPBX.org">DanversKara/plugins.OwnPBX.org</a> under
+<code>plugins/community/&lt;slug&gt;/</code>. Its CI builds each one as <code>&lt;slug&gt;.zip</code> (the <code>tests/</code> folder left out) with
+<code>catalog.json</code> (slug, name, version, SHA-256) on the release <code>catalog</code>. On <strong>Integration → Plugin Catalog</strong>,
+<strong>Show community plugins from the catalog</strong> (off by default) lists them with <strong>Install &amp; Enable</strong>, and
+<strong>Update to vX</strong> when the catalog has a newer version of an installed one. The download is checked
+against the catalog&rsquo;s SHA-256 and then installed exactly like an uploaded <code>.zip</code>.</p>
+<h2 id="5-safety-fault-isolation-safe-mode">5. Safety &amp; Fault Isolation (&ldquo;Safe Mode&rdquo;)</h2>
+<ul>
+<li>Every plugin hook (<code>events/handler.php</code>, <code>sync/Sync.php</code>, <code>admin/page.php</code>) is wrapped in an isolated <code>try / catch (\Throwable)</code> block.</li>
+<li>If a plugin throws <strong>5 consecutive runtime errors</strong>, <code>PluginManager</code> automatically disables the plugin (<strong>Safe Mode</strong>), removes its generated Asterisk <code>.conf</code> files, and records a <code>plugin_safe_mode</code> entry in <strong>Security → Audit Log</strong> (<code>/audit-log</code>).</li>
+</ul>
+<h2 id="6-development-requirements-and-release-checklist">6. Development Requirements and Release Checklist</h2>
+<p>Apply these requirements to new plugins and changes to existing plugins. The checks below are review
+and test requirements; the plugin loader does not enforce all of them. Safe Mode catches runtime
+errors, but it is not a security boundary for PHP code, network access, or database queries.</p>
+<h3 id="access-control-and-secrets">Access control and secrets</h3>
+<ul>
+<li>Treat every <code>public/handler.php</code> route as anonymous until the handler authenticates it. A plugin&rsquo;s
+  enabled state, declared scopes, and HTTPS do not authenticate callers. Validate the path, HTTP method,
+  input types, lengths and required fields before any database write, notification or paid API request.</li>
+<li>For Asterisk-only callbacks, require an exact loopback <code>REMOTE_ADDR</code> (<code>127.0.0.1</code> or <code>::1</code>) and a
+  per-installation random secret. Do not accept <code>X-Forwarded-For</code> as proof of loopback access. Send the
+  secret through authenticated loopback requests, compare it with <code>hash_equals</code>, and reject missing/empty
+  secrets. With Asterisk, use scalar <code>CURLOPT(userpwd)</code> credentials and clear them after the request.
+  Avoid adding secret <code>httpheader</code> values: repeated calls accumulate headers, and setting an empty
+  header does not reliably remove previous values.</li>
+<li>For provider webhooks, verify the provider&rsquo;s documented signature against the original body/URL,
+  including timestamp/replay checks where supported. If signatures are unavailable, require a strong
+  random webhook secret. Keep secret URLs out of logs. Authentication does not make media URLs safe.</li>
+<li>Enforce per-user ownership on every read, send, download, export and update. Hiding a menu item or
+  checking that a user is signed in does not authorize access to a supplied number or record ID.
+  Validate CSRF tokens on session-authenticated mutations; use POST for those mutations.</li>
+<li>Store credentials with secret settings (<code>secret: true</code> or <code>PluginManager::setSetting(..., true)</code>).
+  Keys beginning with <code>_</code> are omitted from <code>getAllSettings()</code> and hook <code>$settings</code>; retrieve a private
+  token explicitly with <code>PluginManager::getSetting($slug, '_lookup_token')</code>. Generate tokens once,
+  preserve them across normal syncs, and document rotation and revocation.</li>
+<li>Escape dynamic HTML and keep credentials, message bodies and personal data out of error responses
+  and routine logs. Bound request size and rate, particularly for routes that can incur provider costs.</li>
+</ul>
+<h3 id="outbound-http-and-media-downloads">Outbound HTTP and media downloads</h3>
+<ul>
+<li>Keep provider API destinations fixed or explicitly configured by an administrator. Treat URLs from
+  webhook bodies, messages and remote responses as untrusted, even when the webhook signature is valid.</li>
+<li>For untrusted URLs, allow only the required scheme (normally HTTPS) and ports. Reject URL credentials,
+  loopback, private, link-local, reserved and other non-public IPv4/IPv6 destinations. Validate DNS
+  results and pin the connection to a validated address to prevent DNS rebinding; retain TLS hostname
+  and certificate verification. An intentionally configured internal service needs a separate,
+  explicit destination policy, not a general bypass for incoming media links.</li>
+<li>Disable redirects unless needed. If enabled, validate every redirect destination under the same
+  policy before connecting. Never forward provider credentials to an unrelated host.</li>
+<li>Set connection and total timeouts. Enforce download size while streaming, including responses without
+  <code>Content-Length</code>; a size check after buffering the entire body is insufficient. Limit attachment
+  count, check content types, and serve executable/unknown formats as downloads with <code>nosniff</code>.</li>
+<li>Handle transport errors, non-success HTTP status, malformed JSON and provider-specific error fields.
+  An HTTP 200 alone does not prove a successful operation. Do not report a send as successful merely
+  because an ID is missing and a local replacement was generated.</li>
+</ul>
+<h3 id="database-events-and-duplicate-processing">Database, events and duplicate processing</h3>
+<ul>
+<li>Verify table and column names against actual core migrations and the minimum supported release.
+  Do not assume a table exists from its name. Test optional-plugin dependencies both enabled and absent.
+  Use prepared statements and the plugin&rsquo;s declared <code>plg_*</code> tables for plugin-owned data.</li>
+<li>Test with the real database engine and application permissions. The portal database user is DML-only;
+  do not run ad-hoc schema changes from a request. <code>CREATE TABLE IF NOT EXISTS</code> does not upgrade an
+  existing table: define and test a supported upgrade path before changing its schema.</li>
+<li>Scope deduplication keys to the provider&rsquo;s documented ID namespace, including account and receiving
+  number where needed. The same external ID for two independent destinations must not silently discard
+  one message. Enforce uniqueness atomically in the database; a SELECT followed by INSERT races under
+  concurrent webhook retries. Define behavior for missing IDs and partial attachment failures.</li>
+<li>Check the actual event producer, event name and payload fields before implementing a consumer.
+  For example, <code>web/bin/voicemail_notify.php</code> emits <code>voicemail.created</code> with <code>extension</code>, <code>caller</code>,
+  <code>duration</code> and <code>new_count</code>; it does not supply a transcript. Its <code>voicemail.transcribed</code> emission
+  supplies <code>summary</code> and the full <code>transcript</code> when available (older releases supply only <code>summary</code>). Do not summarize call metadata
+  while presenting the result as a summary of the recording.</li>
+<li>Test event delivery from producer to consumer, retries and out-of-order delivery. Mock fixtures must
+  match real payloads; a fixture invented to satisfy the consumer can conceal a broken integration.</li>
+</ul>
+<h3 id="call-flow-compatibility-and-lifecycle">Call flow, compatibility and lifecycle</h3>
+<ul>
+<li>Keep synchronous call-path work bounded. The provider timeout must fit inside the local callback
+  timeout, with time left for database and response processing. Document the maximum added delay;
+  synchronous HTTP is not delay-free. Use background jobs where the result is not needed immediately.</li>
+<li>On lookup failure, preserve the existing caller name and allow the call to continue. Test timeout,
+  empty/malformed response and provider outage as well as success. Filter every value written into
+  Asterisk configuration; reject configuration syntax and control-character injection.</li>
+<li>Set <code>requires_aipbx</code> to the first release containing every required hook, table and API. Code present
+  only on <code>main</code> is not available in an older release. Release the core dependency before publishing
+  a plugin that requires it, and test the declared minimum version.</li>
+<li>Run on the supported PHP runtime, including PHP 8.5, with deprecations visible. Avoid obsolete calls
+  such as <code>curl_close()</code> on PHP 8.5. Keep dependencies and required extensions documented.</li>
+<li>Verify fresh install, upgrade with existing data, repeated sync, disable/re-enable and uninstall.
+  Preserve data on disable, stop workers/callback effects when disabled, and verify token/configuration
+  cleanup. Document data retention and the destructive effects of uninstalling.</li>
+</ul>
+<h3 id="evidence-required-before-release">Evidence required before release</h3>
+<p>Include applicable evidence in the plugin README or pull request. Mark checks that do not apply with
+an explanation; do not describe mocked provider tests as live integration tests.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Required evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentication</td>
+<td>External request, missing/wrong token, spoofed forwarding header and wrong method rejected before any paid request or side effect; valid caller succeeds.</td>
+</tr>
+<tr>
+<td>User permissions</td>
+<td>User A cannot read, send, export or modify user B&rsquo;s records by changing an ID.</td>
+</tr>
+<tr>
+<td>Network safety</td>
+<td>Controlled attempts to fetch loopback/private IPv4 and IPv6, a redirect to an internal target, and oversized/chunked media are rejected. Use an isolated local test server, never a production target.</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td>Real-schema queries pass; exact retries store once; independent destinations/accounts are preserved; concurrent retries do not duplicate side effects.</td>
+</tr>
+<tr>
+<td>Event contract</td>
+<td>A real producer payload reaches the handler and produces the intended result, including the content needed by the feature.</td>
+</tr>
+<tr>
+<td>Call behavior</td>
+<td>For dialplan/call changes, real calls on an isolated LXD test installation pass for success, timeout and failure. Generated-config assertions alone are insufficient.</td>
+</tr>
+<tr>
+<td>Packaging and compatibility</td>
+<td>PHP lint, focused regression tests, minimum-version check, packaged ZIP install and upgrade with existing data pass.</td>
+</tr>
+<tr>
+<td>Provider behavior</td>
+<td>Request/response fixtures cover errors as well as success; record separately whether a provider sandbox or live account was tested.</td>
+</tr>
+</tbody>
+</table>
+<p>Security fixes require a reproducible isolated attack test that fails before the fix and passes after
+it. Run relevant checks in CI and keep them with the plugin. Passing syntax checks or a high coverage
+percentage alone does not establish correct authorization, billing behavior or call handling.</p>
+<p>Develop and test in a workspace or isolated installation. Do not edit the managed <code>/opt/aipbx</code> checkout
+on live servers. Distribute bundled changes through tagged OwnPBX releases and community changes through
+the supported plugin package/catalog update path.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

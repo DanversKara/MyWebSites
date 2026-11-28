@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System map (for administrators) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html" class="current">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="system-map-for-administrators">System map (for administrators)</h1>
+<p>Where everything is on an installed OwnPBX server and how to follow a problem from the portal to the
+file, process or log behind it. Everything here is on the server itself: it works without internet
+access. Paths are those of a standard <code>install.sh</code> installation; commands run as root (<code>sudo</code>).</p>
+<p>Read it with <a href="troubleshooting.html">Troubleshooting</a> (symptom → fix) and <a href="health.html">Health</a> (the
+automatic checks).</p>
+<h2 id="1-the-big-picture">1. The big picture</h2>
+<p><img alt="How the parts of OwnPBX connect" src="img/system-map.svg"></p>
+<p>Changes made in the portal are stored in the database first. <strong>Apply</strong> (top bar) writes the Asterisk
+files under <code>/etc/asterisk/pbx/</code> and reloads Asterisk (section 5).</p>
+<h2 id="2-source-tree-optaipbx">2. Source tree (<code>/opt/aipbx</code>)</h2>
+<p><code>/opt/aipbx</code> is a git checkout of the release tag (<code>cat /opt/aipbx/VERSION</code>, <code>git -C /opt/aipbx
+describe --tags</code>). Updates replace it; do not edit files there by hand.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>install.sh</code></td>
+<td>Installs and upgrades everything (<code>--upgrade</code>); the reference for what is put where</td>
+</tr>
+<tr>
+<td><code>web/</code></td>
+<td>The portal (PHP), the API, cron/AGI scripts, translations</td>
+</tr>
+<tr>
+<td><code>web/index.php</code></td>
+<td>Front controller: every URL goes through it</td>
+</tr>
+<tr>
+<td><code>web/src/routes.php</code></td>
+<td>URL → controller map (one line per page)</td>
+</tr>
+<tr>
+<td><code>web/src/controllers/</code></td>
+<td>One controller per page: access check, POST actions, rendering</td>
+</tr>
+<tr>
+<td><code>web/src/services/</code></td>
+<td>Business logic (validation, saving, talking to Asterisk); most &ldquo;why&rdquo; comments live here</td>
+</tr>
+<tr>
+<td><code>web/src/repositories/</code></td>
+<td>Database queries</td>
+</tr>
+<tr>
+<td><code>web/src/sync/</code></td>
+<td>Generators of the Asterisk files (section 5)</td>
+</tr>
+<tr>
+<td><code>web/templates/views/&lt;page&gt;/</code></td>
+<td>Page HTML; <code>web/templates/layout*</code>, <code>sidebar_menu.php</code> the frame and menu</td>
+</tr>
+<tr>
+<td><code>web/assets/js/&lt;page&gt;.js</code></td>
+<td>Page script; <code>web/assets/css/</code> styles</td>
+</tr>
+<tr>
+<td><code>web/api/</code></td>
+<td>JSON endpoints used by pages (<code>/api/...</code>) and the mobile apps (<code>/api/mobile/...</code>)</td>
+</tr>
+<tr>
+<td><code>web/bin/</code></td>
+<td>Scripts run by cron, by Asterisk (<code>System()</code>/AGI) or by hand; symlinked into <code>/usr/local/bin</code></td>
+</tr>
+<tr>
+<td><code>web/lang/&lt;code&gt;.php</code></td>
+<td>Interface texts, 23 languages (<code>t('key')</code> in PHP, <code>__('js.key')</code> in JS)</td>
+</tr>
+<tr>
+<td><code>web/db/migrations/</code></td>
+<td>Database schema changes (Phinx), applied by install/update</td>
+</tr>
+<tr>
+<td><code>web/auth.php</code></td>
+<td>Login session, role checks, page → permission module map (<code>getModuleKeyForPage</code>)</td>
+</tr>
+<tr>
+<td><code>web/config.php</code></td>
+<td>Reads <code>/etc/ai-pbx.env</code>, database connection, <code>t()</code></td>
+</tr>
+<tr>
+<td><code>web/tests/</code></td>
+<td>PHPUnit tests (<code>vendor/bin/phpunit</code>), <code>bin/smoke.php</code> route/RBAC smoke test</td>
+</tr>
+<tr>
+<td><code>chat/</code></td>
+<td>Chat service (Go), built to <code>chat/aipbx-chat</code></td>
+</tr>
+<tr>
+<td><code>ai/aipbx_ai/</code></td>
+<td>Local AI service (Python): models, voice requests, AudioSocket calls</td>
+</tr>
+<tr>
+<td><code>conf/sbin/</code></td>
+<td>Root tools installed to <code>/usr/local/sbin</code> (section 8)</td>
+</tr>
+<tr>
+<td><code>conf/asterisk/</code></td>
+<td>Static Asterisk files installed once (the generated ones are in <code>/etc/asterisk/pbx/</code>)</td>
+</tr>
+<tr>
+<td><code>conf/systemd/</code></td>
+<td>systemd service unit files installed by <code>install.sh</code> / <code>aipbx-update</code></td>
+</tr>
+<tr>
+<td><code>sounds/</code></td>
+<td>Sound lists and helpers</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>These documents (also shown in the portal: <em>System → Help</em>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="from-a-page-to-its-code">From a page to its code</h3>
+<p>Take the URL of the page (e.g. <code>/phones</code>) and follow:</p>
+<ol>
+<li><code>web/src/routes.php</code> → <code>'/phones' =&gt; PhoneController::index</code></li>
+<li><code>web/src/controllers/PhoneController.php</code> → which service it calls (<code>PhoneProvisionService</code>)</li>
+<li><code>web/src/services/PhoneProvisionService.php</code> → the logic; vendor files in <code>web/src/services/phones/</code></li>
+<li><code>web/templates/views/phones/index.php</code> → the HTML; <code>web/assets/js/phones.js</code> → the buttons&rsquo; script</li>
+<li>Texts: search the shown text in <code>web/lang/en.php</code> to get its key, then the key in the code</li>
+<li>Who may open it: <code>getModuleKeyForPage()</code> in <code>web/auth.php</code> and <em>System → Roles</em></li>
+</ol>
+<p><code>grep -rn "something" /opt/aipbx/web/src</code> finds the rest; error messages in the logs name the file
+and line.</p>
+<h2 id="3-services">3. Services</h2>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>What</th>
+<th>Listens</th>
+<th>Logs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asterisk</code></td>
+<td>Telephony engine</td>
+<td>5060 udp/tcp, 5061 tls, 8088 (local, WebSocket), 5038 (local, AMI), RTP 10000–20000 udp, UDPTL (T.38) 4100–4999 udp</td>
+<td><code>/var/log/asterisk/messages.log</code>, <code>security.log</code>; CLI <code>asterisk -rvvv</code></td>
+</tr>
+<tr>
+<td><code>apache2</code></td>
+<td>Portal, API, <code>/ws</code> and <code>/chat/ws</code> proxy</td>
+<td>127.0.0.1:8443 (TLS), 80</td>
+<td><code>/var/log/apache2/aipbx_ssl_error.log</code>, <code>aipbx_ssl_access.log</code></td>
+</tr>
+<tr>
+<td><code>nginx</code></td>
+<td>Port 443 multiplexer (web vs TURNS)</td>
+<td>443</td>
+<td><code>/var/log/nginx/stream.log</code>, <code>error.log</code></td>
+</tr>
+<tr>
+<td><code>mariadb</code></td>
+<td>Database <code>asterisk</code></td>
+<td>127.0.0.1:3306</td>
+<td><code>journalctl -u mariadb</code></td>
+</tr>
+<tr>
+<td><code>coturn</code></td>
+<td>TURN/TURNS relay for WebRTC media</td>
+<td>3478, 5349</td>
+<td><code>/var/log/turnserver/turnserver.log</code></td>
+</tr>
+<tr>
+<td><code>aipbx-chat</code></td>
+<td>Chat service (Go)</td>
+<td>127.0.0.1:8086</td>
+<td><code>journalctl -u aipbx-chat</code></td>
+</tr>
+<tr>
+<td><code>aipbx-ai</code></td>
+<td>Local AI models, voice requests, AudioSocket</td>
+<td>127.0.0.1:8790 (HTTP), 8791 (AudioSocket)</td>
+<td><code>journalctl -u aipbx-ai</code></td>
+</tr>
+<tr>
+<td><code>postfix</code></td>
+<td>Outgoing mail (voicemail, fax, alerts)</td>
+<td>25 (local)</td>
+<td><code>journalctl -u postfix</code>, <code>mailq</code></td>
+</tr>
+<tr>
+<td><code>fail2ban</code>, <code>firewalld</code></td>
+<td>Bans, firewall</td>
+<td>–</td>
+<td><code>fail2ban-client status</code>, <code>firewall-cmd --list-all</code></td>
+</tr>
+<tr>
+<td><code>chrony</code></td>
+<td>Time sync; NTP server for phones when switched on</td>
+<td>123 udp</td>
+<td><code>chronyc tracking</code>, <code>chronyc clients</code></td>
+</tr>
+<tr>
+<td><code>aipbx-dnsmasq</code></td>
+<td>DHCP/TFTP for desk phones (<em>Network services</em>)</td>
+<td>67, 69 udp</td>
+<td><code>journalctl -u aipbx-dnsmasq</code></td>
+</tr>
+<tr>
+<td><code>aipbx-vsftpd</code></td>
+<td>Read-only FTP for desk phones</td>
+<td>21, 40000–40049</td>
+<td><code>/var/log/aipbx-ftp.log</code></td>
+</tr>
+<tr>
+<td><code>aipbx-syslog</code></td>
+<td>Phone log receiver (<em>Provisioning → Phone logs</em>)</td>
+<td>514 udp</td>
+<td><code>/var/log/aipbx-phones/phones.log</code></td>
+</tr>
+<tr>
+<td><code>aipbx-mdns</code></td>
+<td><code>aipbx.local</code> name on the LAN</td>
+<td>5353 udp</td>
+<td><code>journalctl -u aipbx-mdns</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>systemctl status &lt;unit&gt;</code> shows whether it runs; <code>journalctl -u &lt;unit&gt; -n 100</code> its recent log.
+Units marked &ldquo;when switched on&rdquo; only run when the page enables them.</p>
+<h2 id="4-files-on-the-server">4. Files on the server</h2>
+<h3 id="configuration-and-secrets">Configuration and secrets</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/ai-pbx.env</code></td>
+<td>Database users and passwords, AMI user, domain, paths. Read by the portal and scripts</td>
+</tr>
+<tr>
+<td><code>/var/lib/aipbx/settings.key</code></td>
+<td>Key that encrypts secrets stored in the database (SIP/trunk/API passwords, SecretBox)</td>
+</tr>
+<tr>
+<td><code>/etc/aipbx/ai.token</code></td>
+<td>Shared token between the portal and the local AI service</td>
+</tr>
+<tr>
+<td><code>/etc/ssl/aipbx/active.crt</code>, <code>active.key</code></td>
+<td>Certificate in use (copied to coturn and Asterisk by <code>aipbx-cert</code>)</td>
+</tr>
+<tr>
+<td><code>/etc/asterisk/pbx/</code></td>
+<td>Files generated by <strong>Apply</strong> (section 5); <code>*.prev</code> = the previous version</td>
+</tr>
+<tr>
+<td><code>/etc/asterisk/*.conf</code></td>
+<td>Asterisk base files installed once (<code>#include</code> the <code>pbx/</code> files)</td>
+</tr>
+<tr>
+<td><code>/etc/apache2/sites-available/aipbx.conf</code>, <code>conf-available/aipbx-*.conf</code></td>
+<td>Web server site, routing, security headers</td>
+</tr>
+<tr>
+<td><code>/etc/systemd/system/apache2.service.d/override.conf</code></td>
+<td>Lets the portal (and <code>aipbx-priv</code> through sudo) write <code>/etc/asterisk</code> and friends</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/aipbx-stream.conf</code></td>
+<td>Port 443 multiplexer</td>
+</tr>
+<tr>
+<td><code>/etc/turnserver.conf</code></td>
+<td>coturn</td>
+</tr>
+<tr>
+<td><code>/etc/fail2ban/jail.d/*ai-pbx*</code>, <code>aipbx-web.local</code></td>
+<td>Ban rules (portal page <em>fail2ban</em>)</td>
+</tr>
+<tr>
+<td><code>/etc/sudoers.d/aipbx</code></td>
+<td><code>www-data</code> may run <code>/usr/local/sbin/aipbx-priv</code> only</td>
+</tr>
+<tr>
+<td><code>/etc/cron.d/aipbx</code></td>
+<td>Scheduled jobs (section 7)</td>
+</tr>
+<tr>
+<td><code>/var/lib/aipbx-netsvc/</code></td>
+<td>DHCP/TFTP/FTP/syslog settings written by <code>aipbx-priv netsvc</code></td>
+</tr>
+</tbody>
+</table>
+<p>Never paste <code>/etc/ai-pbx.env</code> or <code>settings.key</code> into a ticket: they hold every secret. Losing
+<code>settings.key</code> makes the encrypted passwords in the database unreadable; it is in the backups.</p>
+<h3 id="data">Data</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/var/spool/asterisk/monitor/</code></td>
+<td>Call recordings</td>
+</tr>
+<tr>
+<td><code>/var/spool/asterisk/voicemail/</code></td>
+<td>Voicemail</td>
+</tr>
+<tr>
+<td><code>/var/spool/asterisk/fax/</code></td>
+<td>Faxes (incoming, <code>outgoing/</code>)</td>
+</tr>
+<tr>
+<td><code>/var/lib/asterisk/sounds/</code></td>
+<td>Prompts (<code>tr/</code>, <code>custom/</code>), <code>/var/lib/asterisk/moh/</code> music on hold</td>
+</tr>
+<tr>
+<td><code>/var/lib/aipbx/chat_files/</code></td>
+<td>Chat attachments (when not on S3)</td>
+</tr>
+<tr>
+<td><code>/var/lib/aipbx/tftp/</code></td>
+<td>TFTP/FTP folder for desk phones</td>
+</tr>
+<tr>
+<td><code>/var/lib/aipbx/tts/</code></td>
+<td>Generated speech</td>
+</tr>
+<tr>
+<td><code>/var/lib/aipbx-ai/</code></td>
+<td>Local AI models and app configs</td>
+</tr>
+<tr>
+<td><code>/var/backups/aipbx-daily/</code></td>
+<td>Daily backup (<code>aipbx-backup</code>)</td>
+</tr>
+<tr>
+<td><code>/var/backups/aipbx/</code></td>
+<td>Backup taken before each update (<code>aipbx-update</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logs">Logs</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/var/log/asterisk/messages.log</code></td>
+<td>Calls, SIP, dialplan; first stop for &ldquo;call does not work&rdquo;</td>
+</tr>
+<tr>
+<td><code>/var/log/asterisk/security.log</code></td>
+<td>Failed SIP logins (fail2ban reads it)</td>
+</tr>
+<tr>
+<td><code>/var/log/apache2/aipbx_ssl_error.log</code></td>
+<td>PHP errors and warnings of the portal</td>
+</tr>
+<tr>
+<td><code>/var/log/apache2/aipbx_ssl_access.log</code></td>
+<td>Every web/API request (a WebSocket line is written when it closes)</td>
+</tr>
+<tr>
+<td><code>/var/log/aipbx/update.log</code></td>
+<td>Updates; <code>backup.log</code> backups; <code>web_login_failures.log</code> failed portal logins</td>
+</tr>
+<tr>
+<td><code>/var/log/fax_incoming.log</code>, <code>fax_outgoing.log</code></td>
+<td>Fax processing</td>
+</tr>
+<tr>
+<td><code>/var/log/aipbx-phones/phones.log</code></td>
+<td>Desk phone syslog (<em>Provisioning → Phone logs</em>)</td>
+</tr>
+<tr>
+<td><code>/var/log/aipbx-ftp.log</code></td>
+<td>FTP transfers of desk phones</td>
+</tr>
+<tr>
+<td><code>journalctl -t aipbx-voicemail</code></td>
+<td>Voicemail notifications (push, mail)</td>
+</tr>
+<tr>
+<td>Portal: <em>Security → Audit log</em></td>
+<td>Who changed what in the portal, and Apply errors</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-apply-from-the-database-to-asterisk">5. Apply: from the database to Asterisk</h2>
+<ol>
+<li>A page saves to the database and marks its area as pending (<code>sys_pending_sync</code>).</li>
+<li><strong>Apply</strong> (or <code>php /opt/aipbx/web/src/asterisk_sync.php</code>, which regenerates everything) runs the
+   generators in <code>web/src/sync/</code>, writes each file atomically, keeps the previous one as <code>.prev</code>, and
+   reloads only the Asterisk modules concerned. Calls are not dropped.</li>
+<li>If a file cannot be written or Asterisk rejects it, the previous file is restored, the area stays
+   pending and the error is shown and audit-logged.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Generator (<code>web/src/sync/</code>)</th>
+<th>File in <code>/etc/asterisk/pbx/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyncExtensions</code></td>
+<td><code>pjsip_endpoints.conf</code> (users&rsquo; desk phone, WebRTC and mobile endpoints)</td>
+</tr>
+<tr>
+<td><code>SyncTrunks</code></td>
+<td><code>pjsip_trunks.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncTransports</code></td>
+<td><code>pjsip_transports.conf</code> (ports, NAT addresses, TLS)</td>
+</tr>
+<tr>
+<td><code>SyncInboundDialplan</code></td>
+<td><code>extensions_inbound.conf</code> (inbound routes, DIDs)</td>
+</tr>
+<tr>
+<td><code>SyncOutboundDialplan</code></td>
+<td><code>extensions_outbound.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncPermissions</code></td>
+<td><code>extensions_permissions.conf</code> (dial permissions)</td>
+</tr>
+<tr>
+<td><code>SyncGeneralDialplan</code></td>
+<td><code>extensions_general.conf</code> (internal dialling, voicemail, common contexts)</td>
+</tr>
+<tr>
+<td><code>SyncInternalNumbers</code></td>
+<td><code>extensions_internalnumbers.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncFeatureCodes</code></td>
+<td><code>extensions_featurecodes.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncIVRs</code>, <code>SyncTimeConditions</code></td>
+<td><code>extensions_ivrs.conf</code> (time conditions are part of it)</td>
+</tr>
+<tr>
+<td><code>SyncRingGroups</code></td>
+<td><code>extensions_ringgroups.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncQueues</code></td>
+<td><code>queues_pbx.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncConferences</code></td>
+<td><code>extensions_conferences.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncAiApps</code></td>
+<td><code>extensions_ai_apps.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncWidgets</code></td>
+<td><code>extensions_widgets.conf</code>, <code>pjsip_widgets.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncVoicemail</code></td>
+<td><code>voicemail_general.conf</code>, <code>voicemail_pbx.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncMOH</code></td>
+<td><code>musiconhold_pbx.conf</code></td>
+</tr>
+<tr>
+<td><code>SyncRtpSettings</code>, <code>SyncUdptlSettings</code></td>
+<td><code>rtp.conf</code>, <code>udptl.conf</code></td>
+</tr>
+</tbody>
+</table>
+<p>To see what changed: <code>diff /etc/asterisk/pbx/&lt;file&gt;.prev /etc/asterisk/pbx/&lt;file&gt;</code>.</p>
+<h2 id="6-database-asterisk">6. Database (<code>asterisk</code>)</h2>
+<p><code>mysql asterisk</code> as root opens it. Main tables by area:</p>
+<table>
+<thead>
+<tr>
+<th>Tables</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sys_users</code>, <code>sys_roles</code>, <code>sys_role_permissions</code></td>
+<td>Users (extensions are users), roles, permissions</td>
+</tr>
+<tr>
+<td><code>sys_settings</code></td>
+<td>Most portal settings (key/value)</td>
+</tr>
+<tr>
+<td><code>sys_pending_sync</code></td>
+<td>Areas waiting for Apply</td>
+</tr>
+<tr>
+<td><code>sys_audit_log</code>, <code>sys_login_logs</code></td>
+<td>Audit log, logins</td>
+</tr>
+<tr>
+<td><code>sys_mobile_devices</code></td>
+<td>Signed-in mobile apps and their push tokens</td>
+</tr>
+<tr>
+<td><code>pbx_trunks</code>, <code>pbx_dids</code>, <code>pbx_outbound_routes</code>, <code>pbx_permission_*</code></td>
+<td>Trunks and routing</td>
+</tr>
+<tr>
+<td><code>pbx_ivrs</code>, <code>pbx_ivr_entries</code>, <code>pbx_time_*</code>, <code>pbx_ring_groups</code>, <code>pbx_queues</code>, <code>pbx_conferences</code>, <code>pbx_meetings</code>, <code>pbx_meeting_invites</code></td>
+<td>Call flow &amp; Video meetings</td>
+</tr>
+<tr>
+<td><code>pbx_phones</code>, <code>pbx_phones_waiting</code>, <code>pbx_phone_keys</code>, <code>pbx_phone_fetch_log</code></td>
+<td>Desk phone provisioning</td>
+</tr>
+<tr>
+<td><code>pbx_ai_apps</code>, <code>ai_requests</code>, <code>ai_cloud_usage</code>, <code>ai_tts_history</code>, <code>voicemail_ai</code></td>
+<td>AI</td>
+</tr>
+<tr>
+<td><code>asteriskcdr</code>, <code>asteriskcel</code>, <code>cdrs</code></td>
+<td>Call records (Asterisk CDR/CEL, portal call list)</td>
+</tr>
+<tr>
+<td><code>asteriskqueue</code>, <code>cc_queue_logs</code>, <code>cc_pause_logs</code>, <code>queues_details</code></td>
+<td>Call center</td>
+</tr>
+<tr>
+<td><code>chat_*</code></td>
+<td>Chat</td>
+</tr>
+<tr>
+<td><code>fax_received</code>, <code>fax_sent</code></td>
+<td>Fax</td>
+</tr>
+<tr>
+<td><code>health_checks</code>, <code>health_events</code></td>
+<td>Health page</td>
+</tr>
+<tr>
+<td><code>phinx_migrations</code></td>
+<td>Applied schema migrations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-scheduled-jobs-etccrondaipbx">7. Scheduled jobs (<code>/etc/cron.d/aipbx</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Job</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>every minute</td>
+<td><code>aipbx_health.php</code></td>
+<td>Health checks; mails the admin when something breaks</td>
+</tr>
+<tr>
+<td>every minute</td>
+<td><code>sync_queue_logs.php</code></td>
+<td>Queue log into <code>cc_queue_logs</code></td>
+</tr>
+<tr>
+<td>every minute</td>
+<td><code>fax_pending_sweep.sh</code></td>
+<td>Finishes faxes Asterisk left pending</td>
+</tr>
+<tr>
+<td>every 5 min</td>
+<td><code>recordings_to_mp3.php</code></td>
+<td>Converts recordings</td>
+</tr>
+<tr>
+<td>every 5 min</td>
+<td><code>fax_to_bucket.php</code>, hourly <code>voicemail_to_bucket.php</code></td>
+<td>Copies to S3 storage when configured</td>
+</tr>
+<tr>
+<td>every 5 min</td>
+<td><code>provision_tftp.php</code> (www-data)</td>
+<td>Writes desk phone files into the TFTP/FTP folder when that option is on</td>
+</tr>
+<tr>
+<td>02:30</td>
+<td><code>aipbx-backup</code></td>
+<td>Daily backup</td>
+</tr>
+<tr>
+<td>03:15</td>
+<td><code>fax_cleanup.sh</code></td>
+<td>Removes old fax files</td>
+</tr>
+<tr>
+<td>04:37</td>
+<td><code>aipbx-update --check</code></td>
+<td>Looks for a new release (does not install it)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-root-tools-usrlocalsbin">8. Root tools (<code>/usr/local/sbin</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aipbx-selftest</code></td>
+<td>Runs every health check now and prints OK/FAIL with the reason. Start here</td>
+</tr>
+<tr>
+<td><code>aipbx-update [--yes] [--check]</code></td>
+<td>Updates to the latest release: backup, <code>git checkout</code>, <code>install.sh --upgrade</code>, migrations; rolls back by itself on failure. Restarts Asterisk only when the release needs it (<code>scripts/asterisk-restart-needed.sh</code>); otherwise reloads and calls stay up</td>
+</tr>
+<tr>
+<td><code>aipbx-backup</code></td>
+<td>Database and configuration backup to <code>/var/backups/aipbx-daily</code></td>
+</tr>
+<tr>
+<td><code>aipbx-cert</code></td>
+<td>Certificate handling (self-signed, Let&rsquo;s Encrypt, uploaded)</td>
+</tr>
+<tr>
+<td><code>aipbx-priv</code></td>
+<td>The portal&rsquo;s only way to root: fixed subcommands with validated arguments (<code>service</code>, <code>postfix</code>, <code>fw</code>, <code>f2b</code>, <code>cert</code>, <code>update</code>, <code>sounds</code>, <code>asterisk-lang</code>, <code>netsvc</code>, <code>net</code>, <code>ai</code>). Read it to see exactly what a page may do as root</td>
+</tr>
+<tr>
+<td><code>aipbx-readdress &lt;old&gt; &lt;new&gt; [--yes]</code></td>
+<td>Moves every setting and file from the old server address to the new one (preview first); same as <em>Network → Network Settings → Apply new address</em></td>
+</tr>
+<tr>
+<td><code>aipbx-sounds</code></td>
+<td>Downloads and installs sound packs</td>
+</tr>
+<tr>
+<td><code>aipbx-ai-setup</code></td>
+<td>Installs or removes the local AI runtime</td>
+</tr>
+<tr>
+<td><code>aipbx-dhcp-probe &lt;iface&gt;</code></td>
+<td>Lists DHCP servers answering on a network</td>
+</tr>
+<tr>
+<td><code>aipbx-syslogd</code></td>
+<td>The phone log receiver (run by <code>aipbx-syslog</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-debugging-recipes">9. Debugging recipes</h2>
+<p><strong>Start with</strong> <code>aipbx-selftest</code> and the portal&rsquo;s <em>Health</em> page; most broken services show there.</p>
+<h3 id="a-page-shows-an-error-or-a-blank-part">A page shows an error or a blank part</h3>
+<ol>
+<li><code>tail -f /var/log/apache2/aipbx_ssl_error.log</code> and reload the page: the PHP error names file and line.</li>
+<li>Browser developer tools → Console/Network: a failing <code>/api/...</code> call shows its JSON error.</li>
+<li>Follow the page to its code (section 2).</li>
+</ol>
+<h3 id="apply-fails-or-a-change-does-nothing">Apply fails or a change does nothing</h3>
+<ol>
+<li>The error is shown on Apply and kept in <em>Security → Audit log</em>.</li>
+<li><code>php /opt/aipbx/web/src/asterisk_sync.php</code> regenerates everything and prints errors.</li>
+<li><code>asterisk -rx "dialplan reload"</code> / <code>asterisk -rx "module reload res_pjsip.so"</code> and check
+   <code>messages.log</code> for syntax errors in <code>/etc/asterisk/pbx/</code>.</li>
+</ol>
+<h3 id="a-call-fails">A call fails</h3>
+<ol>
+<li><code>asterisk -rvvv</code>, make the call, read the dialplan steps (<code>Executing [...]</code>).</li>
+<li><code>asterisk -rx "pjsip show contacts"</code> — is the phone or trunk registered/reachable?</li>
+<li><code>asterisk -rx "pjsip set logger on"</code> (off again afterwards) shows the SIP messages;
+   or capture: see <a href="troubleshooting.html#capturing-sip">Troubleshooting → Capturing SIP</a>.</li>
+<li>Call records: portal <em>Reports</em>, or <code>SELECT * FROM asteriskcdr ORDER BY calldate DESC LIMIT 20;</code>.</li>
+</ol>
+<h3 id="browser-or-mobile-app-does-not-ring-no-audio">Browser or mobile app does not ring / no audio</h3>
+<ol>
+<li><code>asterisk -rx "pjsip show contacts" | grep webrtc</code> — mobile endpoints are <code>&lt;ext&gt;-mob-webrtc</code>.</li>
+<li><code>/var/log/apache2/aipbx_ssl_access.log</code>: <code>GET /ws</code> with <code>101</code> = WebSocket opened (logged when it
+   closes); <code>503</code> = Asterisk was not reachable at that moment.</li>
+<li>Audio: <a href="webrtc-nat.html">WebRTC, NAT and TURN</a>; <code>/var/log/turnserver/turnserver.log</code>.</li>
+<li>App push and background: <a href="troubleshooting.html">Troubleshooting → notifications</a>.</li>
+</ol>
+<h3 id="desk-phone-does-not-get-its-configuration">Desk phone does not get its configuration</h3>
+<ol>
+<li><em>Provisioning → Phones</em>: <em>Show the phone&rsquo;s file</em> shows exactly what it gets; <em>Provisioning → Regions</em>
+   shows the addresses the phones are told.</li>
+<li><em>Provisioning → Phone logs</em>: one tab each for the phone&rsquo;s own log (syslog), HTTPS, FTP, TFTP and DHCP,
+   by IP or MAC.</li>
+<li>On the server: <code>journalctl -u aipbx-dnsmasq</code>, <code>/var/log/aipbx-ftp.log</code>, files in
+   <code>/var/lib/aipbx/tftp</code>.</li>
+</ol>
+<h3 id="mail-is-not-sent">Mail is not sent</h3>
+<p><code>mailq</code> (queue), <code>journalctl -u postfix -n 50</code>; settings: <em>System → E-Mail</em>.</p>
+<h3 id="fax">Fax</h3>
+<p><code>/var/log/fax_incoming.log</code>, <code>/var/log/fax_outgoing.log</code>, <code>asterisk -rx "fax show sessions"</code>.</p>
+<h3 id="chat-or-ai">Chat or AI</h3>
+<p><code>journalctl -u aipbx-chat -n 100</code>, <code>journalctl -u aipbx-ai -n 100</code>;
+<code>curl -s http://127.0.0.1:8790/v1/health</code> for the AI service.</p>
+<h3 id="login-problems">Login problems</h3>
+<p><code>/var/log/aipbx/web_login_failures.log</code>; <code>fail2ban-client status aipbx-web</code> (banned addresses).</p>
+<h3 id="time">Time</h3>
+<p><code>chronyc tracking</code>; phones: <code>chronyc clients</code> (when NTP server is on).</p>
+<h2 id="10-where-is-feature-code">10. Where is …? (feature → code)</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Start at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extensions / users</td>
+<td><code>ExtensionController</code>, <code>SystemUserController</code>, <code>web/src/sync/SyncExtensions.php</code></td>
+</tr>
+<tr>
+<td>Trunks</td>
+<td><code>TrunkController</code>, <code>SyncTrunks.php</code></td>
+</tr>
+<tr>
+<td>Inbound / outbound routes</td>
+<td><code>DidRouteController</code>, <code>OutboundRouteController</code>, <code>SyncInboundDialplan.php</code>, <code>SyncOutboundDialplan.php</code></td>
+</tr>
+<tr>
+<td>IVR, time conditions</td>
+<td><code>IvrController</code>, <code>TimeConditionController</code>, <code>SyncIVRs.php</code>, <code>SyncTimeConditions.php</code></td>
+</tr>
+<tr>
+<td>Queues, call center</td>
+<td><code>QueueController</code>, <code>CcAgentController</code>, <code>CcSupervisorController</code>, <code>web/src/queue_helper.php</code></td>
+</tr>
+<tr>
+<td>Desk phones</td>
+<td><code>PhoneController</code>, <code>PhoneProvisionService</code>, <code>web/src/services/phones/&lt;Vendor&gt;Template.php</code>, <code>ProvisionController</code> (<code>/provision/</code>)</td>
+</tr>
+<tr>
+<td>Network settings, address change</td>
+<td><code>NetworkSettingsController</code>, <code>NetworkSettingsService</code>, <code>aipbx-priv net</code>, <code>web/bin/readdress.php</code></td>
+</tr>
+<tr>
+<td>Network services, phone logs</td>
+<td><code>NetworkServicesService</code>, <code>PhoneLogService</code>, <code>aipbx-priv netsvc</code></td>
+</tr>
+<tr>
+<td>Web phone (browser)</td>
+<td><code>MyPhoneController</code>, <code>web/assets/js/header_phone.js</code> (top bar phone), <code>my_phone.js</code></td>
+</tr>
+<tr>
+<td>Mobile app API</td>
+<td><code>web/api/mobile/</code></td>
+</tr>
+<tr>
+<td>Push notifications</td>
+<td><code>web/src/services/push/</code>, <code>web/bin/push_dispatcher.php</code></td>
+</tr>
+<tr>
+<td>Voicemail</td>
+<td><code>SyncVoicemail.php</code>, <code>web/bin/voicemail_notify.php</code>, <code>voicemail_mail.php</code></td>
+</tr>
+<tr>
+<td>Fax</td>
+<td><code>Fax*Controller</code>, <code>web/bin/process_incoming_fax.sh</code>, <code>process_outgoing_fax_result.sh</code></td>
+</tr>
+<tr>
+<td>Chat</td>
+<td><code>chat/</code> (Go), <code>ChatController</code></td>
+</tr>
+<tr>
+<td>Local AI, voice requests</td>
+<td><code>ai/aipbx_ai/</code>, <code>AiModelsController</code>, <code>AiAppsController</code>, <code>SyncAiApps.php</code></td>
+</tr>
+<tr>
+<td>Cloud AI / TTS</td>
+<td><code>AiCloudController</code>, <code>AiTtsController</code>, <code>web/src/services/ai/</code></td>
+</tr>
+<tr>
+<td>Health checks</td>
+<td><code>web/src/services/health/HealthChecks.php</code>, <code>conf/sbin/aipbx-selftest</code></td>
+</tr>
+<tr>
+<td>Updates, backups</td>
+<td><code>conf/sbin/aipbx-update</code>, <code>aipbx-backup</code>, <code>SystemUpdateController</code></td>
+</tr>
+<tr>
+<td>Certificates</td>
+<td><code>conf/sbin/aipbx-cert</code>, <code>CertificateController</code></td>
+</tr>
+<tr>
+<td>Roles and permissions</td>
+<td><code>RoleController</code>, <code>web/auth.php</code></td>
+</tr>
+<tr>
+<td>Translations</td>
+<td><code>web/lang/</code>, <a href="translating.html">Translating</a></td>
+</tr>
+</tbody>
+</table>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

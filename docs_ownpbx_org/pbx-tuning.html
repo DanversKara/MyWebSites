@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBX fine tuning & maintenance — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html" class="current">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="pbx-fine-tuning-maintenance">PBX fine tuning &amp; maintenance</h1>
+<p>Asterisk core tuning, SIP protocol timers, adaptive jitter buffering, night maintenance restart
+windows, log diagnostics, and spoken status announcements.</p>
+<ul>
+<li>Core tuning &amp; diagnostics: <strong>PBX settings → Tuning &amp; Ops</strong> (tab in <code>/asterisk-settings</code>).</li>
+<li>Spoken status messages: <strong>PBX settings → Ringtone</strong> (tab in <code>/asterisk-settings</code>).</li>
+</ul>
+<h2 id="adaptive-jitter-buffer">Adaptive jitter buffer</h2>
+<p>Jitter buffering smooths out network packet arrival timing variations on VoIP calls.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Range / Options</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jitter Buffer Mode</strong></td>
+<td>Adaptive (Active)</td>
+<td>Active / Disabled (Off)</td>
+<td>When disabled, audio packets pass without buffering</td>
+</tr>
+<tr>
+<td><strong>Maximum Buffer Size</strong></td>
+<td>200 ms</td>
+<td>50–2000 ms</td>
+<td>Upper ceiling for buffered audio frames</td>
+</tr>
+<tr>
+<td><strong>Initial Buffer Size</strong></td>
+<td>100 ms</td>
+<td>20–1000 ms</td>
+<td>Starting buffer depth when a call establishes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Fax exemption:</strong> Jitter buffering is automatically bypassed for faxes. Reshaping audio packet timing
+  disrupts T.30 / T.38 modem handshakes and causes faxes to drop.</li>
+</ul>
+<h2 id="sip-protocol-timers-max-forwards">SIP protocol timers &amp; Max-Forwards</h2>
+<p>Fine-tune SIP signaling behavior for high-latency trunks or deep routing chains:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Range</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Max-Forwards Limit</strong></td>
+<td>70</td>
+<td>1–255</td>
+<td>Maximum SIP proxy hops allowed before a request is rejected; prevents infinite forwarding loops</td>
+</tr>
+<tr>
+<td><strong>Timer T1</strong></td>
+<td>500 ms</td>
+<td>50–10000 ms</td>
+<td>Base round-trip time (RTT) estimate for SIP transactions; increase for high-latency links (satellite, cellular, or VPN trunks)</td>
+</tr>
+<tr>
+<td><strong>Timer B</strong></td>
+<td>32000 ms</td>
+<td>500–64000 ms</td>
+<td>INVITE transaction timeout (standard 64 × T1) before failing an unacknowledged invite</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Changes to Timer T1 and Timer B are written to PJSIP system configuration and take effect after the
+next Asterisk restart.</p>
+</blockquote>
+<h2 id="live-diagnostics-logs">Live diagnostics &amp; logs</h2>
+<h3 id="10-minute-sip-debug">10-minute SIP debug</h3>
+<p>Click <strong>Enable SIP Debug (10 Minutes)</strong> to turn on verbose PJSIP packet dumping in Asterisk.
+- Displays a live countdown badge showing remaining minutes.
+- Writes every SIP message sent and received to the Asterisk log (<code>pjsip set logger on</code>).
+- Automatically switches itself off after 10 minutes to protect disk space and CPU performance.
+- Can be stopped at any time with <strong>Stop SIP Debug</strong>.</p>
+<h3 id="on-demand-log-rotation">On-demand log rotation</h3>
+<p>Click <strong>Rotate Asterisk Logs Now</strong> to rotate all Asterisk log files at once (<code>logger rotate</code>), for
+example before reproducing a problem. Calls are not affected.</p>
+<h2 id="safe-night-maintenance-restart-window">Safe night maintenance restart window</h2>
+<p>Ubuntu automatic security updates (<code>unattended-upgrades</code>) periodically install updated system libraries
+(such as OpenSSL, glibc, or SQLite). Since version 1.50.7, <code>needrestart</code> leaves Asterisk alone to
+prevent interrupting calls during the day.</p>
+<p>The <strong>Night Maintenance Restart Window</strong> lets Asterisk safely restart to load updated libraries during
+quiet hours.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Night Restart Status</strong></td>
+<td>Passive (Off)</td>
+<td>Enable or disable safe night restarts</td>
+</tr>
+<tr>
+<td><strong>Window Start</strong></td>
+<td><code>03:00</code></td>
+<td>Start of the maintenance window in server local time</td>
+</tr>
+<tr>
+<td><strong>Window End</strong></td>
+<td><code>05:00</code></td>
+<td>End of the maintenance window in server local time</td>
+</tr>
+</tbody>
+</table>
+<p>The window can cross midnight (e.g. <code>23:00</code> to <code>04:00</code>).</p>
+<h3 id="execution-conditions">Execution conditions</h3>
+<p>The task dispatcher evaluates the restart window every minute. A restart is triggered <strong>only when all</strong>
+of the following conditions are met:</p>
+<ol>
+<li><strong>Feature is enabled:</strong> Night restart is switched on.</li>
+<li><strong>Current time is in window:</strong> Local server time is between the configured start and end times.</li>
+<li><strong>At most once a day:</strong> A restart has not already occurred today.</li>
+<li><strong>A security update is waiting:</strong> Asterisk still uses a security-relevant library that an update
+   replaced (OpenSSL, GnuTLS, the C library, SRTP, curl, libxml2 …). Updates of other libraries
+   (libsystemd, libudev …) change nothing for calls and never cause a restart.</li>
+<li><strong>Zero active calls:</strong> The active call count on Asterisk is strictly 0.</li>
+<li><strong>Call count is verifiable:</strong> If Asterisk cannot be queried or the call count cannot be determined,
+   the restart is aborted.</li>
+</ol>
+<p>Every automated night restart is recorded in the system audit log.</p>
+<h2 id="failed-registration-alarm">Failed registration alarm</h2>
+<p>Under <strong>PBX settings → Tuning &amp; Ops</strong>, the <strong>Failed Registrations Threshold (per 15 min)</strong> setting
+(default <code>10</code>, range 1–1000) controls the security threshold for SIP login attacks. When failed
+registration and authentication attempts in <code>/var/log/asterisk/security.log</code> exceed this number within
+15 minutes, the <a href="health.html#checks">Health check</a> <em>Failed registrations</em> triggers an alarm in the alert
+bell and e-mails administrators.</p>
+<h2 id="spoken-status-instead-of-tones">Spoken status instead of tones</h2>
+<p><strong>PBX settings → Ringtone</strong> (applied with <em>Apply</em>).</p>
+<p>When an internal call to an extension ends because the extension is busy, does not answer, or is
+unreachable (and no voicemail or call forwarding takes the call), callers can hear a spoken explanation
+in their own language instead of only a busy or congestion tone:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Message text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Busy</strong></td>
+<td><em>&ldquo;The person at extension 3001 is on the phone. Please try again.&rdquo;</em></td>
+</tr>
+<tr>
+<td><strong>No answer</strong></td>
+<td><em>&ldquo;The number you are calling is not answering. Please try again.&rdquo;</em></td>
+</tr>
+<tr>
+<td><strong>Unreachable</strong></td>
+<td><em>&ldquo;The person at extension 3001 is unavailable. Please try again.&rdquo;</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Billing safety:</strong> For calls originating from external trunks, the spoken explanation is played as
+  <strong>early media</strong> before the call is answered. The caller hears the explanation, but the trunk call is
+  never answered, preventing call charges.</li>
+<li><strong>Default:</strong> Off (Tone only) for all three conditions. Each can be set independently to <em>Tone only</em> or
+  <em>Spoken message</em>.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translating OwnPBX — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html" class="current">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="translating-ownpbx">Translating OwnPBX</h1>
+<p>The web portal speaks English (<code>en</code>), Turkish (<code>tr</code>), Azerbaijani (<code>az</code>), Bulgarian (<code>bg</code>),
+Czech (<code>cs</code>), Danish (<code>da</code>), German (<code>de</code>), Greek (<code>el</code>), Spanish (<code>es</code>), Finnish (<code>fi</code>),
+French (<code>fr</code>), Croatian (<code>hr</code>), Hungarian (<code>hu</code>), Italian (<code>it</code>), Norwegian Bokmål (<code>nb</code>),
+Dutch (<code>nl</code>), Polish (<code>pl</code>), Portuguese (<code>pt</code>), Romanian (<code>ro</code>), Russian (<code>ru</code>),
+Serbian in Latin script (<code>sr</code>), Swedish (<code>sv</code>) and Ukrainian (<code>uk</code>).
+Every user picks a language from the <strong>language dropdown</strong>: on the sign-in
+page, and in the user menu (bottom right) after signing in. Corrections and
+new languages are welcome as pull requests.</p>
+<h2 id="how-the-portal-finds-its-texts">How the portal finds its texts</h2>
+<ul>
+<li><code>web/lang/&lt;code&gt;.php</code> returns one array: <code>'key' =&gt; 'text'</code>. English
+  (<code>en.php</code>) is the reference; every other file uses the same keys.</li>
+<li><code>t('key')</code> in PHP and <code>__('js.key')</code> in the page scripts look the text up
+  in the user&rsquo;s language. <strong>A key missing from a language shows the English
+  text</strong>, so a partly translated language already works.</li>
+<li>A language appears in the dropdowns once it is listed in <code>UI_LANGUAGES</code> in
+  <code>web/config.php</code>, with its own name for itself (<code>'de' =&gt; 'Deutsch'</code>).</li>
+</ul>
+<h2 id="rules-for-a-translation">Rules for a translation</h2>
+<ol>
+<li><strong>Keep every placeholder</strong>: <code>%s</code>, <code>%d</code>, and positional ones such as
+   <code>%1$s</code> / <code>%2$s</code>. The count must match English. If your language needs a
+   different word order, switch to positional placeholders (<code>%2$s … %1$s</code>).</li>
+<li><strong>Keep HTML tags</strong> (<code>&lt;strong&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;a href="…"&gt;</code>, <code>&lt;br&gt;</code>) and
+   entities (<code>&amp;amp;</code>, <code>&amp;rarr;</code>) exactly; translate only the text between
+   them. Do not translate what is inside <code>&lt;code&gt;</code>.</li>
+<li><strong>Keep line breaks</strong>: some texts contain <code>\n</code> (written as <code>\\n</code> in the
+   chunk files, because those are JSON strings). Keep them in the same places.</li>
+<li>Leave product and protocol names as they are: OwnPBX, Asterisk, PJSIP,
+   WebRTC, SIP, DID, IVR, T.38, FCM, Let&rsquo;s Encrypt, Microsoft Teams…</li>
+<li>Keys starting with <code>js.</code> are used in the browser; keys starting with
+   <code>srv_</code>, <code>api</code> or <code>sync.</code> are messages from the server. Translate them all
+   the same way.</li>
+<li>Short labels (buttons, table headers, menu items) should stay short; the
+   layout has little room for them.</li>
+</ol>
+<h2 id="terms-that-must-not-vary">Terms that must not vary</h2>
+<p>Four words carry most of OwnPBX&rsquo;s phone vocabulary, and each of them drifts inside a
+single language: the same concept translated once from its label and then again from
+the sentence around it. In the current files <code>provisioning</code> sits as a loanword in
+sixteen German occurrences and twenty Italian ones while the label above them reads
+<code>Bereitgestellt</code> and <code>Configurato</code>; Greek has παραμετροποίηση in the badge and
+ρύθμιση in sixteen other occurrences; Turkish says &ldquo;Dış Hat&rdquo; where the label is and plain
+&ldquo;hat&rdquo; in most other strings.</p>
+<p><strong>One word per concept per language.</strong> Decline it, compound it, put it in another
+case — but do not reach for a synonym because one sentence reads better with it. A
+reader who meets two words for the same button has to work out whether they are two
+things.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>In OwnPBX it means</th>
+<th>Not to be confused with</th>
+<th>The word is fixed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>provisioning</strong></td>
+<td>Writing a phone&rsquo;s configuration file — and the address it fetches that file from — before the phone is used.</td>
+<td>Changing settings in the portal, or installing OwnPBX.</td>
+<td><code>phonedisc.state_provisioned</code>, <code>phones.settings_title</code>, <code>phones.col_url</code></td>
+</tr>
+<tr>
+<td><strong>discovery</strong></td>
+<td>Finding phones that are on the network but not in OwnPBX yet.</td>
+<td>Scanning ports for its own sake; searching the phone list you already have.</td>
+<td><code>phonedisc.settings_title</code>, <code>phonedisc.settings_btn</code>, <code>phonedisc.title</code></td>
+</tr>
+<tr>
+<td><strong>extension</strong></td>
+<td>A person&rsquo;s internal number and the SIP account behind it, e.g. 3010. Reachable without a trunk.</td>
+<td>A trunk; a DID; a queue or ring group.</td>
+<td><code>extensions.col_extension</code>, <code>phones.col_extension</code></td>
+</tr>
+<tr>
+<td><strong>trunk</strong></td>
+<td>The connection off the box: a provider, a gateway, a SIP peer.</td>
+<td>An extension; an outbound route or rule.</td>
+<td><code>trunks.col_trunk</code>, <code>sidebar.item_trunks</code>, <code>outbound.add_trunk</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-word-each-language-uses">The word each language uses</h3>
+<p>This table is the decision, and the label keys named above are where it is read
+from: the provisioning column is the participle of the badge (<code>Bereitgestellt</code>,
+<code>Provisionado</code> as the labels have it), and its verb and noun forms follow from it.
+Where a label below disagrees with its row, the label changes — see the three
+corrections and the Greek split under the table.</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>provisioning</th>
+<th>discovery</th>
+<th>extension</th>
+<th>trunk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>en</td>
+<td>Provisioned</td>
+<td>Discovery</td>
+<td>Extension</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>az</td>
+<td>Tanıdılıb</td>
+<td>Aşkarlama</td>
+<td>Daxili nömrə</td>
+<td>Trank</td>
+</tr>
+<tr>
+<td>bg</td>
+<td>Провизиран</td>
+<td>Откриване</td>
+<td>Вътрешен номер</td>
+<td>Транк</td>
+</tr>
+<tr>
+<td>cs</td>
+<td>Nakonfigurován</td>
+<td>Zjišťování</td>
+<td>Pobočka</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>da</td>
+<td>Provisioneret</td>
+<td>Registrering</td>
+<td>Lokalnummer</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>de</td>
+<td>Bereitgestellt</td>
+<td>Erkennung</td>
+<td>Nebenstelle</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>el</td>
+<td>Παραμετροποιήθηκε ‡</td>
+<td>Ανακάλυψη</td>
+<td>Εσωτερικό</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>es</td>
+<td>Aprovisionado</td>
+<td>Descubrimiento</td>
+<td>Extensión</td>
+<td>Troncal</td>
+</tr>
+<tr>
+<td>fi</td>
+<td>Käyttöönotettu</td>
+<td>Etsintä</td>
+<td>Alanumero</td>
+<td>Runkolinja</td>
+</tr>
+<tr>
+<td>fr</td>
+<td>Provisionné</td>
+<td>Découverte</td>
+<td>Poste</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>hr</td>
+<td>Konfigurirano</td>
+<td>Otkrivanje</td>
+<td>Lokal</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>hu</td>
+<td>Kiépítve †</td>
+<td>Felderítés</td>
+<td>Mellék</td>
+<td>Trönk</td>
+</tr>
+<tr>
+<td>it</td>
+<td>Configurato</td>
+<td>Rilevamento</td>
+<td>Interno</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>nb</td>
+<td>Klargjort</td>
+<td>Oppdagelse</td>
+<td>Internnummer</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>nl</td>
+<td>Geprovisioneerd</td>
+<td>Detectie</td>
+<td>Toestel</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>pl</td>
+<td>Skonfigurowany</td>
+<td>Wykrywanie</td>
+<td>Numer wewn.</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>pt</td>
+<td>Provisionado</td>
+<td>Descoberta</td>
+<td>Extensão</td>
+<td>Tronco</td>
+</tr>
+<tr>
+<td>ro</td>
+<td>Provizionat</td>
+<td>Descoperire</td>
+<td>Interior</td>
+<td>Trunchi</td>
+</tr>
+<tr>
+<td>ru</td>
+<td>Подготовлен †</td>
+<td>Обнаружение</td>
+<td>Внутр. номер</td>
+<td>Транк</td>
+</tr>
+<tr>
+<td>sr</td>
+<td>Konfigurisano</td>
+<td>Otkrivanje</td>
+<td>Lokal</td>
+<td>Trank</td>
+</tr>
+<tr>
+<td>sv</td>
+<td>Provisionerad</td>
+<td>Identifiering</td>
+<td>Anknytning</td>
+<td>Trunk</td>
+</tr>
+<tr>
+<td>tr</td>
+<td>Tanımlandı</td>
+<td>Keşif</td>
+<td>Dahili</td>
+<td>Dış Hat</td>
+</tr>
+<tr>
+<td>uk</td>
+<td>Підготовлений †</td>
+<td>Виявлення</td>
+<td>Внутрішній номер</td>
+<td>Транк</td>
+</tr>
+</tbody>
+</table>
+<p>† <strong>Three of those cells are corrections, not a description of today&rsquo;s labels.</strong>
+Hungarian <code>Beállítva</code>, Russian <code>Настроен</code> and Ukrainian <code>Налаштований</code> are all
+built on the word those languages already use for <strong>settings</strong> — <code>beállítások</code>,
+<code>настройки</code>, <code>налаштування</code>, the <code>phones.settings_title</code> labels — so the badge
+reads &ldquo;set up&rdquo; and a reader cannot tell provisioning from changing a setting in
+the portal. Use the commissioning sense instead, the one German
+<code>Bereitgestellt</code> and Finnish <code>Käyttöönotettu</code> carry: <code>Kiépítve</code>, <code>Подготовлен</code>,
+<code>Підготовлений</code>. <code>phonedisc.state_provisioned</code> and the strings beside it
+(<code>phones.col_url</code>, still <code>Provisioning URL</code> in hu, <code>URL автонастройки</code> in ru,
+<code>URL автоналаштування</code> in uk) change with the badge, in one commit.</p>
+<p>‡ <strong>Greek is split, and is listed as it is for now.</strong> The badge says
+<code>Παραμετροποιήθηκε</code> while sixteen other occurrences say <code>ρύθμιση</code> — the settings
+word, as in <code>phones.settings_title</code> = <code>Ρυθμίσεις αυτόματης ρύθμισης</code>. One of the
+two has to go. Which one survives is open upstream together with az, so until it
+is answered follow the badge and do not introduce a third word.</p>
+<p>Two families, and the choice is per language rather than per string: some take the
+loanword (bg провизиран, fr provisionné, nl geprovisioneerd, pt provisionado, ro
+provizionat, sv provisionerad) and others a native word for commissioning (cs
+nakonfigurován, it configurato, pl skonfigurowany, de bereitgestellt, el
+παραμετροποιήθηκε, fi käyttöönotettu, hu kiépítve, nb klargjort, ru подготовлен,
+tr tanımlandı, uk підготовлений). Either is fine; using both in one language is not.</p>
+<p>A word meaning &ldquo;configure&rdquo; is only usable where the language&rsquo;s settings word is a
+<em>different</em> word (<code>cs nakonfigurován</code> beside <code>nastavení</code>, <code>it configurato</code> beside
+<code>impostazioni</code>, <code>pl skonfigurowany</code> beside <code>ustawienia</code>); where it is the same word
+it is a settings label wearing a provisioning badge, which is what † fixes.</p>
+<p>If a word in that table is wrong, change the label key and the table in the same
+commit — one decision for the language, never one string at a time. The az and el
+wording for provisioning is still open upstream; until it is settled, follow the
+label (for el, the badge — see ‡).</p>
+<h2 id="workflow-with-scriptsi18npy">Workflow with <code>scripts/i18n.py</code></h2>
+<p>The tool cuts English into numbered chunks, checks every translated line
+(placeholders and HTML tags must match English) and writes the language file.
+Work files go to <code>.i18n-work/</code> (not committed).</p>
+<pre><code class="language-bash"># 1. Strings the language does not have yet, 300 per file
+python3 scripts/i18n.py export-missing de 300
+#    -&gt; .i18n-work/de_missing_00.txt, de_missing_01.txt, ...
+#    each line:  &lt;index&gt; TAB &lt;key&gt; TAB &lt;English text as a JSON string&gt;
+
+# 2. Translate each file into a new file with one line per string:
+#       &lt;index&gt; TAB &lt;translated text as a JSON string&gt;
+#    (the key column may be kept or dropped), then import it:
+python3 scripts/i18n.py import de .i18n-work/de_00.txt
+#    -&gt; &quot;imported 300, rejected 0&quot;; rejected lines are listed with the reason
+
+# 3. Progress
+python3 scripts/i18n.py status de
+
+# 4. Write web/lang/de.php (English key order; works with a partial set)
+python3 scripts/i18n.py build de &quot;German (Deutsch)&quot;
+
+# 5. Check all languages: same keys as English, same placeholders and HTML tags
+php web/bin/lint_lang.php
+python3 scripts/i18n.py check        # or: check de
+</code></pre>
+<p>Then add the language to <code>UI_LANGUAGES</code> in <code>web/config.php</code> and open the
+portal: pick it in the dropdown on the sign-in page and click through a few
+pages (long words can break narrow buttons).</p>
+<p><strong>Updating an existing language</strong> after new English texts were added works
+the same way: <code>export-missing</code> finds only the new keys, because the tool
+starts from the existing <code>web/lang/&lt;code&gt;.php</code>.</p>
+<h3 id="translating-with-an-ai-assistant">Translating with an AI assistant</h3>
+<p>The chunk format is made for it. Give the assistant this page and one chunk
+at a time, and ask for one output line per input line in the
+<code>&lt;index&gt; TAB &lt;JSON string&gt;</code> form. Always run <code>import</code> (it rejects broken
+placeholders or tags) and <code>lint_lang.php</code>, and have a native speaker read the
+result before it is merged.</p>
+<h2 id="mobile-apps">Mobile apps</h2>
+<p>The Android and iOS apps have their own texts, in the same languages as the portal;
+a new app language is also added to <code>L10n.kt</code> (Android),
+<code>locales_config.xml</code> and <code>AppLanguage</code> in <code>Localization.swift</code> (iOS), and the iOS
+Mobile clients (Android and iOS) are maintained in their respective standalone repositories:
+- Android: <a href="https://github.com/DanversKara/android.OwnPBX.org">https://github.com/DanversKara/android.OwnPBX.org</a>
+- iOS: <a href="https://github.com/mahirgul/AiPBX-iOS">https://github.com/mahirgul/AiPBX-iOS</a></p>
+<p>The server sends its messages to the apps in the app&rsquo;s language when the
+portal has that language too.</p>
+<h2 id="phone-prompts">Phone prompts</h2>
+<p>The voice prompts callers hear are separate from the interface texts: see
+<a href="sounds.html">Sounds &amp; languages</a>. Asterisk publishes official prompt packs for
+a few languages (Sounds → Asterisk Sound Packs); for another language put your
+own recordings in <code>/var/lib/asterisk/sounds/&lt;code&gt;/</code>, using the English file
+names, and run <code>sudo chown -R asterisk:asterisk</code> on that folder. The language
+then appears under PBX Settings → Language.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

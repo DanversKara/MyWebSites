@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html" class="current">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="certificates">Certificates</h1>
+<p>OwnPBX uses <strong>one TLS certificate</strong> for everything that speaks TLS:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Uses it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apache (behind the 443 edge)</td>
+<td>the portal, the mobile API, WebRTC signalling (<code>/ws</code>), chat</td>
+</tr>
+<tr>
+<td>coturn</td>
+<td>TURNS, the encrypted media relay for WebRTC clients on restricted networks</td>
+</tr>
+<tr>
+<td>Asterisk</td>
+<td>SIP-TLS (5061) and its WSS transport, also reached on 443 by phone regions with SIP over TLS on port 443</td>
+</tr>
+</tbody>
+</table>
+<p>A phone region with its own SIP server name for SIP on 443 (<code>sip1.example.com</code>, even in another
+domain) adds that name to the Let&rsquo;s Encrypt certificate: one certificate carries every name. Each name must
+point to this server in DNS, and port 80 must reach it (or, with Cloudflare DNS validation, the token
+must cover that domain too). After adding a name, press <strong>Renew now</strong> on this page: a renewal that finds
+a region name the certificate lacks makes the certificate again with it, the same way it was made
+(Apache, webroot or Cloudflare DNS). The automatic renewal keeps the names the certificate has.</p>
+<p>A name joins only once it points to the same address as the portal&rsquo;s name (loopback lines in
+<code>/etc/hosts</code> do not count); until then it is left out, so one wrong DNS record cannot fail the request
+for the portal&rsquo;s own name. The command line says which names were left out:
+<code>sudo aipbx-cert renew --dry-run</code>. At most 98 region names fit in one certificate.</p>
+<p>The active certificate lives in <code>/etc/ssl/aipbx/active.{crt,key}</code>. coturn and Asterisk run as their
+own users, so they get copies (<code>/etc/coturn/aipbx.*</code>, <code>/etc/asterisk/keys/</code>); <code>/etc/ssl/aipbx/mode</code>
+records where the certificate came from (<code>letsencrypt</code>, <code>custom</code> or <code>selfsigned</code>).</p>
+<h2 id="the-certificates-page">The Certificates page</h2>
+<p><strong>Security → Certificates</strong> (admin only) shows the active certificate — name, the names it is valid for,
+issuer, validity, chain and SHA-256 fingerprint — and checks whether coturn and Asterisk really use the
+same one. It flags the problems that break calls without an obvious error:</p>
+<ul>
+<li><strong>self-signed</strong> — browsers show a warning for the portal and refuse TURNS entirely, so remote WebRTC
+  calls have no audio;</li>
+<li><strong>domain mismatch</strong> — the certificate does not cover <code>PORTAL_DOMAIN</code>;</li>
+<li><strong>incomplete chain</strong> — the intermediate certificate is missing; some browsers and TURNS clients cannot
+  verify it;</li>
+<li><strong>expired / expiring soon / not yet valid</strong>;</li>
+<li><strong>a service&rsquo;s copy differs</strong> from the active certificate — apply it again.</li>
+</ul>
+<p>From the page an admin can:</p>
+<ol>
+<li><strong>Get a Let&rsquo;s Encrypt certificate.</strong> Supports two validation challenge methods:
+   - <strong>HTTP-01 (Standard)</strong>: Requires port 80 to be open and reachable from the public internet to validate domain ownership.
+   - <strong>DNS-01 (Cloudflare API)</strong>: Validates domain ownership via Cloudflare DNS TXT records. <strong>Port 80 does NOT need to be exposed to the internet</strong>, and <strong>Wildcard certificates</strong> (<code>*.domain.com</code>) are supported. Requires a Cloudflare API Token with <code>Zone:DNS:Edit</code> permission.
+   <em>Test</em> runs against Let&rsquo;s Encrypt&rsquo;s staging server first, so a misconfiguration does not use up the production rate limit. Renewal is automatic (checked twice a day, renewed when less than 30 days are left); <em>Test renewal</em> and <em>Renew now</em> are on the page.</li>
+<li><strong>Upload a certificate</strong> — PEM files (certificate, optional intermediate chain, private key) or a
+   single PFX/P12 file with its password. The key, validity, domain and chain are checked before
+   anything changes; a certificate that does not cover the portal&rsquo;s domain is only accepted when you
+   tick the override.</li>
+<li><strong>Go back to a self-signed certificate.</strong></li>
+</ol>
+<p>Switching the certificate reloads Apache, restarts coturn (TURNS connections drop for a few seconds)
+and reloads Asterisk&rsquo;s PJSIP module.</p>
+<h2 id="from-the-command-line">From the command line</h2>
+<p>The page runs <code>aipbx-cert</code> through the root helper; you can run it directly:</p>
+<pre><code class="language-bash">sudo aipbx-cert letsencrypt --dry-run --email you@example.com                   # HTTP-01 test against staging
+sudo aipbx-cert letsencrypt --email you@example.com                             # HTTP-01 issue and apply
+sudo aipbx-cert letsencrypt --dns-cloudflare --wildcard --email you@example.com  # DNS-01 Cloudflare wildcard issue
+sudo aipbx-cert renew --dry-run
+sudo aipbx-cert selfsigned
+</code></pre>
+<p>The result of the last operation is in <code>/var/lib/aipbx-system/cert-status.json</code> and on the page.</p>
+<h2 id="renewals">Renewals</h2>
+<p>certbot&rsquo;s deploy hook (<code>/etc/letsencrypt/renewal-hooks/deploy/aipbx.sh</code>) calls
+<code>aipbx-cert renewal-hook</code>. It only acts while Let&rsquo;s Encrypt is the active source, and copies the
+renewed certificate with its <strong>full chain</strong> to coturn and Asterisk, so TURNS keeps working after a
+renewal.</p>
+<h2 id="self-signed-and-internal-domains">Self-signed and internal domains</h2>
+<p>Let&rsquo;s Encrypt only issues certificates for names that resolve on the internet. For an internal name
+(e.g. <code>pbx.company.local</code>) upload a certificate from your own CA and install that CA on the clients.
+With a self-signed certificate the portal works after accepting the warning, but <strong>WebRTC TURNS does
+not</strong>: calls from browsers or the apps outside the server&rsquo;s network will have no audio. See
+<a href="webrtc-nat.html">WebRTC, NAT and TURN</a>.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

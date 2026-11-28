@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec 004: Web Video Meetings & Guest Conference Scheduling System — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="../logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="../index.html">OwnPBX Documentation</a></li>
+<li><a href="../advanced-config.html">Advanced Configuration</a></li>
+<li><a href="../ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="../ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="../assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="../auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="../backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="../blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="../blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="../business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="../call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="../call-quality.html">Call quality</a></li>
+<li><a href="../certificates.html">Certificates</a></li>
+<li><a href="../cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="../cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="../cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="../cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="../cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="../custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="../extensions.html">Extensions</a></li>
+<li><a href="../external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="../fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="../fax-users.html">Fax users and numbers</a></li>
+<li><a href="../file-storage.html">File storage</a></li>
+<li><a href="../health.html">Health checks</a></li>
+<li><a href="../inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="../incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="../linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="../local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="../lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="../mail.html">E-mail</a></li>
+<li><a href="../network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="../network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="../network-settings.html">Network settings and a new server address</a></li>
+<li><a href="../number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="../outbound-routes.html">Outbound routes</a></li>
+<li><a href="../pbx-settings.html">PBX Settings</a></li>
+<li><a href="../pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="../phones.html">Desk phones (provisioning)</a></li>
+<li><a href="../plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="../portal.html">Portal basics</a></li>
+<li><a href="../privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="../provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="../recordings.html">Call recordings</a></li>
+<li><a href="../reports.html">Reports</a></li>
+<li><a href="../rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="../reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../root-log-paths.html">Privileged job logs</a></li>
+<li><a href="../root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="../scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="../security-regression-tests.html">Security regression tests</a></li>
+<li><a href="../security.html">Security</a></li>
+<li><a href="../signaling.html">Signaling capture</a></li>
+<li><a href="../sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="../sounds.html">Sounds & languages</a></li>
+<li><a href="../sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="../system-map.html">System map (for administrators)</a></li>
+<li><a href="../threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="../translating.html">Translating OwnPBX</a></li>
+<li><a href="../transports.html">Transports</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+<li><a href="../trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="../trunks.html">Trunks</a></li>
+<li><a href="../users-and-roles.html">Users & roles</a></li>
+<li><a href="../video-calls.html">Video calls</a></li>
+<li><a href="../voicemail.html">Voicemail</a></li>
+<li><a href="../vpn.html">VPN server and VPN client</a></li>
+<li><a href="../web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="../webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="../architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="../install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="spec-004-web-video-meetings-guest-conference-scheduling-system">Spec 004: Web Video Meetings &amp; Guest Conference Scheduling System</h1>
+<ul>
+<li><strong>Status:</strong> Implemented</li>
+<li><strong>Author:</strong> Mahir Gül</li>
+<li><strong>Target Release:</strong> v1.60.0</li>
+<li><strong>Date:</strong> 2026-11-01</li>
+</ul>
+<hr>
+<h2 id="1-problem-goal-what-why">1. Problem &amp; Goal (What &amp; Why)</h2>
+<h3 id="11-problem-statement">1.1 Problem Statement</h3>
+<ol>
+<li><strong>Audio-Only Legacy Conferencing</strong>: OwnPBX&rsquo;s <code>/conferences</code> interface currently only handles basic voice ConfBridge rooms. In modern work environments, teams require video meetings with gallery/grid view, active speaker detection, and screen sharing.</li>
+<li><strong>Scheduled Meetings &amp; Calendar Gaps</strong>: Users have no built-in way to schedule future video meetings for specific dates and times, or share meeting invites with calendar (<code>.ics</code>) attachments.</li>
+<li><strong>No External/Guest Access</strong>: Anyone without an extension or portal account is currently locked out of PBX conferences. Organizations must rely on third-party services (Zoom, Google Meet, Teams) to host meetings with clients, vendors, or external partners.</li>
+<li><strong>Asterisk ConfBridge Video Architecture</strong>: Asterisk 20/22 natively supports Selective Forwarding Unit (SFU) mode (<code>video_mode=sfu</code>) and Active Speaker mode (<code>video_mode=follow_talker</code>), but endpoints need <code>max_audio_streams</code> and <code>max_video_streams</code> expanded, and ConfBridge bridge profiles configured.</li>
+</ol>
+<h3 id="12-proposed-solution">1.2 Proposed Solution</h3>
+<ul>
+<li><strong>Web Video Meetings Engine (<code>/meetings</code>)</strong>:</li>
+<li>Dedicated scheduling &amp; meeting room management interface under <strong>PBX → Video Meetings</strong> (<code>/meetings</code>).</li>
+<li>Scheduling system supporting start time, duration, room name, password protection, and video mode selection (SFU WebRTC vs Active Speaker Talker).</li>
+<li><strong>Public Guest Access via Magic Link (<code>/meet/{token}</code>)</strong>:</li>
+<li>Secure, time-bounded cryptographic token per meeting/guest.</li>
+<li>Pre-join hardware lobby (microphone/camera selection, audio meter, self-preview).</li>
+<li>WebRTC in-browser conference joining without installing any software or registering an extension.</li>
+<li><strong>Automated Email Invites with iCalendar (.ics)</strong>:</li>
+<li>Built-in transactional template in <code>MailTemplateService</code> sending meeting invitations with one-click &ldquo;Join Meeting&rdquo; button and standard <code>.ics</code> calendar file for Google Calendar, Outlook, and Apple Calendar.</li>
+<li><strong>Asterisk ConfBridge SFU &amp; WebRTC Multi-Stream Support</strong>:</li>
+<li>Bridge profile generation with <code>video_mode=sfu</code>, <code>video_update_discard=0</code>, and <code>remb_send_interval=1000</code>.</li>
+<li>PJSIP <code>[endpoint-wss]</code> configuration supporting <code>max_audio_streams=10</code> and <code>max_video_streams=10</code>.</li>
+</ul>
+<hr>
+<h2 id="2-user-stories-acceptance-criteria-dod">2. User Stories &amp; Acceptance Criteria (DoD)</h2>
+<h3 id="user-stories">User Stories</h3>
+<ul>
+<li>As an <strong>Administrator or User</strong>, I want to schedule a video conference for a specific date/time and invite participants via email so that meetings are organized and attendees receive calendar invites.</li>
+<li>As an <strong>External Guest (Non-Subscriber)</strong>, I want to click a link received by email and join a video conference directly in my browser without having to create an account or install an app.</li>
+<li>As a <strong>Meeting Participant</strong>, I want to see all participants in a gallery grid (SFU mode), toggle my camera and microphone, and share my screen.</li>
+</ul>
+<h3 id="acceptance-criteria-definition-of-done">Acceptance Criteria (Definition of Done)</h3>
+<ul>
+<li>[x] <strong>AC-1:</strong> Database migration creates <code>pbx_meetings</code> and <code>pbx_meeting_invites</code> tables.</li>
+<li>[x] <strong>AC-2:</strong> ConfBridge generator (<code>SyncConferences.php</code>) writes <code>CONFBRIDGE(bridge,video_mode)=sfu</code> (or <code>follow_talker</code>), <code>video_update_discard=0</code>, and <code>remb_send_interval=1000</code>.</li>
+<li>[x] <strong>AC-3:</strong> PJSIP WebRTC endpoint generator (<code>SyncExtensions.php</code>) defines <code>max_audio_streams=10</code> and <code>max_video_streams=10</code>.</li>
+<li>[x] <strong>AC-4:</strong> Meeting management view (<code>/meetings</code>) allows scheduling, editing, cancelling, and viewing upcoming/past meetings with CSRF and RBAC protection.</li>
+<li>[x] <strong>AC-5:</strong> Public meeting gateway (<code>/meet/{token}</code>) provides pre-join camera/mic checks, lobby screen, and WebRTC room connection with clean fallback.</li>
+<li>[x] <strong>AC-6:</strong> E-mail invitation service dispatches branded HTML email with <code>.ics</code> calendar attachment via <code>MailTemplateService</code>.</li>
+<li>[x] <strong>AC-7:</strong> 100% translation key parity across all 22 supported languages (<code>web/lang/*.php</code>).</li>
+<li>[x] <strong>AC-8:</strong> Automated unit tests pass with 100% green coverage, 0 PHPStan errors, and clean smoke test.</li>
+</ul>
+<hr>
+<h2 id="3-technical-design-how">3. Technical Design (How)</h2>
+<h3 id="31-database-schema">3.1 Database Schema</h3>
+<pre><code class="language-sql">CREATE TABLE `pbx_meetings` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `meeting_token` VARCHAR(64) NOT NULL UNIQUE,
+  `title` VARCHAR(191) NOT NULL,
+  `description` TEXT NULL,
+  `host_user_id` INT NULL,
+  `room_number` VARCHAR(32) NOT NULL,
+  `pin` VARCHAR(32) NULL,
+  `scheduled_start` DATETIME NOT NULL,
+  `scheduled_end` DATETIME NOT NULL,
+  `video_mode` ENUM('sfu', 'follow_talker', 'none') DEFAULT 'sfu',
+  `max_participants` INT DEFAULT 25,
+  `allow_guests` TINYINT(1) DEFAULT 1,
+  `status` ENUM('scheduled', 'in_progress', 'completed', 'cancelled') DEFAULT 'scheduled',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX `idx_meeting_token` (`meeting_token`),
+  INDEX `idx_scheduled_start` (`scheduled_start`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `pbx_meeting_invites` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `meeting_id` INT NOT NULL,
+  `email` VARCHAR(191) NOT NULL,
+  `name` VARCHAR(191) NULL,
+  `guest_token` VARCHAR(64) NOT NULL UNIQUE,
+  `status` ENUM('invited', 'accepted', 'joined', 'declined') DEFAULT 'invited',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`meeting_id`) REFERENCES `pbx_meetings`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+</code></pre>
+<h3 id="32-services-controllers">3.2 Services &amp; Controllers</h3>
+<ul>
+<li><code>MeetingService.php</code>: Core business logic, scheduling, validation, token generation, invite dispatching, and iCalendar <code>.ics</code> generation.</li>
+<li><code>MeetingController.php</code>: Backoffice UI for <code>/meetings</code> (list, schedule, cancel, copy link, resend invite).</li>
+<li><code>MeetingLobbyController.php</code>: Public guest endpoint <code>/meet/{token}</code> handling lobby entry, session verification, and guest SIP credentials.</li>
+</ul>
+<hr>
+<h2 id="4-verification-testing">4. Verification &amp; Testing</h2>
+<ul>
+<li>Unit tests: <code>MeetingServiceTest.php</code> covering meeting lifecycle, token validation, ICS generation, and guest access limits.</li>
+<li>PHPStan analysis with 0 errors.</li>
+<li>Smoke tests covering <code>/meetings</code> and <code>/meet/{token}</code>.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="../index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

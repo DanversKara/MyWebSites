@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups, Disaster Recovery & Upgrade Rollback — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html" class="current">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="backups-disaster-recovery-upgrade-rollback">Backups, Disaster Recovery &amp; Upgrade Rollback</h1>
+<p>OwnPBX is engineered for high-availability enterprise environments where telecommunications downtime is costly. The platform ships with:
+- <strong>Reproducible daily automated backups</strong> (<code>aipbx-backup</code>)
+- <strong>Automated atomic rollback during upgrades</strong> (<code>aipbx-update</code>)
+- <strong>Deterministic disaster recovery restoration procedures</strong></p>
+<hr>
+<h2 id="1-automated-daily-backups-aipbx-backup">1. Automated Daily Backups (<code>aipbx-backup</code>)</h2>
+<p>OwnPBX automatically configures a daily cron job (<code>/etc/cron.d/aipbx</code>) that executes <code>/usr/local/sbin/aipbx-backup</code> at <strong>02:30</strong> local time.</p>
+<h3 id="11-archive-structure-contents">1.1. Archive Structure &amp; Contents</h3>
+<p>Each backup execution produces a timestamped directory under <code>/var/backups/aipbx-daily/</code>:</p>
+<pre><code>/var/backups/aipbx-daily/aipbx-YYYYmmdd-HHMM/
+├── db.sql.gz      # Complete mysqldump with triggers, routines, events &amp; hex-blobs
+└── config.tgz     # System configuration, certificates, sounds, and cryptographic keys
+</code></pre>
+<p>The configuration archive (<code>config.tgz</code>) preserves the full appliance state:
+- <code>/etc/ai-pbx.env</code> (system settings, database credentials, domain name)
+- <code>/etc/asterisk/</code> (complete telephony dialplan, PJSIP, queues, voicemail configs)
+- <code>/var/lib/asterisk/sounds/custom/</code> &amp; <code>/var/lib/asterisk/moh/custom/</code> (uploaded custom prompts and music-on-hold)
+- <code>/etc/letsencrypt/</code> &amp; <code>/etc/ssl/aipbx/</code> (TLS certificates and private keys)
+- <code>/var/lib/aipbx/settings.key</code> (the master key required to decrypt database secrets)
+- <code>/var/lib/aipbx/plugins/</code> (custom or installed plugins)
+- <code>/etc/aipbx/</code> (AI service tokens and localized models metadata)</p>
+<blockquote>
+<p>[!IMPORTANT]
+The encryption master key (<code>/var/lib/aipbx/settings.key</code>) is included in <code>config.tgz</code>. Restoring a database dump without this key makes encrypted passwords (SMTP, S3 buckets, trunk secrets) unreadable. Keep these backup archives secured with root-only permissions (<code>0700</code> / <code>umask 077</code>).</p>
+</blockquote>
+<h3 id="12-configuration-off-site-replication">1.2. Configuration &amp; Off-Site Replication</h3>
+<p>Backup behavior is configured in <code>/etc/ai-pbx.env</code>:</p>
+<pre><code class="language-bash"># Destination directory on local disk (default: /var/backups/aipbx-daily)
+AIPBX_BACKUP_DIR=&quot;/var/backups/aipbx-daily&quot;
+
+# Days to retain on disk before automatic pruning (default: 14)
+AIPBX_BACKUP_KEEP_DAYS=14
+
+# Optional: Off-site replication via SSH rsync (using root's SSH key)
+AIPBX_BACKUP_COPY_TO=&quot;backup@nas.example.com:/srv/aipbx-backups&quot;
+</code></pre>
+<p>When <code>AIPBX_BACKUP_COPY_TO</code> is specified, <code>aipbx-backup</code> automatically syncs the archives over SSH via <code>rsync -a --delete</code> upon successful completion.</p>
+<h3 id="13-health-check-monitoring">1.3. Health Check Monitoring</h3>
+<p>OwnPBX&rsquo;s internal <a href="health.html#checks">health monitoring engine</a> monitors backup freshness every hour. If the newest backup directory in <code>/var/backups/aipbx-daily</code> is older than <strong>26 hours</strong>, the system immediately raises an alarm via the portal bell and sends an automated email notification to administrators.</p>
+<hr>
+<h2 id="2-updates-and-automatic-rollback-aipbx-update">2. Updates and automatic rollback (<code>aipbx-update</code>)</h2>
+<p>Update from <strong>System → System Update</strong> or on the server:</p>
+<pre><code>sudo aipbx-update                 # the latest release (asks first)
+sudo aipbx-update --to v1.72.2    # a given release
+sudo aipbx-update --check         # is a newer release out?
+sudo aipbx-update --yes           # no question (automation); add one of the two below
+sudo aipbx-update --wait-calls    # if Asterisk must restart: wait until the calls end
+sudo aipbx-update --allow-calls   # if Asterisk must restart: end the calls
+</code></pre>
+<p><strong>Calls.</strong> Asterisk restarts only when the release needs it (the release notes say so); otherwise it
+is reloaded and calls stay up. When a restart is needed, you choose: wait for the calls to end or end
+them. While it waits, the System Update page offers <em>End the calls now</em> and <em>Cancel the update</em>.
+At a terminal <code>aipbx-update</code> asks; with <code>--yes</code> and neither option it stops instead.</p>
+<p><strong>The steps:</strong></p>
+<ol>
+<li><strong>Backup</strong>: the database, <code>/etc/ai-pbx.env</code> and <code>/etc/asterisk</code> into <code>/var/backups/aipbx/</code>
+   (the last few are kept). If the database backup fails, nothing is changed.</li>
+<li><strong>Check out</strong> the release tag and run <code>install.sh --upgrade</code> (migrations, permissions, services;
+   secrets are never made again).</li>
+<li><strong>Check</strong>: <code>mariadb</code>, <code>apache2</code>, <code>nginx</code>, <code>asterisk</code> and <code>aipbx-webhook-worker</code> must be running
+   (checked twice, so a service that keeps crashing is caught), and the portal must answer <code>/login</code>
+   with HTTP 200.</li>
+<li><strong>Page test afterwards</strong>: <code>web/bin/smoke.php</code> tests every page in the background (minutes on a
+   one-CPU server). It decides nothing: if it finds a problem, the update stays and the System Update
+   page says so; the details are in <code>/var/log/aipbx/update.log</code>.</li>
+</ol>
+<p><strong>If step 2 or 3 fails</strong>, the update rolls back by itself: the previous code, database and Asterisk
+configuration come back, and the previous version keeps running.</p>
+<p><strong>Files changed by hand</strong> do not stop an update. They go into the backup and stay in place, unless
+the new release changes the same file: then the new version is used and the log names the file.</p>
+<p>Questions to Asterisk and restarts have a time limit, so a stuck service cannot hang the update, and
+an update that died (in a reboot, for example) does not block the next one.</p>
+<hr>
+<h2 id="3-the-backup-restore-page">3. The Backup &amp; Restore Page</h2>
+<p><strong>System → Backup &amp; Restore</strong> is for administrators only. It lists the backups, and from there you can:</p>
+<ul>
+<li><strong>Back up now.</strong> The nightly backup runs as well.</li>
+<li><strong>Download</strong> a backup as a <code>.tar.gz</code> file. It holds every password and secret key of the system, so keep it safe. The download is written to the audit log.</li>
+<li><strong>Upload</strong> a backup from this or another OwnPBX server. It is checked and added to the list; nothing is restored until you choose to.</li>
+<li><strong>Restore</strong> everything, or the database only. You type the name of the backup and your password. On a system with SSO-only sign-in, only the name is asked.</li>
+<li><strong>Set how many days</strong> backups are kept.</li>
+</ul>
+<p>A restore:</p>
+<ol>
+<li>Refuses a backup from a newer release than this system. Update first.</li>
+<li>Stops if calls are in progress, unless you tick the box. With the box ticked, Asterisk is reloaded rather than restarted.</li>
+<li>Makes a backup of the present state (<code>aipbx-…-before-restore</code>).</li>
+<li>Replaces the database and, unless you chose database only, the configuration.</li>
+<li>Runs <code>install.sh --upgrade</code>, which applies migrations for an older backup, then regenerates the Asterisk configuration and restarts Asterisk.</li>
+<li>Checks that the services run and the portal answers. If any step fails, it puts the state from step 3 back.</li>
+</ol>
+<p>The portal may ask you to sign in again afterwards: the users are now those in the backup. A backup restored on another server brings the settings of the old server, including its portal address (<code>PORTAL_DOMAIN</code>), so check them afterwards.</p>
+<p><strong>Uploaded backups are not trusted.</strong> Only the files <code>aipbx-backup</code> writes are accepted. The database dump runs as the migration user, which has rights on this one database only; a dump asking for more stops the restore, and the safety backup goes back. Links out of their folder, device files, <code>#exec</code> in <code>/etc/asterisk</code>, and values in the environment file that could break into a generated configuration are refused. <code>asterisk.conf</code> is not taken from an uploaded backup, and the database dump cannot run client commands.</p>
+<p>The page does not cover call recordings and faxes, which are not in the backup. From the command line: <code>sudo aipbx-restore NAME [--db-only] [--allow-calls]</code>. Progress is in <code>/var/log/aipbx/restore.log</code>.</p>
+<hr>
+<h2 id="4-disaster-recovery-by-hand">4. Disaster Recovery by Hand</h2>
+<p>If the portal cannot be used, or you restore on a clean server without it:</p>
+<h3 id="step-1-install-a-clean-base-system">Step 1: Install a Clean Base System</h3>
+<p>Install OwnPBX on a fresh Linux server using the standard turnkey installer:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/DanversKara/OwnPBX.org/main/install.sh | sudo bash
+</code></pre>
+<h3 id="step-2-transfer-your-backup-archive">Step 2: Transfer Your Backup Archive</h3>
+<p>Transfer the latest backup archive from your off-site storage to <code>/tmp/</code> on the new server:</p>
+<pre><code class="language-bash">scp -r backup@nas.example.com:/srv/aipbx-backups/aipbx-20261031-0230 /tmp/
+</code></pre>
+<h3 id="step-3-restore-configurations-and-certificates">Step 3: Restore Configurations and Certificates</h3>
+<p>Extract the configuration archive directly to the root filesystem:</p>
+<pre><code class="language-bash">tar xzf /tmp/aipbx-20261031-0230/config.tgz -C /
+</code></pre>
+<h3 id="step-4-restore-the-mariadb-database">Step 4: Restore the MariaDB Database</h3>
+<p>Load database credentials from <code>/etc/ai-pbx.env</code> and restore the SQL dump:</p>
+<pre><code class="language-bash">DB_NAME=$(grep -m1 '^DB_NAME=' /etc/ai-pbx.env | cut -d= -f2- | tr -d &quot;\&quot;'&quot;)
+zcat /tmp/aipbx-20261031-0230/db.sql.gz | mysql &quot;$DB_NAME&quot;
+</code></pre>
+<h3 id="step-5-reload-telephony-and-web-services">Step 5: Reload Telephony and Web Services</h3>
+<p>Restart the core services to load the restored configurations:</p>
+<pre><code class="language-bash">systemctl restart mariadb asterisk nginx apache2 aipbx-webhook-worker
+aipbx-selftest
+</code></pre>
+<p>The system is now fully restored with all extensions, trunks, call routing, audio prompts, TLS certificates, and historical CDR data intact.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

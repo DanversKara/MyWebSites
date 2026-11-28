@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External databases & IVR data steps — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html" class="current">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="external-databases-ivr-data-steps">External databases &amp; IVR data steps</h1>
+<p>OwnPBX can connect to external SQL databases and HTTP endpoints to look up caller information in real
+time during an incoming call and branch the call flow accordingly.</p>
+<ul>
+<li>Database connections: <strong>Integration → Database Connections</strong> (administrators only).</li>
+<li>IVR data steps: <strong>IVR page → Data steps</strong> button (administrators only).</li>
+</ul>
+<h2 id="database-connections">Database connections</h2>
+<p>Store encrypted credentials to query external SQL databases from IVR call flows or custom plugins.</p>
+<h3 id="supported-engines-and-security">Supported engines and security</h3>
+<ul>
+<li><strong>Engines:</strong> MySQL / MariaDB (default port 3306) and PostgreSQL (default port 5432). SQLite is
+  intentionally not supported because SQLite points to local file paths on the server, which could expose
+  internal system or PBX files.</li>
+<li><strong>Encrypted credentials:</strong> Passwords are encrypted on disk and decrypted only in memory when
+  establishing a connection.</li>
+<li><strong>Strict read-only sessions:</strong> Regardless of user account privileges granted on the remote database,
+  OwnPBX enforces read-only transactions on every connection:</li>
+<li>MySQL / MariaDB: <code>SET SESSION TRANSACTION READ ONLY</code></li>
+<li>PostgreSQL: <code>SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY</code></li>
+<li><strong>Time-boxed execution:</strong> A hard statement timeout of <strong>2.5 seconds</strong> is enforced at the session level
+  (<code>SET statement_timeout = 2500</code> on PostgreSQL; <code>SET SESSION max_statement_time = 2.5</code> on MariaDB or
+  <code>max_execution_time = 2500</code> on MySQL).</li>
+<li><strong>Single query enforcement:</strong> Multi-statement queries separated by semicolons are rejected. Only
+  read-only <code>SELECT</code> or <code>WITH ... SELECT</code> queries are allowed.</li>
+<li><strong>No file access:</strong> SQL statements containing <code>INTO OUTFILE</code>, <code>INTO DUMPFILE</code>, or <code>LOAD_FILE</code> are
+  refused.</li>
+</ul>
+<h3 id="connection-settings">Connection settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Range / Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Connection Name</strong></td>
+<td>System label</td>
+<td>1–100 characters</td>
+</tr>
+<tr>
+<td><strong>Driver</strong></td>
+<td>Database system</td>
+<td>MySQL / MariaDB, PostgreSQL</td>
+</tr>
+<tr>
+<td><strong>Host / IP Address</strong></td>
+<td>Server hostname or IP address</td>
+<td>Letters, digits, dots, dashes</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>Listening port</td>
+<td>1–65535 (defaults: MySQL 3306, PostgreSQL 5432)</td>
+</tr>
+<tr>
+<td><strong>Database Name</strong></td>
+<td>Name of the database</td>
+<td>Letters, digits, <code>_</code>, <code>$</code>, <code>.</code>, <code>-</code></td>
+</tr>
+<tr>
+<td><strong>Username</strong></td>
+<td>Database user</td>
+<td>1–128 characters</td>
+</tr>
+<tr>
+<td><strong>Password</strong></td>
+<td>Account password</td>
+<td>Encrypted on save; leave empty to keep existing</td>
+</tr>
+<tr>
+<td><strong>Timeout</strong></td>
+<td>Connection timeout</td>
+<td>1–10 seconds (default 3 s)</td>
+</tr>
+<tr>
+<td><strong>Charset</strong></td>
+<td>Character encoding</td>
+<td><code>utf8mb4</code>, <code>utf8</code>, <code>latin1</code>, <code>latin5</code></td>
+</tr>
+<tr>
+<td><strong>SSL Mode</strong></td>
+<td>TLS connection security</td>
+<td>Prefer, Require, Disable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="test-connection">Test connection</h3>
+<p>Click <strong>Test Connection</strong> on the form or in the connection list to verify network connectivity,
+credentials, and latency. The test runs a lightweight <code>SELECT 1</code> ping query and displays the round-trip
+latency in milliseconds.</p>
+<p>A database connection that is currently in use by an IVR data step cannot be deleted.</p>
+<hr>
+<h2 id="ivr-data-steps">IVR data steps</h2>
+<p>An IVR data step executes a fast data lookup during an active call, stores the retrieved value in an
+Asterisk channel variable, and routes the call to different destinations depending on the result.</p>
+<h3 id="input-sources">Input sources</h3>
+<ul>
+<li><strong>Keypad digits (DTMF):</strong> Prompts the caller with an optional audio announcement and collects digits
+  (with configurable maximum digits and timeout).</li>
+<li><strong>Caller ID:</strong> Uses the incoming caller&rsquo;s phone number without asking for user input.</li>
+</ul>
+<h3 id="data-sources">Data sources</h3>
+<ul>
+<li><strong>External database:</strong> Selects a configured database connection and executes a parameterized query.
+  The query can use <code>:input</code> (the collected DTMF digits) and/or <code>:caller_id</code> (the caller&rsquo;s number)
+  named parameters.</li>
+<li><strong>HTTP request (REST API):</strong> Sends an HTTP <code>GET</code> or <code>POST</code> request to an external endpoint:</li>
+<li>Supports <code>{input}</code> and <code>{caller_id}</code> placeholders in the URL, automatically URL-encoded.</li>
+<li>On <code>POST</code>, sends a JSON payload: <code>{"input": "...", "caller_id": "..."}</code>.</li>
+<li>Accepts a plain text response or JSON (extracts <code>value</code> or <code>result</code>).</li>
+<li><strong>Internal address guard:</strong> Requests to private or loopback addresses (<code>127.0.0.1</code>, RFC 1918 private
+    ranges, link-local, cloud metadata endpoints) are blocked to prevent Server-Side Request Forgery
+    (SSRF).</li>
+<li>Hard network timeout of 2.5 seconds.</li>
+</ul>
+<h3 id="channel-variable-and-cleaning">Channel variable and cleaning</h3>
+<p>The returned result is cleaned to prevent dialplan injection: line breaks, control characters, and pipe
+symbols (<code>|</code>) are removed, and the value is truncated to at most 64 characters. It is stored in the
+chosen channel variable (default <code>IVR_DATA_VAL</code>), accessible downstream in dialplans, queue scripts, or
+CRM popups.</p>
+<h3 id="routing-branches">Routing branches</h3>
+<p>Each data step routes the call to one of three destination branches:</p>
+<ol>
+<li><strong>Found (Match):</strong> A row was found in the database, or the HTTP request returned HTTP 2xx with a
+   non-empty value.</li>
+<li><strong>Not Found:</strong> The database returned 0 rows, or the HTTP request returned HTTP 404.</li>
+<li><strong>Timeout / Error:</strong> The remote server did not respond within 2.5 seconds, could not be reached, or
+   returned an error.</li>
+</ol>
+<p>Each branch can route to any destination (extension, ring group, queue, another IVR, announcement, or
+hang up).</p>
+<p>A data step currently selected as a destination in any IVR key, inbound route, time condition, or ring
+group cannot be deleted.</p>
+<hr>
+<h2 id="worked-example-vip-customer-routing">Worked example: VIP customer routing</h2>
+<p>Look up incoming callers in a CRM database and route VIP customers directly to a priority queue:</p>
+<ol>
+<li>
+<p><strong>Create the database connection:</strong>
+   - Under <strong>Integration → Database Connections</strong>, click <strong>New Connection</strong>.
+   - Set Name to <code>CRM Read Replica</code>, choose <code>MySQL / MariaDB</code>, enter the replica server host, database
+     name <code>crm</code>, and read-only credentials.
+   - Click <strong>Test Connection</strong> to confirm connectivity, then save.</p>
+</li>
+<li>
+<p><strong>Create the IVR data step:</strong>
+   - Go to <strong>PBX → IVRs</strong>, click <strong>Data Steps</strong>, then click <strong>New Data Step</strong>.
+   - <strong>Step Name:</strong> <code>VIP Customer Check</code>
+   - <strong>Input Source:</strong> <code>The caller's number</code>
+   - <strong>Data Source:</strong> <code>External database</code>
+   - <strong>Database Connection:</strong> Select <code>CRM Read Replica</code>.
+   - <strong>SQL Query:</strong>
+     <code>sql
+     SELECT tier FROM customers WHERE phone = :caller_id LIMIT 1</code>
+   - <strong>Channel Variable Name:</strong> <code>CUSTOMER_TIER</code>
+   - <strong>Found (Match):</strong> Queue → <code>VIP Support</code>
+   - <strong>Not Found:</strong> Queue → <code>General Support</code>
+   - <strong>Timeout / Error:</strong> Queue → <code>General Support</code>
+   - Save the step and click <strong>Apply Changes</strong>.</p>
+</li>
+<li>
+<p><strong>Route calls to the step:</strong>
+   - On <strong>Inbound Routes</strong>, select your main incoming DID.
+   - Set Destination to <strong>IVR Data Step → VIP Customer Check</strong>.</p>
+</li>
+</ol>
+<p>When a customer calls, OwnPBX checks their number in the CRM. If their record exists, the call is routed
+instantly to VIP Support, while new numbers fall back to General Support without caller delay.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OwnPBX - Open Source and Hosted PBX Solutions">
+  <title>OwnPBX - Your PBX, Your Choice</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px 80px;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 650px;
+      margin-bottom: 45px;
+    }
+
+    .intro h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 18px;
+    }
+
+    .intro p {
+      color: #94a3b8;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 1080px;
+    }
+
+    .choice {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 38px 30px;
+      text-align: center;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .choice:hover {
+      transform: translateY(-5px);
+      border-color: #38bdf8;
+    }
+
+    .icon {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .choice h2 {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .choice p {
+      color: #94a3b8;
+      line-height: 1.7;
+      min-height: 80px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: opacity .2s;
+    }
+
+    .btn:hover {
+      opacity: .85;
+    }
+
+    .opensource-btn {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .hosted-btn {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    .docs-btn {
+      background: #475569;
+      color: #f8fafc;
+    }
+
+    .destination {
+      display: block;
+      margin-top: 15px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+      font-size: 13px;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer a {
+      color: #64748b;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #38bdf8;
+    }
+
+    @media (max-width: 900px) {
+      .choices {
+        grid-template-columns: 1fr;
+      }
+
+      .choice p {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Own<span>PBX</span></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Your PBX. Your Choice.</h1>
+      <p>
+        Whether you want to run your own PBX or use
+        our hosted PBX service, OwnPBX gives you
+        the flexibility to choose.
+      </p>
+    </section>
+
+    <section class="choices">
+
+      <!-- OPEN SOURCE -->
+      <div class="choice">
+        <div class="icon">💻</div>
+
+        <h2>Open Source</h2>
+
+        <p>
+          Want to run your own PBX?
+          Download, install, customize, and manage
+          your own server with our open-source software.
+          Your infrastructure, your control.
+        </p>
+
+        <a
+          href="https://opensource.ownpbx.org"
+          class="btn opensource-btn">
+          Explore Open Source
+        </a>
+
+        <span class="destination">
+          https://opensource.ownpbx.org
+        </span>
+      </div>
+
+      <!-- HOSTED PBX -->
+      <div class="choice">
+        <div class="icon">☁️</div>
+
+        <h2>Hosted PBX</h2>
+
+        <p>
+          Our hosted PBX is a private service for
+          people we know. We don't sell accounts,
+          and there's no public sign-up. If you
+          already have an account with us, sign in
+          here. Otherwise, run your own PBX with
+          the free open-source software.
+        </p>
+
+        <a
+          href="https://pbx.ownpbx.org"
+          class="btn hosted-btn">
+          Customer Login
+        </a>
+
+        <span class="destination">
+          https://pbx.ownpbx.org
+        </span>
+      </div>
+
+      <!-- DOCUMENTATION -->
+      <div class="choice">
+        <div class="icon">📖</div>
+
+        <h2>Documentation</h2>
+
+        <p>
+          Guides, setup, and reference for running
+          OwnPBX and using My Phone — for
+          self-hosters and hosted customers alike.
+        </p>
+
+        <a
+          href="https://docs.ownpbx.org"
+          class="btn docs-btn">
+          Read the Docs
+        </a>
+
+        <span class="destination">
+          https://docs.ownpbx.org
+        </span>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> OwnPBX.
+    Open Source &amp; Hosted Communications.
+    <br>
+    <a href="privacy-policy/index.html">Privacy Policy</a> &middot;
+    <a href="terms-of-service/index.html">Terms of Service</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>

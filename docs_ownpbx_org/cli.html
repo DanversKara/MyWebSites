@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnPBX — Server Command-Line Interface (CLI) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html" class="current">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="ownpbx-server-command-line-interface-cli">OwnPBX — Server Command-Line Interface (CLI)</h1>
+<p>OwnPBX provides dedicated command-line utilities in <code>/usr/local/sbin</code> and helper scripts in <code>/opt/aipbx/web/bin</code> for system administration, lifecycle management, disaster recovery, network configuration, and automated diagnostics.</p>
+<p>All management commands are designed with <strong>failsafe rollback mechanisms</strong> and safe execution practices.</p>
+<hr>
+<h2 id="overview-of-commands">📋 Overview of Commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+<th>Typical Usage</th>
+<th>Requires Root?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#aipbx-update"><code>aipbx-update</code></a></td>
+<td>Upgrades, checks, or rolls back OwnPBX releases</td>
+<td><code>sudo aipbx-update</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-backup"><code>aipbx-backup</code></a></td>
+<td>Creates full DB and configuration backups</td>
+<td><code>sudo aipbx-backup --label pre-change</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-restore"><code>aipbx-restore</code></a></td>
+<td>Restores system state from backup archives</td>
+<td><code>sudo aipbx-restore &lt;backup-name&gt;</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-selftest"><code>aipbx-selftest</code></a></td>
+<td>Immediate diagnostic check of all subsystems</td>
+<td><code>sudo aipbx-selftest</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-cert"><code>aipbx-cert</code></a></td>
+<td>SSL/TLS certificate issuance, renewal &amp; sync</td>
+<td><code>sudo aipbx-cert renew</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-readdress"><code>aipbx-readdress</code></a></td>
+<td>Updates PBX configuration when server IP changes</td>
+<td><code>sudo aipbx-readdress &lt;old-ip&gt; &lt;new-ip&gt; --yes</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-netcfg"><code>aipbx-netcfg</code></a></td>
+<td>Manages network cards, IP, gateway &amp; routing</td>
+<td><code>sudo aipbx-netcfg status</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-vpn"><code>aipbx-vpn</code></a></td>
+<td>WireGuard &amp; OpenVPN server and tunnel management</td>
+<td><code>sudo aipbx-vpn status</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-ai-setup"><code>aipbx-ai-setup</code></a></td>
+<td>Installs or removes local AI model Python venv</td>
+<td><code>sudo aipbx-ai-setup install</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-sounds"><code>aipbx-sounds</code></a></td>
+<td>Installs official voice prompts &amp; MOH packs</td>
+<td><code>sudo aipbx-sounds install core tr g722</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#aipbx-phone-discovery"><code>aipbx-phone-discovery</code></a></td>
+<td>Scans LAN for desk phones and provisions them</td>
+<td><code>sudo aipbx-phone-discovery</code></td>
+<td>Yes (or www-data)</td>
+</tr>
+<tr>
+<td><a href="#aipbx-dhcp-probe"><code>aipbx-dhcp-probe</code></a></td>
+<td>Detects competing DHCP servers on an interface</td>
+<td><code>sudo aipbx-dhcp-probe eth0</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#sso-recovery"><code>aipbx_sso_recovery.php</code></a></td>
+<td>Emergency login link when SSO provider fails</td>
+<td><code>sudo php /opt/aipbx/web/bin/aipbx_sso_recovery.php</code></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="aipbx-update-system-updating-rollback">🚀 <code>aipbx-update</code> — System Updating &amp; Rollback</h2>
+<p>Updates the PBX to the latest (or a specific) published GitHub release (<code>git tag vX.Y.Z</code>).</p>
+<pre><code class="language-bash"># Check if a new release is available (prints status, updates portal status file)
+sudo aipbx-update --check
+
+# Interactive update to the latest release (asks for confirmation)
+sudo aipbx-update
+
+# Non-interactive update (used by automated pipelines and web portal)
+sudo aipbx-update --yes
+
+# Update (or rollback) to a specific release tag
+sudo aipbx-update --to v1.72.10
+
+# When an Asterisk restart is required:
+sudo aipbx-update --wait-calls    # Waits until active calls finish before restarting
+sudo aipbx-update --allow-calls   # Drops active calls immediately to apply update
+</code></pre>
+<h3 id="safety-zero-downtime-guarantee">Safety &amp; Zero-Downtime Guarantee:</h3>
+<ul>
+<li><strong>Asterisk Reload vs Restart:</strong> Before applying an update, <code>scripts/asterisk-restart-needed.sh</code> evaluates the diff between versions. If only web portal, dialplan generators, translations, or database migrations changed, Asterisk is <strong>reloaded</strong> rather than restarted. Calls in progress stay connected.</li>
+<li><strong>Automated Rollback:</strong> If any database migration or post-install verification step fails, code, database, and system configs are restored to the previous release automatically.</li>
+</ul>
+<hr>
+<h2 id="aipbx-backup-database-configuration-backups">💾 <code>aipbx-backup</code> — Database &amp; Configuration Backups</h2>
+<p>Creates a point-in-time backup containing the full MariaDB database dump, Asterisk configuration files, environment variables, SSL certificates, custom audio prompts, MOH, and VPN keys.</p>
+<pre><code class="language-bash"># Standard backup (stored in /var/backups/aipbx-daily/aipbx-YYYYmmdd-HHMM/)
+sudo aipbx-backup
+
+# Labelled backup (e.g. before major maintenance or migration)
+sudo aipbx-backup --label pre-cutover
+# Creates: /var/backups/aipbx-daily/aipbx-20261109-1430-pre-cutover/
+</code></pre>
+<ul>
+<li><strong>Backup Content:</strong></li>
+<li><code>db.sql.gz</code>: Compressed full MariaDB dump of <code>asterisk</code> database.</li>
+<li><code>config.tgz</code>: <code>/etc/ai-pbx.env</code>, <code>/etc/asterisk</code>, <code>/etc/ssl/aipbx</code>, uploaded audio files, VPN keys, and secret keys.</li>
+<li><strong>Retention:</strong> Automatically purges backups older than the retention setting configured in the portal (<strong>System → Backup</strong>) or <code>AIPBX_BACKUP_KEEP_DAYS</code>.</li>
+</ul>
+<hr>
+<h2 id="aipbx-restore-disaster-recovery-restore">🔄 <code>aipbx-restore</code> — Disaster Recovery &amp; Restore</h2>
+<p>Restores an existing backup or imports an external backup archive.</p>
+<pre><code class="language-bash"># List available backups
+ls -la /var/backups/aipbx-daily/
+
+# Restore a specific backup
+sudo aipbx-restore aipbx-20261109-1430-pre-cutover
+
+# Restore only the database (keeps current config files intact)
+sudo aipbx-restore aipbx-20261109-1430-pre-cutover --db-only
+
+# Import and restore an uploaded backup file from another server
+sudo aipbx-restore --import /tmp/aipbx-backup-transfer.tar.gz
+</code></pre>
+<blockquote>
+<p>[!NOTE]
+<code>aipbx-restore</code> automatically takes a safety backup of the current state before restoring. If the restore encounters any error, it rolls back to the safety backup immediately.</p>
+</blockquote>
+<hr>
+<h2 id="aipbx-selftest-instant-system-health-check">🩺 <code>aipbx-selftest</code> — Instant System Health Check</h2>
+<p>Runs all health checks and prints the current status of all PBX subsystems directly to the terminal.</p>
+<pre><code class="language-bash">sudo aipbx-selftest
+</code></pre>
+<ul>
+<li><strong>What it checks:</strong> Service statuses (Asterisk, MariaDB, Chat, AI, Webhook worker), trunk registration states, disk usage, memory pressure, SSL certificate expiry, backup age, and firewall jail status.</li>
+<li><strong>Exit Code:</strong> Returns <code>0</code> if all checks pass; returns <code>1</code> if any warning or error is detected (ideal for external monitoring scripts like Zabbix, Nagios, or Prometheus Node Exporter).</li>
+<li><strong>Silent:</strong> Does not send notification emails or alter portal alert acknowledgment states.</li>
+</ul>
+<hr>
+<h2 id="aipbx-cert-ssltls-certificate-management">🔒 <code>aipbx-cert</code> — SSL/TLS Certificate Management</h2>
+<p>Manages certificates for Apache (web portal), Asterisk (SIP-TLS, WebRTC WSS), and coturn (TURNS). The active certificate and private key are stored in <code>/etc/ssl/aipbx/active.{crt,key}</code> and synchronized with the respective system services.</p>
+<pre><code class="language-bash"># Request a Let's Encrypt certificate for the server domain
+sudo aipbx-cert letsencrypt --email admin@example.com
+
+# Test Let's Encrypt issuance with dry-run
+sudo aipbx-cert letsencrypt --dry-run
+
+# Renew existing Let's Encrypt certificate and reload Asterisk/coturn/Apache
+sudo aipbx-cert renew
+
+# Generate and install self-signed certificates (useful for lab / intranet setups)
+sudo aipbx-cert selfsigned
+</code></pre>
+<hr>
+<h2 id="aipbx-readdress-server-ip-migration-tool">🌐 <code>aipbx-readdress</code> — Server IP Migration Tool</h2>
+<p>When the physical or virtual IP address of the OwnPBX server changes, this tool updates all references across Asterisk transports, PJSIP endpoints, portal configurations, and phone provisioning files.</p>
+<pre><code class="language-bash"># Dry run: preview what files and configurations would change without applying
+sudo aipbx-readdress 192.168.1.100 192.168.1.200
+
+# Apply IP change system-wide
+sudo aipbx-readdress 192.168.1.100 192.168.1.200 --yes
+</code></pre>
+<hr>
+<h2 id="aipbx-netcfg-network-interface-static-routing">🖧 <code>aipbx-netcfg</code> — Network Interface &amp; Static Routing</h2>
+<p>Manages Linux network interfaces, Netplan configurations, secondary routing tables, and default gateways with safety timeouts.</p>
+<pre><code class="language-bash"># Show current interfaces, IP assignments, and modes
+sudo aipbx-netcfg status
+
+# Configure static IP on an interface with fallback safety
+sudo aipbx-netcfg apply iface=eth0 mode=static address=192.168.1.50/24 gateway=192.168.1.1 dns=1.1.1.1,8.8.8.8 default=1
+
+# Confirm configuration (if connectivity works)
+sudo aipbx-netcfg confirm
+
+# Revert immediately if something is wrong
+sudo aipbx-netcfg revert
+</code></pre>
+<hr>
+<h2 id="aipbx-vpn-vpn-server-and-client-management">🔐 <code>aipbx-vpn</code> — VPN Server and Client Management</h2>
+<p>Manages WireGuard and OpenVPN site-to-site tunnels and client connections.</p>
+<pre><code class="language-bash"># Check status of VPN interfaces (aipbx-wg0, aipbx-tun0)
+sudo aipbx-vpn status
+</code></pre>
+<ul>
+<li>Operates with strict isolation: client connections never override the PBX default gateway, preventing external traffic hijacking while keeping trunk media intact.</li>
+</ul>
+<hr>
+<h2 id="aipbx-ai-setup-on-device-ai-engine-management">🧠 <code>aipbx-ai-setup</code> — On-Device AI Engine Management</h2>
+<p>Installs or purges the dedicated Python virtual environment and ONNX Runtime for local AI models (such as EMA Lightning TTS or Whisper speech recognition).</p>
+<pre><code class="language-bash"># Check current AI runtime status
+sudo aipbx-ai-setup status
+
+# Install / update the local AI runtime environment in /opt/aipbx-ai/venv
+sudo aipbx-ai-setup install
+
+# Remove AI virtual environment and downloaded models to reclaim disk space
+sudo aipbx-ai-setup remove
+</code></pre>
+<hr>
+<h2 id="aipbx-sounds-voice-prompts-music-on-hold-packs">🔊 <code>aipbx-sounds</code> — Voice Prompts &amp; Music On Hold Packs</h2>
+<p>Installs or removes official voice sound packages from downloads.asterisk.org and OwnPBX Turkish voice prompt packs.</p>
+<pre><code class="language-bash"># Install Turkish high-definition prompts (G.722)
+sudo aipbx-sounds install core tr g722
+
+# Install English standard prompts (alaw/ulaw)
+sudo aipbx-sounds install core en alaw
+
+# Install Opsound Music on Hold
+sudo aipbx-sounds install moh opsound wav
+
+# Remove a sound package
+sudo aipbx-sounds remove core tr g722
+</code></pre>
+<hr>
+<h2 id="aipbx-phone-discovery-aipbx-dhcp-probe">☎️ <code>aipbx-phone-discovery</code> &amp; <code>aipbx-dhcp-probe</code></h2>
+<h3 id="desk-phone-discovery">Desk Phone Discovery:</h3>
+<pre><code class="language-bash"># Run one discovery cycle to detect phones on LAN (LLDP/ARP/DHCP)
+sudo aipbx-phone-discovery
+</code></pre>
+<h3 id="rogue-dhcp-detection">Rogue DHCP Detection:</h3>
+<pre><code class="language-bash"># Send a DHCPDISCOVER on an interface and list any responding DHCP servers
+sudo aipbx-dhcp-probe eth1
+</code></pre>
+<p>Use this before enabling OwnPBX&rsquo;s built-in DHCP server (<strong>Network Services</strong>) to verify no conflicting DHCP server is active on the voice VLAN.</p>
+<hr>
+<h2 id="emergency-recovery-helper-scripts">🚨 Emergency Recovery &amp; Helper Scripts</h2>
+<h3 id="single-sign-on-sso-emergency-recovery">Single Sign-On (SSO) Emergency Recovery:</h3>
+<p>If SSO is enforced (<code>auth_sso_only = 1</code>) and your identity provider (Google, Microsoft, Keycloak) is down:</p>
+<pre><code class="language-bash"># Generate a one-time 15-minute emergency admin login URL:
+sudo php /opt/aipbx/web/bin/aipbx_sso_recovery.php
+
+# Turn off SSO enforcement so administrators can log in with local username/password:
+sudo php /opt/aipbx/web/bin/aipbx_sso_recovery.php --off
+</code></pre>
+<h3 id="asterisk-management">Asterisk Management:</h3>
+<pre><code class="language-bash"># Connect to interactive Asterisk console with verbose output
+sudo asterisk -rvvv
+
+# Reload dialplan without affecting active calls
+sudo asterisk -rx &quot;dialplan reload&quot;
+
+# Reload PJSIP endpoints and trunks
+sudo asterisk -rx &quot;pjsip reload&quot;
+</code></pre>
+<h3 id="service-control-logs">Service Control &amp; Logs:</h3>
+<pre><code class="language-bash"># View status of OwnPBX services
+sudo systemctl status aipbx-chat
+sudo systemctl status aipbx-ai
+sudo systemctl status aipbx-signaling
+sudo systemctl status aipbx-webhook-worker
+
+# Live log inspection
+sudo journalctl -u aipbx-chat -f
+sudo journalctl -u aipbx-ai -f
+sudo journalctl -u asterisk -f
+</code></pre>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

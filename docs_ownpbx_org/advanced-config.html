@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Configuration — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html" class="current">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="advanced-configuration">Advanced Configuration</h1>
+<p>OwnPBX generates the PJSIP and dialplan files under <code>/etc/asterisk/pbx</code> from its database, and replaces them on
+<strong>Apply</strong> and on updates. To change something the portal has no field for, do not edit those files. Use one of these
+instead, and your change stays:</p>
+<table>
+<thead>
+<tr>
+<th>You want to change</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An option of a transport, endpoint, AOR, auth, identify or registration</td>
+<td><strong>PBX → Advanced Configuration</strong></td>
+</tr>
+<tr>
+<td>A line in rtp, features, queues, voicemail, musiconhold, cdr, logger, manager, udptl, indications or confbridge</td>
+<td>The same page</td>
+</tr>
+<tr>
+<td>A PJSIP object OwnPBX does not generate, such as a hand-written trunk</td>
+<td>The same page</td>
+</tr>
+<tr>
+<td>An option of a trunk&rsquo;s endpoint</td>
+<td>The trunk&rsquo;s <strong>Custom parameters</strong>, or the page above</td>
+</tr>
+<tr>
+<td>The dialplan</td>
+<td><strong>PBX → Custom Dialplan</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="adding-options">Adding options</h2>
+<p>Choose the type, enter the object&rsquo;s name (the field suggests the names in use) and write one <code>option=value</code> per line:</p>
+<pre><code class="language-ini">tos=cs3
+symmetric_transport=yes
+</code></pre>
+<p>Then press <strong>Apply</strong>. Your value replaces the generated one, and the list shows which value it replaced. Options are kept in the database and written to
+<code>pjsip_zz_advanced.conf</code>, added to the generated section with <code>[name](+type=endpoint)</code>.</p>
+<p>Endpoint-level NAT settings such as <code>rtp_symmetric</code>, <code>force_rport</code>, <code>rewrite_contact</code> and <code>direct_media</code> can be set for a
+single phone this way. Trunks have them on their own page.</p>
+<p>A <strong>recipe</strong> at the top of the form fills it for a common job: NAT, voice priority, P-Asserted-Identity, codec order,
+voicemail time zone and a hand-written trunk. It only fills the form, so read it and choose the object before saving.
+While you type, <strong>Find an option</strong> offers the names Asterisk lists for that type, each with a short description.
+When you edit an entry, the form shows which lines changed from the saved version.</p>
+<p><code>allow=</code> adds to what an endpoint has. To set an order, start with <code>disallow=all</code>, as the recipe does.</p>
+<h3 id="who-it-applies-to">Who it applies to</h3>
+<p><strong>Applies to</strong> decides what a PJSIP entry reaches:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Reaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One object</td>
+<td>The object you name</td>
+</tr>
+<tr>
+<td>All extensions (SIP)</td>
+<td>Every extension&rsquo;s SIP object of that type. Browser and mobile objects keep their own settings</td>
+</tr>
+<tr>
+<td>All trunks</td>
+<td>Every trunk&rsquo;s object of that type</td>
+</tr>
+<tr>
+<td>Phone model</td>
+<td>The SIP objects of the extensions using that model</td>
+</tr>
+<tr>
+<td>New object</td>
+<td>Creates an object OwnPBX does not generate</td>
+</tr>
+</tbody>
+</table>
+<p>An extension added later gets its group&rsquo;s options on the next reload. A value set on one object wins over its group.</p>
+<h2 id="other-asterisk-files">Other Asterisk files</h2>
+<p>Choose the file and the section, then write the lines. They are written to <code>/etc/asterisk/pbx/user_&lt;file&gt;.conf</code>, which
+the file pulls in with <code>#tryinclude</code>, so Apply and updates do not replace them. Only a file whose lines changed is reloaded.</p>
+<p>A few things differ from PJSIP:</p>
+<ul>
+<li><strong>The first value can win.</strong> In <code>rtp</code>, <code>voicemail</code> and <code>logger</code> Asterisk uses the first value it finds, so a line
+  cannot replace a value the file already has. The list says <em>No effect</em> when that happens. In the other files your value wins.</li>
+<li><strong>Some files have no option list.</strong> <code>rtp</code>, <code>queues</code>, <code>voicemail</code>, <code>musiconhold</code>, <code>logger</code>, <code>manager</code> and <code>indications</code>
+  offer none and ignore an unknown name without an error, so only the format and the load result are checked.</li>
+<li><strong>Some options are refused.</strong> Those that run a program (<code>mailcmd</code>, <code>externnotify</code>, <code>application</code>, <code>exec_after_rotate</code>,
+  <code>[applicationmap]</code>), open the management interface to others, or depend on a page and the firewall (<code>rtpstart</code>,
+  <code>udptlstart</code>). In <code>manager.conf</code> only <code>[general]</code> can change.</li>
+</ul>
+<h2 id="raw-text">Raw text</h2>
+<p><strong>Raw text</strong> is your own part of a file, with its <code>[sections]</code>. Asterisk&rsquo;s load result decides whether it is accepted.
+The lines refused above and all <code>#</code> directives are refused here too. An addition such as <code>[sales](+)</code> is left out once
+that section no longer exists, because it would stop Asterisk reading the rest of the file.</p>
+<p>Objects you create here or with <strong>New object</strong> do not appear on the Trunks or Extensions pages, and routes do not offer them.</p>
+<h2 id="reload-or-restart">Reload or restart</h2>
+<p>Each entry says whether a reload is enough. Only PJSIP transports need a restart: a new one opens on a reload, but
+changing or removing one takes effect after a restart. The list marks those entries.</p>
+<h2 id="export-and-import">Export and import</h2>
+<p><strong>Export</strong> downloads the list as a file; it can contain passwords you typed here, so keep it safe. <strong>Import</strong> replaces
+the whole list. Every entry passes the same checks as the form, nothing changes if one fails, and the present list is
+kept under Earlier versions. Imported entries take effect after Apply.</p>
+<h2 id="why-a-mistake-cannot-take-an-object-away">Why a mistake cannot take an object away</h2>
+<p>A wrong option name is easy to miss in Asterisk: <code>pjsip reload</code> reports success, the old settings stay in memory, and
+<strong>at the next restart that endpoint is gone</strong>. So:</p>
+<ul>
+<li><strong>When you save,</strong> option names are checked against the running Asterisk&rsquo;s own documentation. <code>#include</code>, <code>#exec</code>, new sections and changing <code>type</code> are refused. The same name check applies to a trunk&rsquo;s custom parameters. If Asterisk cannot be asked at that moment, the check runs at Apply instead.</li>
+<li><strong>When you apply,</strong> Asterisk&rsquo;s log is read after the reload. If it refused anything, the previous list goes back and the error is shown on the Apply page.</li>
+<li><strong>If an object goes away,</strong> for example a deleted extension, its entry is left out of the file and shown as <em>Object not found</em>. It is used again if the object returns, at the next PJSIP reload.</li>
+</ul>
+<p>A value is not checked in advance: Asterisk accepted <code>rtp_symmetric=maybe</code> without an error in testing, so test the
+behaviour you changed.</p>
+<h2 id="earlier-versions">Earlier versions</h2>
+<p>The list is saved before every change, and the last 50 versions are kept. <strong>Restore</strong> puts a version back, and it takes
+effect after Apply. The present list is saved first, so a restore can be undone too.</p>
+<h2 id="generated-files-changed-by-hand">Generated files changed by hand</h2>
+<p>If a generated file differs from what OwnPBX last wrote, the next regeneration keeps a copy as
+<code>&lt;file&gt;.edited-&lt;date&gt;</code> beside it, records it in the audit log and lists it on this page. OwnPBX keeps the last five copies
+of each file. Move what you need to this page or to Custom Dialplan: the hand edit itself is replaced.</p>
+<p>Files generated before this feature have no record yet, so a hand edit is noticed from the second regeneration on.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

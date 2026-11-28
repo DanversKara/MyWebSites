@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html" class="current">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="roadmap">Roadmap</h1>
+<p>Planned work, roughly in the order it is expected. Nothing here is a promise of a date; the
+<a href="https://github.com/DanversKara/OwnPBX.org/issues">issues</a> hold the discussion of each item, and ideas are
+welcome there.</p>
+<h2 id="next-after-the-150-maintenance-freeze">Next: after the 1.50 maintenance freeze</h2>
+<p>Since 1.50 (October 2026) only bug fixes and tests go in. The items below are collected for the time
+after it, in three waves: small things with immediate use first, then platform features, then the
+large projects.</p>
+<h3 id="wave-1-small-immediate-use-done-15010">Wave 1: small, immediate use — done (1.50.10)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trunk limits: calls per minute and channels (inbound and outbound together), health alarm <em>Trunk limits</em></td>
+<td>Trunks → Routing; <a href="trunks.html#limits">Trunks</a></td>
+</tr>
+<tr>
+<td>Voicemail limits and PIN rules</td>
+<td>PBX settings → Voicemail; <a href="voicemail.html">Voicemail</a></td>
+</tr>
+<tr>
+<td>IVR menu repeat on no key; queue position and periodic announcements</td>
+<td>IVR and queue forms</td>
+</tr>
+<tr>
+<td>Spoken busy / no answer / unreachable messages (early media)</td>
+<td>PBX settings → Ringtone</td>
+</tr>
+<tr>
+<td>Night dialling protection</td>
+<td>Dial permissions; <a href="security.html#toll-fraud">Security</a></td>
+</tr>
+</tbody>
+</table>
+<p>All of them are off (or unchanged) until switched on.</p>
+<h3 id="wave-2-platform-features-done-15011">Wave 2: platform features — done (1.50.11)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheduled tasks: sandboxed shell, PHP, Python background scripts</td>
+<td>System → Scheduled tasks; <a href="scheduled-tasks.html">Scheduled tasks</a></td>
+</tr>
+<tr>
+<td>External database connections: encrypted MySQL/PostgreSQL storage &amp; test</td>
+<td>Integrations → Database connections; <a href="external-databases.html">External databases</a></td>
+</tr>
+<tr>
+<td>IVR data step: caller lookup via external DB or HTTP API</td>
+<td>PBX → IVR Data Steps; <a href="external-databases.html#ivr-data-steps">IVR data steps</a></td>
+</tr>
+<tr>
+<td>Carrier format &amp; dialled number normalisation per trunk</td>
+<td>Trunks → edit; <a href="trunks.html#carrier-dialled-number-format">Trunks</a></td>
+</tr>
+<tr>
+<td>PBX fine tuning: per-trunk DTMF, session timers, 100rel, T.38, jitter buffer tuning, SIP timers, night restart, SIP debug</td>
+<td>PBX settings → Tuning &amp; Ops; <a href="pbx-tuning.html">PBX fine tuning</a>, <a href="trunks.html#media-and-signaling">Trunks</a></td>
+</tr>
+<tr>
+<td>Failed-registration threshold alarm (an Asterisk-side ACL is still open)</td>
+<td>Health checks → Failed Registrations; <a href="health.html#checks">Health checks</a>, <a href="pbx-tuning.html#failed-registration-alarm">PBX tuning</a></td>
+</tr>
+</tbody>
+</table>
+<p>All of them are off (or unchanged) until switched on.</p>
+<p><strong>Still open from wave 2:</strong> the scheduled tasks&rsquo; data access (curated views in <code>aipbx_export</code>, a MariaDB
+user per task, a REST API token per task, encrypted environment variables) — tasks run, but bring their
+own credentials for now; number normalisation of dialled numbers by extensions (2.4, first point);
+a failed-registration threshold inside Asterisk itself (2.6 has the alarm only). The sections below are
+the full plan.</p>
+<h4 id="21-scheduled-tasks">2.1 Scheduled tasks</h4>
+<p><strong>Goal.</strong> Administrators run their own shell, PHP or Python scripts on a schedule: nightly CDR export
+to an SFTP server, a CRM sync, a custom backup, polling a web service and raising an alert. Replaces
+the &ldquo;plugin cron&rdquo; idea of #118 with a feature for everyone.</p>
+<p><strong>Page</strong> (<em>System → Scheduled tasks</em>, administrators only, the whole feature off by default):
+- task: name, description, on/off; schedule as a cron expression with presets (every 5 minutes,
+  hourly, nightly 03:00) and a preview of the next five runs; type shell / PHP / Python; the script in
+  an editor or uploaded; timeout (default 5 min), memory and CPU limit; network access on/off
+  (default off); environment variables, secret ones stored encrypted and masked;
+- &ldquo;Run now&rdquo; with live output; history per run (start, duration, exit code, last 64 KB of output);
+  script versions; a failed run raises an alert in the bell and the health alarm e-mail.</p>
+<p><strong>How it runs.</strong> One dispatcher started every minute (like the health checks) starts the due tasks.
+Every run is a <code>systemd-run</code> sandbox: an unprivileged user <code>aipbx-task</code> (never root, never
+www-data), read-only system, only the task&rsquo;s own folder <code>/var/lib/aipbx/tasks/&lt;id&gt;/</code> writable,
+private <code>/tmp</code>, <code>NoNewPrivileges</code>, the limits above, no overlapping runs of the same task. Adding or
+changing a task asks for the password again (and 2FA when on); every change and run is in the audit
+log with the difference.</p>
+<p><strong>Data access.</strong>
+- <em>Read</em>: curated views in their own schema <code>aipbx_export</code>, without any secret (SIP passwords, PINs,
+  password hashes, API keys, 2FA). Calls: <code>calls</code>, <code>call_legs</code>, <code>missed_calls</code> (call-back list),
+  <code>calls_daily</code>, <code>call_quality</code>, <code>recordings</code>. Call centre: <code>queue_calls</code>, <code>agent_stats</code>,
+  <code>agent_pauses</code>, <code>queue_sla</code>, <code>cc_notes</code>. PBX: <code>extensions</code>, <code>extension_status</code>, <code>trunks</code>, <code>dids</code>,
+  <code>routes</code>, <code>ivrs</code>, <code>queues</code>, <code>ring_groups</code>, <code>time_conditions</code>, <code>conferences</code>, <code>phones</code>. Fax:
+  <code>fax_in</code>, <code>fax_out</code>, <code>fax_files</code>. Voicemail: <code>voicemail</code>, <code>voicemail_text</code>. Chat: <code>chat_stats</code>,
+  <code>chat_messages</code>. System: <code>health</code>, <code>alerts</code>, <code>audit</code>, <code>logins</code>, <code>sip_messages</code>, <code>ai_usage</code>.
+  Views with personal data (recordings, notes, transcripts, chat messages, logins, file paths) need
+  an extra confirmation per task and every use is audited; their files are mounted read-only.
+  Administrators can save their own views as a SELECT over the allowed ones (checked on save).
+  Local time and UTC columns side by side.
+- <em>Write</em>: only the task&rsquo;s own tables in the schema <code>aipbx_tasks</code>.
+- <em>Change the PBX</em>: only through the REST API, with a token per task limited to the chosen scopes,
+  so validation, Apply and the audit log work as in the portal.
+- Each task has its own MariaDB user; its password changes on every run and is valid only during it;
+  at most 2 connections and a query budget per hour. Connection details come as <code>AIPBX_DB_*</code>
+  variables and a ready client file.</p>
+<h4 id="22-external-database-connections">2.2 External database connections</h4>
+<p>Connections to MySQL / MariaDB and PostgreSQL (MSSQL and Oracle where the PHP drivers are installed),
+stored encrypted like plugin secrets, with a &ldquo;test connection&rdquo; button, a timeout and the advice to
+use a read-only account. Used by the IVR data step and by plugins.</p>
+<h4 id="23-ivr-data-step">2.3 IVR data step</h4>
+<p>A step in an IVR that runs a database query (2.2) or an HTTP request and puts the answer into a channel
+variable, with branches <em>found</em>, <em>not found</em> and <em>timeout</em>. Asterisk asks the portal on loopback; a hard
+limit of 2–3 seconds; HTTP requests go through the same guard as webhooks (no internal addresses).
+Example: &ldquo;enter your customer number&rdquo; → look up the customer → route VIP customers to their own queue.</p>
+<h4 id="24-number-normalisation">2.4 Number normalisation</h4>
+<ul>
+<li>Numbers dialled by extensions in different forms (0532…, +90532…, 90532…) become one form before
+  route matching; partly done in <a href="call-normalization.html">Call normalisation</a>, to be finished there.</li>
+<li>Per trunk: the form each carrier wants (strip +90, add 0, a prefix) and the caller ID format, on the
+  trunk page.</li>
+</ul>
+<h4 id="25-pbx-fine-tuning">2.5 PBX fine tuning</h4>
+<ul>
+<li>Per trunk: DTMF mode, session timers, 100rel, T.38 details.</li>
+<li>Jitter buffer size, or off (today always adaptive with defaults).</li>
+<li>SIP timers (timer T1 / timer B), Max-Forwards.</li>
+<li>Asterisk log level and rotation; a &ldquo;SIP debug for 10 minutes&rdquo; button that switches itself off.</li>
+<li>A restart window: restart Asterisk at night when no call is in progress, so library updates take
+  effect (needrestart no longer restarts Asterisk since 1.50.7).</li>
+</ul>
+<h4 id="26-asterisk-acl">2.6 Asterisk ACL</h4>
+<p>A failed-registration threshold in Asterisk itself (next to Fail2ban), with the result in the health
+checks.</p>
+<h3 id="wave-3-large-projects">Wave 3: large projects</h3>
+<h4 id="31-docker-decided-against">3.1 Docker: decided against</h4>
+<p>Docker is not an official way to run OwnPBX (decided 2026-11-02). OwnPBX manages the whole machine, so a split stack has to leave out the 443 edge, coturn and DHCP/TFTP, and a complete container needs <code>privileged</code>. A second installation path would also double what has to be tested. Containers go the way described in 3.2. The work on this in #127, #143 and #144 by @shido6 found real installer faults, fixed in #141 and #142.</p>
+<hr>
+<h4 id="32-several-customers-on-one-server-in-incuslxd-containers">3.2 Several customers on one server, in Incus/LXD containers</h4>
+<p><strong>Goal.</strong> One server hosts separate PBXs for separate customers, managed from one super-admin page.</p>
+<p><strong>Status.</strong> Planned, not started. Installing one OwnPBX in a container needs no code and already works.</p>
+<p><strong>Why system containers.</strong> OwnPBX manages the whole machine: systemd, firewall, fail2ban, coturn, the 443 edge, DHCP/TFTP and <code>aipbx-update</code>. An Incus/LXD container is a complete Ubuntu, so the unchanged <code>install.sh</code> runs inside it, each customer has its own Asterisk, database and files, and there is no second installation path to test. A problem in one customer&rsquo;s Asterisk does not reach the others.</p>
+<p><strong>Network.</strong>
+- Customers share the server&rsquo;s IP, each with its own port block: SIP <code>5060 + 10 x N</code>, its own RTP range and its own coturn ports. A port is the same outside and inside the container, so SDP needs no rewriting. Extra IP addresses are used when the server has them.
+- No SIP proxy such as Kamailio: this was decided on 2026-10-22.
+- nginx on the host sends web and WSS traffic to the right container by host name.</p>
+<p><strong>Super-admin page.</strong> A separate application on the host, outside the customers&rsquo; containers, with its own administrators. A customer&rsquo;s administrator never sees it.
+- <strong>Customers:</strong> create, suspend, resume, delete, with one view of status, version, calls in progress and disk use.
+- <strong>Resources:</strong> CPU, memory and disk limits per customer, and the port block each one gets. A warning above about 20 customers on a server, which can be overridden.
+- <strong>Updates:</strong> update one customer or all of them, at 0 calls, with the result of each.
+- <strong>Backups:</strong> per customer, with restore.
+- <strong>Health:</strong> the checks and alerts of every customer in one place.
+- <strong>Sign in as a customer&rsquo;s administrator:</strong> every use recorded in an audit log.</p>
+<p><strong>To change in OwnPBX first.</strong> Places that assume port 5060: <code>QrLoginService</code>, the protected ports in <code>FirewallService</code>, the firewall, fail2ban and coturn ports in <code>install.sh</code>, the My Phone page text and the local port in the NEC template.</p>
+<p><strong>Order.</strong>
+1. Done: <a href="incus-lxd.html">a guide for installing one OwnPBX in Incus/LXD</a>, tried with the end-to-end checks and a video meeting.
+2. The port assumptions above.
+3. A script that creates a customer with its port block, tested with two customers calling at once.
+4. The super-admin page.</p>
+<hr>
+<h4 id="33-group-voice-call-from-chat">3.3 Group voice call from chat</h4>
+<p>A conference room per chat group (hidden number), started from the mobile app; membership is checked
+before joining; the group gets a &ldquo;call started — join&rdquo; message and a push notification, members join
+when they want (no ringing everyone).</p>
+<h4 id="33-community-plugins">3.3 Community plugins</h4>
+<p>Move <code>ai-assistant</code> out of the core into a community plugin, with a migration for installations that
+use it.</p>
+<h4 id="34-remote-tts-server">3.4 Remote TTS server</h4>
+<p>The &ldquo;nefes-0.5&rdquo; voice (Hugging Face) as a remote engine for announcements; it needs an NVIDIA GPU with
+16 GB, so it runs on a separate machine and OwnPBX calls it like a cloud TTS.</p>
+<h4 id="35-the-pbx-as-a-mail-server-idea">3.5 The PBX as a mail server (idea)</h4>
+<p>Today Postfix only sends (fax, voicemail and alert mails, through a relay if set on <em>System → E-Mail</em>).
+The idea: an optional full mail server that receives for a domain (Postfix + Dovecot IMAP, a spam
+filter, DKIM/SPF/DMARC records shown to copy, the PBX&rsquo;s certificate), with mailboxes for portal users,
+and mail-to-fax without an outside mailbox. To weigh first: port 25 is blocked on many clouds and home
+lines, a new server needs a reverse DNS name and a clean IP reputation, and a mail server is a large
+area to secure and keep up to date, so it may suit a community plugin better than the core.</p>
+<h4 id="36-what-other-pbx-panels-have-and-ownpbx-does-not-ideas">3.6 What other PBX panels have and OwnPBX does not (ideas)</h4>
+<p>A comparison with Issabel&rsquo;s menu (2026-11-07). Not planned yet; each is checked against the code
+before it is built.</p>
+<ul>
+<li><strong>Calls:</strong> call parking, paging and intercom, Follow Me (ring a list of numbers one after the
+  other), a day/night switch with a phone key (manual override of time conditions), queue priorities,
+  wake-up calls, callback.</li>
+<li><strong>Destinations:</strong> change the call&rsquo;s language, add a prefix to the caller&rsquo;s name, send the call into
+  a Custom Dialplan context, a plain number as a destination.</li>
+<li><strong>Voicemail:</strong> one message to a group of mailboxes (voicemail blasting).</li>
+<li><strong>Limits:</strong> PIN codes for outbound routes (only the night guard has a PIN today), monthly minutes or
+  cost per trunk (today: concurrent calls and calls per minute).</li>
+<li><strong>Operations:</strong> Asterisk&rsquo;s log in the portal with its log level, writing a line into the queue log.</li>
+<li><strong>Contacts:</strong> a shared phonebook for phones (see the LDAP phonebook plan) and caller name lookup
+  (CNAM, #159).</li>
+<li><strong>Mail:</strong> see 3.5.</li>
+</ul>
+<p>Already in OwnPBX under other names: Class of Service (Calling Permissions), Dynamic Routes (IVR data
+steps), Dialplan Injection and Custom Extensions (Custom Dialplan), System Recordings and Music on
+Hold (Sounds), Route Congestion Messages (spoken status). Not planned: DAHDI and IAX, pages for the
+manager interface and log files, a DISA page (Custom Dialplan has a recipe).</p>
+<p>Also waiting: per-domain apply of pending changes (#120).</p>
+<h2 id="earlier-plans">Earlier plans</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Item</th>
+<th>Issue</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#1-website-call-widget">Website call widget</a> and WordPress plugin</td>
+<td><a href="https://github.com/mahirgul/AiPBX/issues/14">#14</a></td>
+<td>large</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-delete-chat-messages-and-attachments">Delete chat messages and attachments</a></td>
+<td><a href="https://github.com/mahirgul/AiPBX/issues/15">#15</a></td>
+<td>medium</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-s3-storage-for-chat-attachments">S3 storage for chat attachments</a>: done, see <a href="file-storage.html">File storage</a></td>
+<td><a href="https://github.com/mahirgul/AiPBX/issues/15">#15</a></td>
+<td>done</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-video-calls">Video calls</a>: web phone, Android, iOS and desk video phones done (1.22/1.50), see <a href="video-calls.html">Video calls</a></td>
+<td><a href="https://github.com/mahirgul/AiPBX/issues/15">#15</a></td>
+<td>done</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-local-ai-models-embeddinggemma-2-ema-lightning">Local AI models</a> (EmbeddingGemma 2, EMA Lightning): steps 0–1 in <a href="local-ai.html">Local AI models</a></td>
+<td></td>
+<td>large, in steps</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#6-ios-app-parity">iOS app parity</a>: same features as Android (swipe remove calls, notification reply, own message deletion, in-app image viewer)</td>
+<td></td>
+<td>done</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#7-dialplan-pattern-clean-up">Dialplan pattern clean-up</a></td>
+<td></td>
+<td>small</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#8-busy-lamps-blf-and-voicemail-lamp-on-desk-phones">Busy lamps (BLF) and voicemail lamp on desk phones</a>: watching 10–100 colleagues on multi-key phones</td>
+<td></td>
+<td>medium</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#9-phone-provisioning-page">Phone provisioning page</a></td>
+<td></td>
+<td>large</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#10-dhcp-and-tftp-management">DHCP and TFTP management</a>: first version in <a href="network-services.html">Network services</a></td>
+<td></td>
+<td>medium</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="#11-visual-ivr-editor">Visual IVR editor</a> (later)</td>
+<td><a href="https://github.com/mahirgul/AiPBX/issues/16">#16</a></td>
+<td>large</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="#12-server-address-change-in-one-step">Server address change in one step</a>: done (1.33.0), see <a href="network-settings.html">Network settings</a></td>
+<td></td>
+<td>done</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="#13-network-settings-page">Network settings page</a>: done (1.33.0) except changing the server&rsquo;s own address (netplan)</td>
+<td></td>
+<td>medium</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="#14-menu-reorganisation">Menu reorganisation</a>: done (1.33.0)</td>
+<td></td>
+<td>done</td>
+</tr>
+</tbody>
+</table>
+<p>Done recently: website call widget with the call-back form and a WordPress plugin (<a href="web-widgets.html">Website call widget</a>); phone provisioning with key layouts (1.7.0, <a href="phones.html">Phones</a>); deleting chat messages and the <code>_.</code> dialplan clean-up (1.7.0); busy lamps on desk phones for colleagues, do-not-disturb, forwarding and queue login, BLF pickup and the voicemail lamp (1.6.5–1.6.6, see <a href="blf.html">Busy lamps</a>); e-mail templates (1.6.0), Android full-screen calls, call history clean-up and
+notification reply (1.6.0), show password (1.6.1), Google sign-in fix and &ldquo;Forgot your password?&rdquo;
+(1.6.2), help contact on the sign-in page (1.6.3), 23 languages for all new texts (1.6.4). See the
+<a href="CHANGELOG.html">CHANGELOG</a>.</p>
+<hr>
+<h2 id="1-website-call-widget">1. Website call widget</h2>
+<p><strong>Goal.</strong> A &ldquo;Call us&rdquo; button for any website. A visitor clicks it and talks to the company over
+WebRTC in the browser, without a phone or an app. A small WordPress plugin then only has to insert
+the same code.</p>
+<p><strong>Idea: a widget is a virtual trunk.</strong> Each widget enters the PBX like a call from a trunk, with
+its own <strong>number</strong> that acts as the DID. Routing, time conditions, queues and reports therefore
+work for widget calls exactly as for calls from a carrier.</p>
+<p><strong>Admin page</strong> (<em>Integrations → Web widgets</em>). An administrator can create any number of widgets.
+Each one has:</p>
+<ul>
+<li><strong>Name and number</strong>, e.g. &ldquo;Sales website&rdquo;, 7001. The number shows in CDR and reports as the
+  called number of these calls.</li>
+<li><strong>Destination</strong>: one fixed target, an extension, ring group, queue, IVR or time condition. The
+  visitor never chooses or types a number; the server decides where the call goes.</li>
+<li><strong>External destination</strong> (off by default): when switched on, the destination may also be an
+  external number, e.g. the duty phone of a support team. The call then leaves through a chosen
+  outbound route group. This opens the door to toll fraud, so a warning is shown and a daily call
+  limit becomes mandatory.</li>
+<li><strong>Allowed websites</strong>: the domains the widget may run on. Requests from other sites are refused.</li>
+<li><strong>Limits</strong>: concurrent calls, maximum call length, requests per IP per hour, calls per day.</li>
+<li><strong>Look</strong>: button text, colour, corner, language, an optional &ldquo;your name / phone&rdquo; field (shown as
+  the caller name), a message outside office hours.</li>
+<li><strong>Embed code</strong> with a copy button, one line:</li>
+</ul>
+<p>```html
+<br>
+<script src="https://pbx.example.com/widget.js" data-widget="w_8f3k2" async></script></p>
+<p>```</p>
+<ul>
+<li>A <strong>Try it</strong> button on the page and a switch that disables the widget at once.</li>
+</ul>
+<p><strong>How a call works.</strong></p>
+<ol>
+<li><code>widget.js</code> draws a floating button on the website.</li>
+<li>On click the browser asks for the microphone. The portal checks the website (Origin header) and
+   the limits, then hands out a <strong>SIP account that is valid for a few minutes and only once</strong>,
+   created in the realtime PJSIP tables.</li>
+<li>The browser connects over WebRTC on port 443 (TURNS, as the web phone does).</li>
+<li>The dialplan context of that account leads only to the widget&rsquo;s number. Copying the code from
+   the page lets nobody call anywhere else.</li>
+<li>A scheduled job removes expired accounts.</li>
+</ol>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Data model and admin page (create/edit, number, embed code).</li>
+<li>Session API, short-lived SIP accounts, dialplan, limits.</li>
+<li><code>widget.js</code> user interface for desktop and mobile browsers.</li>
+<li>&ldquo;Web widget&rdquo; as a source in reports, statistics, an abuse log.</li>
+<li>WordPress plugin: a settings field for the widget code.</li>
+</ol>
+<p><strong>Later:</strong> a call-back form (the visitor leaves a number and the PBX calls them), guest chat,
+video.</p>
+<h2 id="2-delete-chat-messages-and-attachments">2. Delete chat messages and attachments</h2>
+<p>The sender can delete a message. Everyone in the conversation then sees &ldquo;message deleted&rdquo;, and an
+attached file is removed from the server&rsquo;s disk. Changes are needed in the chat service (Go), the
+web chat and the Android and iOS apps; an administrator setting may limit how long after sending a
+message can still be deleted.</p>
+<h2 id="3-s3-storage-for-chat-attachments">3. S3 storage for chat attachments</h2>
+<p>Attachments are stored on the server&rsquo;s disk today. An optional S3-compatible storage (AWS S3,
+MinIO, Wasabi, Backblaze B2 …) would keep large files off the PBX: bucket, key and region on an
+admin page, a connection test, and a one-time move of existing files. Downloads keep going through
+the chat service, so access rules stay the same.</p>
+<h2 id="4-video-calls-done-in-1600-asterisk-confbridge-sfu-multi-screen-webrtc-gallery-follow-talker-for-sip-video-phones-meetings-scheduler-meettoken-zero-install-public-guest-lobby-ics-calendar-invitations">4. Video calls <em>(done in 1.60.0: Asterisk ConfBridge SFU multi-screen WebRTC gallery, Follow-Talker for SIP video phones, /meetings scheduler, /meet/{token} zero-install public guest lobby, .ics calendar invitations)</em></h2>
+<p>The server allows VP8, VP9, and H.264 codecs for WebRTC. Asterisk ConfBridge SFU forwards RTP video streams directly without server-side transcoding, enabling responsive multi-party gallery grid video conferences in browsers, while Follow-Talker mode supports hardware SIP video phones. Includes pre-join device check lobby, screen sharing, email invitations, and Outlook/Google Calendar <code>.ics</code> attachments.</p>
+<h2 id="5-local-ai-models-embeddinggemma-2-ema-lightning">5. Local AI models (EmbeddingGemma 2, EMA Lightning)</h2>
+<p>Run AI models <strong>on the PBX itself</strong>, so audio and recordings never leave the server.</p>
+<ul>
+<li><strong>EmbeddingGemma 2</strong>: turns audio (or text) into a vector without a transcript first. Uses:
+  answering machine detection, routing by what the caller says, emotion and noise detection,
+  searching recordings by meaning.</li>
+<li><strong>EMA Lightning</strong>: Turkish text-to-speech with very low delay.</li>
+</ul>
+<p>Before building, check each model&rsquo;s <strong>licence</strong> (commercial use), its <strong>speed on a CPU</strong> (most
+PBX servers have no GPU) and its quality on 8 kHz telephone audio. The published figures (for
+example the first audio after ~4 ms) have to be measured on our own servers.</p>
+<p><strong>Checked (2026-10-09).</strong> Both models are Apache-2.0 (commercial use allowed; weights not gated).
+EMA Lightning on a 2-core i7-7700 without GPU, on ONNX Runtime (since 1.9.2): 8.6–11× faster
+than real time, a 6.4 s sentence in 0.55 s, model load 1.3–2.4 s, about 150–250 MB of memory,
+160 MB of runtime (PyTorch in 1.9.0–1.9.1: 3.4–4.5×, up to 1 GB of memory, 1.1 GB of runtime). EmbeddingGemma 2 (740M parameters, ONNX q4/q8 from onnx-community, measured 2026-10-09 with 68
+Turkish test phrases made by EMA at 8 kHz): 1.5–2 GB of memory, 0.9 s per 1.8 s clip on 2 cores,
+~700 MB download. Recognising six hotel requests <strong>from the audio</strong> only 54–62 % (chance 17 %),
+person/machine from the first 2 s 80 %. The <strong>same requests as text</strong> were matched 11 of 12 times.
+Conclusion: understanding needs speech-to-text first, then matching on text; EmbeddingGemma&rsquo;s
+audio part is dropped (too heavy, too weak on Turkish speech). See &ldquo;Model catalogue&rdquo; below.</p>
+<p><strong>Steps.</strong></p>
+<ol start="0">
+<li><strong>Local AI service</strong> <em>(done in 1.9.0)</em>. An <code>aipbx-ai</code> service reachable only from the server itself. An
+   <em>AI → Local models</em> page downloads and removes models, shows their size, asks to accept the
+   licence, and shows status, RAM/CPU use and a speed test (&ldquo;does this run in real time here?&rdquo;).</li>
+<li><strong>EMA Lightning as a TTS provider</strong> <em>(done in 1.9.0)</em>. &ldquo;Local: EMA Lightning (Turkish)&rdquo; next to the cloud
+   providers on the <em>Cloud TTS</em> page. Listening, MP3 download and saving as an announcement work
+   as they do today, with no API key and no cost.</li>
+<li><strong>Measure EmbeddingGemma 2</strong> on the same server: CPU speed and memory for 2–3 s of audio,
+   and how well it tells apart a person from an answering machine and Turkish requests from
+   each other on 8 kHz telephone audio (own recordings, voicemail greetings, sample sentences).
+   Steps 4–6 and 8 depend on the result.</li>
+<li><strong>Audio bridge (AudioSocket)</strong> <em>(done in 1.10.0)</em>. <code>aipbx-ai</code> receives and sends a call&rsquo;s audio live through
+   Asterisk&rsquo;s AudioSocket (already loaded on the servers); the result (chosen destination,
+   person/machine, recognised request) goes back to the dialplan as channel variables.</li>
+<li><strong>AI applications with their own numbers</strong> <em>(1.10.0: page, numbers, destination, announcement with values)</em>. A new page <em>AI → Applications</em>. Each application
+   has a type, its settings and an internal number; it is a destination like an IVR or a queue
+   (DIDs, IVR keys, time conditions) and can be dialled directly. Several applications of the
+   same type work side by side, each with its own settings, for example:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Application</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7101</td>
+<td>Routing by speech: sales line</td>
+<td>asks &ldquo;how can I help?&rdquo; and sends the caller to Sales, Accounts or Support</td>
+</tr>
+<tr>
+<td>7102</td>
+<td>Routing by speech: support line</td>
+<td>the same model, other requests and queues</td>
+</tr>
+<tr>
+<td>7201</td>
+<td>Announcement with values: balance</td>
+<td>&ldquo;Dear {name}, your balance is {amount}&rdquo;, read on the fly, then a destination</td>
+</tr>
+<tr>
+<td>7202</td>
+<td>Announcement with values: appointment</td>
+<td>another template, the same model</td>
+</tr>
+<tr>
+<td>7300</td>
+<td>Voice requests: hotel reception</td>
+<td>see step 6</td>
+</tr>
+<tr>
+<td>7901</td>
+<td>AI test line</td>
+<td>speak and hear what was recognised (request, emotion, person/machine)</td>
+</tr>
+</tbody>
+</table>
+<p>Every application has a limit of simultaneous calls; above it, or when the model is not
+   ready, the caller goes to the normal (keypad) flow. The first type is <strong>announcement with
+   values</strong> (EMA Lightning only, possible today); its values come from dialplan variables (e.g.
+   the caller&rsquo;s number) or from a web address of the customer&rsquo;s own system.
+5. <strong>Routing by speech</strong> <em>(done in 1.23.0 with Vosk/Whisper speech to text, a small local sentence-meaning model (multilingual-e5-small) and, optionally, a cloud language model, instead of EmbeddingGemma)</em>. Application type, also usable as an IVR option. The
+   administrator names requests with a few example sentences each and a destination (&ldquo;invoice&rdquo; →
+   Accounting). The caller&rsquo;s words go to the closest request; when the match is uncertain, the
+   caller gets the keypad menu or the operator.
+6. <strong>Voice requests with a scenario</strong> <em>(done in 1.11.0 with Vosk speech to text and keyword/example matching instead of EmbeddingGemma)</em>. Application type for
+   requests that do not need a person on the line. Example, hotel: the guest calls 7300 from the
+   room phone and says &ldquo;could I get two more towels?&rdquo;. The request is recognised as <em>towels</em>; the
+   room comes from the calling extension (no need to say it). The scenario of that request runs:
+   - an e-mail to housekeeping (&ldquo;Room 312 — towels, 14:32&rdquo;) with the guest&rsquo;s recording attached,
+     so details such as &ldquo;two&rdquo; can be heard,
+   - and/or a chat message to a staff group (OwnPBX app notification), a web request (webhook) to
+     the hotel&rsquo;s own system, a transfer to an extension,
+   - and a spoken confirmation by EMA (&ldquo;Your request has been received&rdquo;).</p>
+<p>Unrecognised requests go to reception. Every request is logged (room, request, time, handled).
+   The same type serves other places: a clinic (cancelling an appointment), a service desk
+   (fault report), a residential site (calling security). Reading details out of the speech
+   (quantity, time) needs speech recognition, see step 9.
+7. <strong>Answering machine detection (EmbeddingGemma 2).</strong> On outgoing calls (website call-back,
+   later campaigns) the first 2–3 seconds decide between a person and a machine; the result goes
+   to the dialplan as a variable. Threshold and length are settings; without the local model
+   Asterisk&rsquo;s own AMD is used.
+8. <strong>Call analysis and search (EmbeddingGemma 2).</strong> After a call its recording is tagged (anger,
+   noise); the tags appear as columns and filters in CDR and queue reports, and supervisors can
+   be alerted. Recording vectors are stored (MariaDB 11.8 on Ubuntu 26.04 has the VECTOR type,
+   checked on the demo), and the <em>Recordings</em> page can be searched with text (&ldquo;customers asking
+   for a refund&rdquo;). Busy and fax tones need no model: Asterisk detects them.
+9. <strong>Speech recognition and voice bot.</strong> A local speech-to-text model (e.g. a small Whisper)
+   fills in details of requests (quantity, time, wake-up calls) and, with a language model that
+   decides what to say, makes a voice bot possible. EMA Lightning is its voice. Comes last.</p>
+<h3 id="model-catalogue-and-cloud-services-decided-2026-10-09">Model catalogue and cloud services (decided 2026-10-09)</h3>
+<p><strong>Local model catalogue.</strong> Administrators choose, download and try models themselves. Any
+Hugging Face model of a <strong>supported kind</strong> can be used; each kind is an engine written once:</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Job</th>
+<th>Models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EMA Lightning</td>
+<td>Turkish speech</td>
+<td>1 (done)</td>
+</tr>
+<tr>
+<td>Piper</td>
+<td>speech, 40+ languages</td>
+<td>hundreds of voices (German <em>thorsten</em>, <em>kerstin</em>: CC0)</td>
+</tr>
+<tr>
+<td>Kokoro</td>
+<td>speech: English, French, Spanish, Italian … (no German)</td>
+<td>tens of voices, Apache-2.0</td>
+</tr>
+<tr>
+<td>Vosk</td>
+<td>speech-to-text, streaming, small (TR 35 MB, DE 45 MB, EN ~40 MB)</td>
+<td>20+ languages, Apache-2.0</td>
+</tr>
+<tr>
+<td>Whisper (ONNX)</td>
+<td>speech-to-text, 99 languages, heavier, more accurate</td>
+<td>several sizes, MIT</td>
+</tr>
+<tr>
+<td>Text embeddings (ONNX)</td>
+<td>matching requests, text search</td>
+<td>many</td>
+</tr>
+</tbody>
+</table>
+<p><em>AI → Local models</em> gets: a recommended list (models we measured, with their speed and memory),
+a Hugging Face search limited to supported kinds (size, licence, language, downloads), &ldquo;paste a
+model address&rdquo;, several models on disk, <strong>run/stop</strong> (loaded in memory or not) with a memory and
+disk overview and warnings, and a <strong>try</strong> panel (type text and listen, compare two voices;
+speak or upload audio and read the text). Only ONNX and data files are downloaded (no pickle,
+no remote code); the licence is shown and accepted first, non-commercial licences are flagged;
+files are recorded with SHA-256; a disk limit (default 5 GB).</p>
+<p>Steps: (a) catalogue and several models: download, run, stop, memory/disk <em>(done in 1.9.3)</em>;
+(b) Piper engine and the speech try panel <em>(done in 1.9.3)</em>; (c) Kokoro engine <em>(done in 1.9.4)</em>; (d) Hugging Face search and pasted addresses <em>(Piper voice list done in 1.9.4)</em>; (e) Vosk
+engine and the speech-to-text try panel (microphone or file) <em>(done in 1.9.4)</em>; (f) the recommended list with our
+measurements; (g) Whisper and text-embedding engines, with the AI applications. Every engine is
+measured on the CI VM (speed, memory, quality) before it is recommended.</p>
+<p><strong>Cloud AI services</strong> <em>(first version in 1.9.5: accounts, test, usage, cloud speech to text, engine per job)</em>. A separate page <em>AI → Cloud services</em>: provider accounts in one place
+(API keys encrypted, connection test), each with what it can do — speech, speech-to-text,
+understanding (language models), embeddings — for example Google AI Studio (Gemini, <strong>Gemma</strong>),
+OpenAI, Azure Speech, Google Cloud Speech, ElevenLabs, Deepgram, Groq, OpenRouter. The keys of
+today&rsquo;s <em>Cloud TTS</em> page move there; that page stays as the announcement maker.</p>
+<p><strong>An engine per job.</strong> For each job (speech per language, speech-to-text, understanding) the
+administrator picks local or cloud from one list, with an optional fallback (cloud unreachable or
+over its limit → local). The AI applications use these choices, so switching from local to cloud
+needs no other change. Paid services get a usage counter and a monthly limit; choosing a cloud
+engine shows that audio and text are sent to that provider (privacy, KVKK/GDPR).</p>
+<h3 id="ideas-from-voice-agent-products-plan-only-2026-10-10">Ideas from voice-agent products (plan only, 2026-10-10)</h3>
+<p>Two products seen as examples: <strong>CentraVox</strong> (custom Turkish voice assistant: inbound and
+outbound calls, appointments with calendar and clash checks, confirmation and reminder calls,
+assistants handing over to each other with the whole conversation, recordings with transcripts,
+asking the panel questions; critical promises are spoken by the system, not the language model)
+and <strong>talku.ai</strong> (inbound voice agents as a service, attached to an existing PBX through a SIP
+address, ~650 ms response, n8n/Zapier, priced per minute). For OwnPBX this suggests, in order:
+(1) a destination &ldquo;external AI assistant (SIP)&rdquo; so any such service can take calls while
+recording and CDR stay here; (2) transcripts of call recordings in the CDR, searchable;
+(3) an own assistant (cloud language model, local Turkish voice, allowed actions only, hand-over
+to a person when unsure); (4) appointments with a calendar and outbound confirmation calls;
+(5) several assistants with hand-over. Not scheduled yet.</p>
+<h2 id="6-ios-app-parity-done">6. iOS app parity — done</h2>
+<p>The native iOS app (<a href="https://github.com/mahirgul/AiPBX-ios">AiPBX-ios</a>) maintains full feature parity with the Android app:
+- Removing calls from call history (swipe with Undo, and full &ldquo;Clear all&rdquo; confirmation).
+- Replying directly to incoming chat notifications without opening the app (<code>UNTextInputNotificationAction</code>).
+- Deleting own chat messages and attachments for everyone in the room.
+- Native in-app full-screen photo viewer with pinch-to-zoom (<code>ImageViewerOverlay</code>), pan, double-tap zoom, and iOS share sheet.
+- WebRTC video calls with CallKit integration.
+- 23-language UI localization (<code>.lproj</code>).
+- Unified release version <code>1.50.35</code> (build 75).</p>
+<h2 id="7-dialplan-pattern-clean-up">7. Dialplan pattern clean-up</h2>
+<p>The generated inbound dialplan uses the pattern <code>_.</code>, which Asterisk warns about on every reload
+(&ldquo;The use of &lsquo;_.&rsquo; for an extension is strongly discouraged&rdquo;). Replacing it with <code>_X.</code> (or a
+pattern that also accepts <code>+</code>) removes the warnings from the log; it has to be checked against
+DIDs that start with <code>+</code> before the change.</p>
+<h2 id="8-busy-lamps-blf-and-voicemail-lamp-on-desk-phones">8. Busy lamps (BLF) and voicemail lamp on desk phones</h2>
+<p><strong>Goal.</strong> Multi-key SIP phones (and their expansion modules) show the state of many colleagues at
+once: a receptionist or a manager typically watches 10–15 people, an operator console 40–100. Each
+key has the colleague&rsquo;s name and a lamp:</p>
+<table>
+<thead>
+<tr>
+<th>Lamp</th>
+<th>Meaning</th>
+<th>Pressing the key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>off / green</td>
+<td>free</td>
+<td>calls them</td>
+</tr>
+<tr>
+<td>red</td>
+<td>on the phone</td>
+<td>calls them (or transfers the current call to them)</td>
+</tr>
+<tr>
+<td>blinking</td>
+<td>their phone rings</td>
+<td>picks up that call</td>
+</tr>
+<tr>
+<td>(optional)</td>
+<td>do not disturb / not registered</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The message lamp shows new voicemail.</p>
+<p><strong>Today.</strong> Every extension already has an Asterisk <em>hint</em> (desk phone, web phone and app together)
+in <code>from-internal-pbx</code>. Desk phones, however, use the context of their dial permission group, and
+whether their subscriptions (SUBSCRIBE) reach those hints has to be tested with a real phone. Desk
+phones also get no voicemail lamp: their endpoints have no <code>mailboxes=</code>.</p>
+<p><strong>Plan.</strong></p>
+<ul>
+<li>Set <code>subscribe_context</code> (or include <code>from-internal-pbx</code>) on desk phone endpoints so a key for
+  extension 1001 always finds its hint; test with Yealink, Grandstream and Fanvil (including an
+  expansion module) and with a softphone in CI.</li>
+<li>Ringing state with the caller&rsquo;s name, and pickup by pressing the blinking key (directed pickup,
+  <code>*21</code> + extension, already exists); transfer the current call by pressing a busy or free key.</li>
+<li>Many keys at scale: a phone may watch 100 extensions, and 100 phones × 15 keys means 1,500
+  subscriptions. Check the subscription expiry and NOTIFY load and set <code>device_state_busy_at</code> so a
+  user with several devices shows busy correctly.</li>
+<li>Message lamp: <code>mailboxes=&lt;ext&gt;@default</code> on desk phone endpoints, so the phone shows new voicemail
+  and the count.</li>
+<li>Lamps for more than extensions: queue login (<code>*95</code>), do-not-disturb, call forwarding, a
+  day/night (time condition) switch, conference rooms and parked calls, through custom device
+  states.</li>
+<li><strong>Key layout page</strong> per user (<em>Extensions → keys</em>): the phone&rsquo;s keys and expansion module pages
+  drawn as on the device (by model, item 9), each key with a type (BLF, speed dial, park, line,
+  DND …), a target and a label. A layout can be copied to other users or a whole group (&ldquo;the same
+  15 keys for the sales team&rdquo;). Provisioning (item 9) writes it to the phone, so nobody programs
+  keys on the device.</li>
+<li>Until provisioning exists: a short guide for setting a BLF key by hand on the common models
+  (e.g. Yealink: <em>DSS Key → Type BLF → Value 1001</em>).</li>
+<li>Later: the same busy status in the web phone&rsquo;s and the apps&rsquo; contact lists.</li>
+</ul>
+<h2 id="9-phone-provisioning-page">9. Phone provisioning page</h2>
+<p><strong>Goal.</strong> A new desk phone works within a minute: plug it in, it fetches its configuration from
+OwnPBX and registers with the right extension, keys and settings, without anyone typing on it.</p>
+<p><strong>Admin page</strong> (<em>Provisioning → Phones</em>):</p>
+<ul>
+<li><strong>Phone list:</strong> MAC address, model, assigned extension, IP, firmware, last configuration
+  download, registration state.</li>
+<li><strong>Add a phone:</strong> type (or scan) the MAC, pick the model and the extension, done. <strong>CSV import</strong>
+  for many phones at once (MAC, model, extension).</li>
+<li><strong>Waiting phones:</strong> a phone that asks for a configuration but is not known yet appears here with
+  its MAC, model and IP; one click assigns an extension.</li>
+<li><strong>Model templates</strong> for the common vendors: Yealink, Grandstream, Fanvil, Snom, Cisco SPA,
+  Poly. They hold server and transport (UDP or TLS), SRTP, codecs, time zone and NTP, language,
+  display name, the voicemail key (<code>*97</code>), BLF keys (item 8), a dial plan and the phone&rsquo;s own web
+  admin password (generated and kept per phone). An administrator can override settings per model
+  or per phone.</li>
+<li><strong>Actions:</strong> re-provision (a SIP NOTIFY <code>check-sync</code>, so the phone reloads its configuration at
+  once), reboot, firmware upload per model.</li>
+</ul>
+<p><strong>Delivery and security.</strong> Configurations are served over <strong>HTTPS</strong> by the portal, one URL per
+phone with a random token (<code>/provision/&lt;token&gt;/&lt;file&gt;</code>), never readable from outside the allowed
+networks. They contain the SIP password, so every phone gets its own random password and every
+download is logged. Plain TFTP and HTTP serve only the first step for phones that cannot start
+with HTTPS (see item 10).</p>
+<p><strong>Later:</strong> SIP plug-and-play (Yealink/Fanvil/Snom phones ask the network for their provisioning
+server by multicast; a small listener answers with OwnPBX&rsquo;s URL), so even the DHCP option is not
+needed.</p>
+<h2 id="10-dhcp-and-tftp-management">10. DHCP and TFTP management</h2>
+<p><strong>Goal.</strong> Phones find the provisioning server by themselves: the DHCP server tells them its
+address (option 66), and TFTP serves the files of phones that need it.</p>
+<p><strong>Admin page</strong> (<em>Network → Network services</em>):</p>
+<ul>
+<li><strong>Off by default.</strong> A second DHCP server on a network breaks it, so it has to be switched on
+  deliberately, with a clear warning and a check for another DHCP server already answering.</li>
+<li><strong>Three modes:</strong>
+  1. <em>TFTP only</em>: the company&rsquo;s existing DHCP server keeps handing out addresses, and the page
+     shows exactly which option to set there (66, 150 for Cisco, 160 for Poly, 43 where needed)
+     with the right value.
+  2. <em>DHCP for a phone network</em>: an interface or VLAN, address range, gateway, DNS, lease time,
+     NTP (option 42) and the provisioning URL (option 66).
+  3. <em>Off</em>.</li>
+<li><strong>Leases:</strong> MAC, IP, host name and vendor (from the MAC) of every device that got an address.
+  Phones among them appear on the provisioning page as waiting phones (item 9).</li>
+<li>Implemented with <strong>dnsmasq</strong> (DHCP and TFTP in one small service), written and restarted through
+  the <code>aipbx-priv</code> root helper like the other system settings. The firewall opens UDP 67/69 only on
+  the chosen interface.</li>
+<li>TFTP serves only the files that need it (boot pointers, firmware), never the per-phone
+  configuration with passwords, and only to the configured local networks.</li>
+</ul>
+<p><strong>Order.</strong> Item 9 (provisioning over HTTPS) first, because it is useful on its own with the
+company&rsquo;s existing DHCP server; item 10 then makes the start automatic.</p>
+<h2 id="11-visual-ivr-editor">11. Visual IVR editor</h2>
+<p>Planned for later. Since 1.8.0 each IVR has a read-only <strong>Call flow</strong> view (the whole path as a
+tree: keys, no input, invalid key, sub-menus, time conditions and announcements). The next step
+is editing on that view: dragging destinations onto keys, adding sub-menus and announcements in
+place, and seeing the changes before Apply. Until then keys are edited in the IVR dialogs.</p>
+<h2 id="12-server-address-change-in-one-step">12. Server address change in one step</h2>
+<p><strong>Done in 1.33.0</strong>: health check <em>Server address</em>, <em>Network settings → Apply new address</em> and
+<code>sudo aipbx-readdress</code>; see <a href="network-settings.html">Network settings</a>. Planned 2026-10-16. Today the server&rsquo;s IP address is written into many places, at install time or
+by hand, and nothing notices when it changes (a new DHCP lease, a move to another network, a
+cloned VM). Calls then break in ways that are hard to trace: TURN has no audio, desk phones
+register to the old address, the portal&rsquo;s certificate no longer matches.</p>
+<p><strong>Where the address lives today</strong></p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Written by</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sys_settings.server_ip</code></td>
+<td>Asterisk settings</td>
+<td>RTP <code>ice_host_candidates</code> (SyncRtpSettings)</td>
+</tr>
+<tr>
+<td><code>pjsip_external_ip</code>, <code>pjsip_local_net</code></td>
+<td>Asterisk settings</td>
+<td>NAT: public address, local networks of every transport</td>
+</tr>
+<tr>
+<td><code>provision_sip_server</code>, <code>provision_base_url</code>, <code>provision_syslog</code>, <code>provision_ntp</code></td>
+<td>Phones → Provisioning settings</td>
+<td>what desk phones are told (SIP server, files, syslog, time)</td>
+</tr>
+<tr>
+<td><code>provision_allowed_networks</code>, <code>netsvc_*</code></td>
+<td>Phones, Network services</td>
+<td>allowed networks, DHCP range, gateway, option 66 URL</td>
+</tr>
+<tr>
+<td><code>/etc/turnserver.conf</code></td>
+<td><code>install.sh</code></td>
+<td><code>relay-ip</code>, <code>allowed-peer-ip</code> (1.32.0)</td>
+</tr>
+<tr>
+<td>self-signed certificate</td>
+<td><code>install.sh</code> / <code>aipbx-cert</code></td>
+<td>IP in the subject alternative name</td>
+</tr>
+<tr>
+<td><code>aipbx-mdns</code> unit</td>
+<td><code>install.sh</code></td>
+<td>mDNS alias → address</td>
+</tr>
+<tr>
+<td>the phones themselves</td>
+<td>phone menu or DHCP</td>
+<td>boot / file server (NEC), until the next provisioning</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plan</strong></p>
+<ol>
+<li><strong>Notice it.</strong> A health check compares the addresses of <code>hostname -I</code> with the stored ones
+   (<code>server_ip</code>, coturn <code>relay-ip</code>, provisioning addresses) and raises an alarm (mail, banner on
+   the portal): &ldquo;the server&rsquo;s address changed from A to B&rdquo;.</li>
+<li><strong>One action applies it everywhere</strong>: <em>Apply new address</em> on the portal and
+   <code>sudo aipbx-readdress &lt;old&gt; &lt;new&gt;</code> on the command line, both through <code>aipbx-priv</code>.
+   - First a <strong>preview</strong>: every setting and file that holds the old address, and what it becomes.
+   - Then: replace it in the settings above; rewrite coturn&rsquo;s <code>relay-ip</code> / <code>allowed-peer-ip</code>;
+     re-issue a self-signed certificate that names the IP; update the mDNS alias; regenerate PJSIP
+     transports, RTP, provisioning and TFTP/FTP phone files; DHCP options when DHCP runs here.
+   - Reloads that keep calls (PJSIP, dialplan); coturn restarts only at zero calls.
+   - Written to the audit log.</li>
+<li><strong>Not changed automatically</strong>, shown as a to-do list instead: the public address behind NAT (its
+   own field), DNS records, router port forwards, and phones that were set up by hand with the old
+   address (Phone logs shows which phones still fetch from it).</li>
+</ol>
+<h2 id="13-network-settings-page">13. Network settings page</h2>
+<p><strong>Done in 1.33.0</strong> (<em>Network → Network settings</em>), except the last point: changing the
+server&rsquo;s own address, gateway and DNS with a roll-back is still open. Planned 2026-10-16. Network settings are spread over <em>Asterisk settings</em> (external IP, local
+networks, RTP ports), <em>Phones → Provisioning settings</em> (addresses for the phones, allowed networks)
+and <em>Network services</em>. One page collects them:</p>
+<ul>
+<li><strong>Shows</strong> interfaces, addresses, gateway, DNS servers, host name / FQDN, the detected public
+  address and whether the server is behind NAT, and the networks OwnPBX treats as local.</li>
+<li><strong>Edits</strong> OwnPBX&rsquo;s own network settings in one place: public address, local networks, RTP port
+  range, the address phones get, allowed networks. The fields move here from the other pages.</li>
+<li><strong>Optionally the server&rsquo;s own network</strong> (static address or DHCP, gateway, DNS through
+  netplan): with an automatic roll-back, as <code>netplan try</code> does: the old settings come back after
+  2 minutes unless the change is confirmed from the new address. Changing the address here runs
+  item 12.</li>
+</ul>
+<h2 id="14-menu-reorganisation">14. Menu reorganisation</h2>
+<p><strong>Done in 1.33.0</strong> as below (Lines and Panel kept their entries). Planned 2026-10-16, to do together with 12 and 13. The <em>PBX</em> group holds 16 entries, network and
+desk-phone pages sit between ring groups and IVRs, and <em>Admin</em> mixes users, settings and system
+pages. Proposed groups:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panel</td>
+<td>Overview, My phone, Chat, Reports</td>
+</tr>
+<tr>
+<td>Lines</td>
+<td>Trunks, Inbound routes, Outbound routes, Dial permissions</td>
+</tr>
+<tr>
+<td>PBX</td>
+<td>Extensions, IVR, Time plans, Ring groups, Queues, Conferences, Boss–secretary, Hangup actions, Sounds, Feature codes, Active codes</td>
+</tr>
+<tr>
+<td><strong>Network</strong> (new)</td>
+<td>Network settings (13), Network services, Phones (provisioning), Phone logs</td>
+</tr>
+<tr>
+<td>Call centre</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>Fax</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>Integrations</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Firewall, Fail2ban, Certificates, Audit log</td>
+</tr>
+<tr>
+<td>System (was Admin)</td>
+<td>Users, Roles, Asterisk settings, Appearance, Push, E-mail, Fax e-mail, File storage, Pending changes, System update, Health checks, Help</td>
+</tr>
+</tbody>
+</table>
+<p>Old addresses keep working (the routes do not change, only the menu). The role matrix and the
+module keys stay as they are.</p>
+<h2 id="15-reverse-proxy-architecture-cloudflare-dns-01-validation">15. Reverse proxy architecture &amp; Cloudflare DNS-01 validation</h2>
+<p><strong>Done in 1.50.36</strong> (<em>Network → Reverse Proxy</em> &amp; <em>Security → Certificates</em>). Planned for issue <a href="https://github.com/mahirgul/AiPBX/issues/148">#148</a> and delivered under <a href="specs/003-reverse-proxy.html">Spec 003</a>:</p>
+<ul>
+<li>Dedicated management page under <strong>Network → Reverse Proxy</strong> (<code>/reverse-proxy</code>) with trusted CIDR proxy configuration, TLS termination modes, and live HTTP header inspection.</li>
+<li>Production-ready reverse proxy config snippet generation for Nginx, Caddy, Traefik, HAProxy, and Apache 2.4 with WebRTC <code>/ws</code> and <code>/chat/ws</code> pass-through.</li>
+<li>Interactive Network Ports &amp; Firewall Matrix with copyable bash setup commands for UFW, firewalld, and iptables.</li>
+<li>Cloudflare DNS-01 challenge support with wildcard certificates (<code>*.&lt;domain&gt;</code>) in <code>/certificates</code> and <code>conf/sbin/aipbx-cert</code>, enabling SSL/TLS issuance on private/internal PBX installations without public port 80 exposure.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

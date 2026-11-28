@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html" class="current">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<h2 id="apply-succeeds-but-nothing-changes">Apply succeeds but nothing changes</h2>
+<ul>
+<li>Check <strong>Pending Changes</strong>: a change that could not be written or loaded stays in the list; the error is shown on Apply and kept in the audit log.</li>
+<li>The portal must be able to write <code>/etc/asterisk/pbx/</code>. If Apply reports <em>&ldquo;Read-only file system&rdquo;</em>,
+  the Apache override is missing — run <code>sudo bash /opt/aipbx/install.sh --upgrade</code>
+  (see <a href="security.html#apache-sandbox">Security → Apache sandbox</a>).</li>
+<li>Regenerate every configuration from the database: <code>cd /opt/aipbx/web &amp;&amp; sudo php src/asterisk_sync.php</code>
+  (reloads only, calls are not dropped).</li>
+</ul>
+<h2 id="portal-actions-fail-with-sudo-im-sorry-www-data">Portal actions fail with &ldquo;sudo: I&rsquo;m sorry www-data&rdquo;</h2>
+<p>Ubuntu 26.04 uses <code>sudo-rs</code>, and the Apache unit hides <code>/etc/sudoers</code>. The installer&rsquo;s Apache override
+fixes it; run <code>install.sh --upgrade</code> if the override is missing.</p>
+<h2 id="a-call-is-answered-and-immediately-hung-up">A call is answered and immediately hung up</h2>
+<p>Usually an IVR/announcement sound is missing. Look for <em>&ldquo;does not exist in any format&rdquo;</em> in
+<code>/var/log/asterisk/messages.log</code> and see <a href="sounds.html#where-sounds-live">Sounds</a>.</p>
+<h2 id="a-number-is-not-routed-no-matching-inbound-route-congestion">A number is not routed (&ldquo;No matching inbound route&rdquo;, congestion)</h2>
+<p>Find out what the trunk actually sends (next section), then check:</p>
+<ul>
+<li>the trunk&rsquo;s <a href="trunks.html#inbound-did-normalization">DID trimming</a> — it also shortens transit numbers;</li>
+<li>that an inbound route exists in exactly that format, or an outbound route pattern matches it in the
+  trunk&rsquo;s route group (<code>asterisk -rx "dialplan show &lt;number&gt;@from-trunk-&lt;trunk&gt;-route"</code>).</li>
+</ul>
+<h2 id="browser-or-app-calls-have-no-audio">Browser or app calls have no audio</h2>
+<p>Audio works on the server&rsquo;s LAN but not from a phone on mobile data, or calls through the relay are
+silent: check the external IP under <strong>PBX Settings</strong>, the certificate (<strong>Security → Certificates</strong> —
+TURNS fails silently with a self-signed one) and <code>relay-ip</code> in <code>/etc/turnserver.conf</code>. Full checklist:
+<a href="webrtc-nat.html#troubleshooting">WebRTC, NAT and TURN</a>.</p>
+<h2 id="one-way-audio-on-remote-sip-desk-phones-behind-nat">One-way audio on remote SIP / desk phones (behind NAT)</h2>
+<p>When a remote desk phone has audio in only one direction (e.g., calling out to a cell phone is one-way, but an incoming call from a cell works, or vice versa):</p>
+<ol>
+<li>
+<p><strong>Disable SIP ALG on the remote router (most common cause):</strong>
+   Almost every home/office router has a &ldquo;SIP ALG&rdquo; (Application Layer Gateway) feature enabled by default. While intended to help SIP through NAT, SIP ALG frequently mangles the SDP media IP (<code>c=IN IP4</code>) or RTP ports with invalid values on outbound <code>INVITE</code> requests, causing one-way audio on outbound calls.
+   - Access the router settings where the desk phone is located.
+   - Look for <strong>SIP ALG</strong>, <strong>SIP Passthrough</strong>, or <strong>SIP Transformation</strong> in the router&rsquo;s Firewall / NAT settings and <strong>turn it off</strong>.
+   - Reboot the router and restart the desk phone.</p>
+</li>
+<li>
+<p><strong>Verify <code>direct_media=no</code> on both Extensions and Trunks:</strong>
+   If <code>direct_media</code> is enabled, Asterisk attempts to send a re-INVITE so the two endpoints stream RTP directly to each other without passing through Asterisk. Because the remote phone is behind NAT, it cannot stream RTP directly to an external carrier gateway.
+   - <strong>Extensions:</strong> OwnPBX templates default to <code>direct_media=no</code>. Verify under <strong>Extensions → edit → Advanced SIP Options</strong> that Direct Media is set to <code>No</code>.
+   - <strong>Trunks:</strong> Go to <strong>Trunks → edit trunk → Direct Media: No</strong>, then click <strong>Apply Changes</strong>.</p>
+</li>
+<li>
+<p><strong>Check PBX External IP &amp; Media Address:</strong>
+   If the PBX runs in a datacenter or cloud (UpCloud, AWS, GCP, Hetzner, etc.):
+   - Go to <strong>PBX Settings → PJSIP &amp; Net</strong>.
+   - Ensure <strong>External IP / Hostname</strong> and <strong>External Media Address</strong> are configured with the public IPv4 address of the PBX.
+   - Ensure local subnets are listed in <strong>Local Networks</strong> so Asterisk knows which addresses are private.
+   - Run the <strong>NAT Diagnostics</strong> panel on that page to verify what Asterisk advertises to outside endpoints.</p>
+</li>
+<li>
+<p><strong>Verify Datacenter Firewall &amp; RTP Port Range:</strong>
+   Asterisk carries audio over UDP ports defined in <code>/etc/asterisk/rtp.conf</code> (default: <code>10000–12999/udp</code> or <code>10000–20000/udp</code>).
+   - Ensure the datacenter firewall, cloud security group, and local firewall (<code>ufw</code> or <code>nftables</code>) allow incoming UDP traffic on the entire RTP port range.
+   - Ensure Asterisk has <code>strictrtp=yes</code> and <code>rtpkeepalive=5</code> (default in OwnPBX) to keep NAT pinholes open.</p>
+</li>
+<li>
+<p><strong>Capture and Inspect SIP/RTP Traffic:</strong>
+   <code>bash
+   asterisk -r
+   pjsip set logger on</code>
+   Or capture a trace with <code>tcpdump</code> during a test call:
+   <code>bash
+   sudo tcpdump -ni any -s0 -w /tmp/call_audio.pcap "port 5060 or portrange 10000-20000"</code>
+   Inspect in Wireshark: verify whether the SDP <code>c=IN IP4 &lt;ip&gt;</code> sent to the phone carries the public IP of the PBX, and whether RTP packets arrive from the phone&rsquo;s public IP and port.</p>
+</li>
+</ol>
+<h2 id="incoming-faxes-fail-0-pages">Incoming faxes fail (0 pages)</h2>
+<p><strong>Fax Inbox</strong> shows the call as <em>FAILED</em> with no file (installations before 1.50.2 do not show it at
+all), and <code>/var/log/asterisk/messages.log</code> has:</p>
+<pre><code>res_fax.c: channel 'PJSIP/&lt;trunk&gt;-...' refused to negotiate T.38
+res_fax_spandsp.c: WARNING T.30 Non-ECM carrier not found
+</code></pre>
+<p>The trunk offers T.38 and the carrier refuses it; the fax then falls back to audio and fails there.
+Switch T.38 off on that trunk (<strong>Trunks → edit → T.38 UDPTL Fax Support: Inactive</strong>, then <strong>Apply</strong>):
+the fax goes as audio (G.711) from the start, which works with every carrier. New trunks have T.38
+off since 1.50.2; turn it on only for a carrier that supports T.38.</p>
+<p>Not every failed call is a lost fax: people often dial a fax number by mistake (a mobile caller,
+a call of 10–20 seconds). The reason Asterisk gives is in the inbox under <em>FAILED</em>.</p>
+<h2 id="outgoing-faxes-fail-or-hang">Outgoing faxes fail or hang</h2>
+<ul>
+<li><strong>&ldquo;Permission denied&rdquo; / nothing is sent on Ubuntu 26.04:</strong> its AppArmor profile for Ghostscript
+  blocks the fax directories, so the PDF cannot be converted. The installer allows them in
+  <code>/etc/apparmor.d/local/gs</code> (1.50.4); run <code>sudo aipbx-update</code> or <code>sudo bash /opt/aipbx/install.sh --upgrade</code>.</li>
+<li><strong>A fax that cannot complete its handshake</strong> is hung up two minutes after it started if not a
+  single page has moved (the line used to stay busy for many minutes). A fax that is sending pages is
+  never cut, however long it is. The reason is in <strong>Fax → Outbound Fax</strong> under <em>FAILED</em>.</li>
+<li><strong>Do not test by faxing your own number through the carrier.</strong> Many carriers do not carry fax
+  between the two legs of such a loop (neither as audio nor as T.38), so it fails although faxes to
+  and from other numbers work. Test against a real fax machine elsewhere.</li>
+<li><strong>T.38 needs the UDPTL ports</strong> (4100–4999/udp) open in the firewall; the installer opens them
+  since 1.50.5.</li>
+</ul>
+<h2 id="capturing-sip">Capturing SIP</h2>
+<pre><code class="language-bash">sudo timeout 120 tcpdump -ni any -s0 -w /root/sip.pcap &quot;portrange 5060-5062&quot;   # make the call meanwhile
+sudo tcpdump -nr /root/sip.pcap -A | grep -E &quot;^(INVITE|BYE|CANCEL|SIP/2.0) |^(From|To|Reason):&quot;
+</code></pre>
+<p>The <code>INVITE</code> line shows the number a trunk sends, <code>From</code> the caller ID, and a <code>4xx/5xx</code> response or
+<code>Reason</code> header why the other side rejected a call (e.g. <em>403 No Rates Found</em> = the carrier has no route
+for that number). Open the file in Wireshark for RTP/audio analysis.</p>
+<h2 id="phones-stop-registering-after-a-wrong-password">Phones stop registering after a wrong password</h2>
+<p>fail2ban bans the address after repeated failures. Check <code>fail2ban-client status asterisk</code>, unban with
+<code>fail2ban-client set asterisk unbanip &lt;ip&gt;</code> and add internal networks to the ignore list on the
+<strong>fail2ban</strong> page.</p>
+<h2 id="the-mobile-app-does-not-ring">The mobile app does not ring</h2>
+<p>A call to an extension rings its mobile app only while the app is registered (or, with push set
+up under <em>System → Push</em>, after the push wakes it). Check the registration:</p>
+<pre><code>asterisk -rx &quot;pjsip show contacts&quot; | grep &lt;ext&gt;-mob-webrtc
+grep '&lt;ext&gt;-mob-webrtc' /var/log/asterisk/security.log | tail
+</code></pre>
+<ul>
+<li>No contact and no recent <code>SuccessfulAuth</code>: the app is not connected. Without push the call ends
+  at once (CDR <code>NO ANSWER</code>, last application <code>Hangup</code>).</li>
+<li>The app refreshes its registration every 2 minutes. A <code>ChallengeSent</code> that is never followed by
+  <code>SuccessfulAuth</code> means the app&rsquo;s SIP engine stopped answering; Android 1.0.65–1.0.69 could do
+  this after a video call. 1.0.70 restarts the engine by itself within about 2 minutes; on an older
+  version close the app (<em>Force stop</em>) and open it again.</li>
+<li>Xiaomi and some other phones also need <em>Autostart</em> allowed and battery saving set to <em>No
+  restrictions</em> for the app.</li>
+</ul>
+<h2 id="no-notification-for-a-new-voicemail-in-the-app">No notification for a new voicemail in the app</h2>
+<p>The notification needs the Android app 1.0.63 or newer (older versions ignore it) and, while the app
+is not connected, push set up under <strong>System → Push</strong>. Every new message writes one line saying what
+happened:</p>
+<pre><code class="language-bash">journalctl -t aipbx-voicemail -n 20
+# new voicemail for 1001: app not connected; push to 1 device(s)
+</code></pre>
+<p>&ldquo;push off&rdquo; means push is not set up, &ldquo;push to 0 device(s)&rdquo; that the extension has no registered
+phone (open the app once after signing in), and &ldquo;failed: &hellip;&rdquo; carries Firebase&rsquo;s error.</p>
+<h2 id="system-update-fails-with-code-was-modified-by-hand">System Update fails with &ldquo;Code was modified by hand&rdquo;</h2>
+<p><code>aipbx-update</code> refuses to update when files under <code>/opt/aipbx</code> were changed.
+Installations on <strong>1.34.0 – 1.34.2</strong> hit this without anyone editing anything:
+their installer made <code>web/bin/aipbx_ops.php</code> executable, and the updater of those
+versions counts that as a change. Restore the file once, then update as usual:</p>
+<pre><code class="language-bash">sudo git -C /opt/aipbx checkout -- web/bin/aipbx_ops.php
+sudo aipbx-update
+</code></pre>
+<p>From 1.50.2 on the updater ignores file mode changes. For any other file listed by
+the error, keep your change outside the code (portal, <code>/etc/ai-pbx.env</code>,
+<code>*_custom.conf</code>) and restore the file the same way.</p>
+<h2 id="useful-commands">Useful commands</h2>
+<pre><code class="language-bash">asterisk -rx &quot;pjsip show contacts&quot;         # registered phones and trunk reachability
+asterisk -rx &quot;pjsip show endpoint &lt;name&gt;&quot;  # endpoint settings
+asterisk -rx &quot;core show channels&quot;          # active calls
+tail -f /var/log/asterisk/messages.log
+systemctl status asterisk apache2 nginx mariadb coturn aipbx-chat
+</code></pre>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

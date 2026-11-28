@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trunks — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html" class="current">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="trunks">Trunks</h1>
+<p>A trunk is a SIP connection to another PBX (for example a NEC system) or to a carrier. Trunks are
+managed on <strong>Trunks</strong>; the edit dialog is split into tabs.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>System name, title, IP/host, port, transport, codecs, outbound proxy, extra matched hosts</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>IP-based or registration mode, username/password, registration timers</td>
+</tr>
+<tr>
+<td>Caller ID</td>
+<td>Outbound caller ID, From user/domain, send name, PAI / RPID headers</td>
+</tr>
+<tr>
+<td>Media &amp; Fax</td>
+<td>DTMF mode, T.38 options, fax detection</td>
+</tr>
+<tr>
+<td>Network &amp; NAT</td>
+<td>Qualify interval, direct media, RTP symmetric, rewrite contact, force rport, session timers, 100rel (PRACK)</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>Context, max concurrent channels, max calls per minute, inbound DID normalization, transit routing, outbound caller ID normalization, carrier dialled number format</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>Extra PJSIP parameters, one per line</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>🕳️ <strong>Inbound calls stopped but the trunk says Registered?</strong> That is almost always the router
+changing the outside port the carrier sends to, not the PBX. See
+<a href="trunk-nat.html">Trunks behind NAT</a>.</p>
+</blockquote>
+<h2 id="identification">Identification</h2>
+<p>Calls from a trunk are recognised by source IP (the trunk address plus <em>matched hosts</em>). Two trunks
+must not share an address: a call would match both. Change the IP when you copy a trunk.</p>
+<h2 id="media-and-signaling">Media and signaling</h2>
+<p>Configured per trunk under <strong>Media &amp; Fax</strong> and <strong>Network &amp; NAT</strong>:</p>
+<ul>
+<li><strong>DTMF mode:</strong> How keypad touch tones are transmitted:</li>
+<li><code>RFC 4733 / RFC 2833</code> (<code>rfc4733</code>, default and recommended): Out-of-band RTP payload (RFC 4733).</li>
+<li><code>Inband</code> (<code>inband</code>): Transmitted within the voice audio stream (requires uncompressed G.711 codecs).</li>
+<li><code>SIP INFO</code> (<code>info</code>): Sent in SIP <code>INFO</code> request messages.</li>
+<li><code>Auto</code> (<code>auto</code>): Negotiated with the remote peer.</li>
+<li><strong>Session timers:</strong> Periodic <code>re-INVITE</code> or <code>UPDATE</code> messages to verify the call is still alive:</li>
+<li><code>Yes</code> (<code>yes</code>): Session timers enabled (Asterisk default).</li>
+<li><code>No</code> (<code>no</code>): Session timers disabled. (Older releases offered &ldquo;Never&rdquo;, which Asterisk does not
+    know; 1.50.11 changed such trunks to &ldquo;No&rdquo;.)</li>
+<li><code>Required</code> (<code>required</code>): Rejects incoming calls if the remote peer does not support session timers.</li>
+<li><code>Always</code> (<code>always</code>): Forces session timers even when the remote peer does not request them.</li>
+<li><strong>100rel (PRACK):</strong> Reliable transmission of provisional SIP responses (RFC 3262): <code>Supported (yes)</code>,
+  <code>Disabled (no)</code>, or <code>Required</code> (<code>required</code>).</li>
+<li><strong>T.38 options:</strong></li>
+<li><strong>T.38 support:</strong> <code>Active (T.38 UDPTL)</code> or <code>Inactive (Audio Pass-through)</code>. Keep off unless the
+    carrier explicitly supports T.38; carriers that reject T.38 make faxes fail.</li>
+<li><strong>Error correction:</strong> <code>Redundancy</code> (recommended), <code>FEC</code> (Forward Error Correction), or <code>None</code>.</li>
+<li><strong>T.38 NAT:</strong> <code>Yes</code> (behind NAT) or <code>No</code> (direct IP).</li>
+<li><strong>Max Datagram:</strong> 100–2000 bytes (default 400).</li>
+<li><strong>Fax detection:</strong> on or off; when on, a fax tone during the first seconds of a call (default 10 s, was 30)
+    sends the call to fax reception. Keep it short: later the call is in a ring group, queue or IVR,
+    where a fax cannot be taken and the fax machine rings people&rsquo;s phones.</li>
+</ul>
+<h2 id="inbound-did-normalization">Inbound DID normalization</h2>
+<p><strong>Keep only the last N digits of the DID</strong> trims the called number before it is matched against
+inbound routes, e.g. <code>4</code> turns <code>03704187840</code> into <code>7840</code>. <code>0</code> keeps the full number.</p>
+<p>Trimming applies to every call from the trunk. If the trunk also sends transit calls (below), trimming
+cuts those numbers too — <code>4440478</code> becomes <code>0478</code>. Use it only when the trunk sends nothing but
+DIDs; otherwise define the inbound routes with the full numbers the trunk sends.</p>
+<h2 id="limits">Limits</h2>
+<p>Two limits per trunk (<strong>Routing</strong> tab), both for inbound and outbound calls together, 0 = none:</p>
+<ul>
+<li><strong>Max concurrent channels</strong>: calls on the trunk at the same time.</li>
+<li><strong>Max calls per minute</strong>: new calls in one minute.</li>
+</ul>
+<p>A call over a limit is refused: an inbound one is hung up with cause 34 (no circuit), so the carrier
+may try another way; an outbound one counts as congestion, so the next trunk of the route is tried.
+Refused calls raise the <a href="health.html">health check</a> <em>Trunk limits</em> (&ldquo;Trunk nectip refused 412 calls over
+its calls-per-minute limit since 15:00&rdquo;), shown in the alert bell and e-mailed like every alarm.</p>
+<p>The per-minute count is kept in Asterisk&rsquo;s database and is approximate when many calls start in the
+same instant; it is meant as a brake, not for billing. A per-minute limit a little above the busiest real minute stops a call loop between two PBXes (one
+once made 6 000 calls an hour on one trunk) and toll fraud through a stolen account early.</p>
+<h2 id="transit-routing">Transit routing</h2>
+<p><strong>Allow outbound routing</strong> lets calls arriving on this trunk use the outbound routes of the selected
+<strong>route group</strong> and reach local extensions. A NEC system can then send external calls out through
+the carrier trunk via OwnPBX. Without it, only inbound routes are available to the trunk.</p>
+<h2 id="outbound-caller-id-normalization">Outbound caller ID normalization</h2>
+<p>Applied to the caller number of every call leaving through this trunk:</p>
+<ol>
+<li><strong>Keep only the last N digits</strong> (<code>0</code> = the whole number)</li>
+<li><strong>Prepend</strong> a prefix</li>
+</ol>
+<p>Example — main number <code>903704187000</code>, extension <code>7840</code> on a NEC system calling out:
+keep <code>4</code>, prepend <code>90370418</code> → the carrier receives <code>903704187840</code>.</p>
+<p>When a route falls back to the next trunk, the original caller number is restored first, so each trunk
+applies its own rule to the original number.</p>
+<h2 id="carrier-dialled-number-format">Carrier dialled number format</h2>
+<p>Configured under the <strong>Routing</strong> tab (<em>Carrier Dialled Number Format</em>):</p>
+<ul>
+<li><strong>Strip prefix</strong> only: a number starting with it loses it (e.g. <code>+90</code>).</li>
+<li><strong>Add prefix</strong> only: it is put in front of every number (e.g. <code>0</code> or a carrier routing code).</li>
+<li><strong>Both:</strong> a number starting with the strip prefix gets the add prefix instead of it (<code>+90532…</code> →
+  <code>0532…</code>); other numbers are sent unchanged.</li>
+</ul>
+<p><strong>Applied to every trunk attempt:</strong> Unlike outbound route pattern manipulation (which applies once when
+the call enters the route), trunk dialled number format applies dynamically to every trunk that is tried.
+When an outbound route fails over to a secondary or backup trunk, the dialled number is transformed
+according to the secondary trunk&rsquo;s own format rules.</p>
+<h2 id="renaming-copying-ordering">Renaming, copying, ordering</h2>
+<ul>
+<li>The <strong>system name</strong> can be changed after creation. The old PJSIP objects are removed, outbound routes
+  that use the trunk are updated, and the dialplan is marked for <em>Apply</em>. Old CDRs keep the old name.</li>
+<li><strong>Copy</strong> creates a new trunk with the same settings (see <a href="portal.html#copying-records">Portal basics</a>).</li>
+<li><strong>Order</strong> the list by dragging; the first active trunk is the primary trunk.</li>
+</ul>
+<h2 id="numbers-and-sip-headers">Numbers and SIP headers</h2>
+<p>A trunk can change the numbers of its calls: <strong>Strip and Prepend Prefix</strong> and <strong>Send as E.164</strong> for the dialled number, <strong>Keep only the last N digits</strong> and <strong>Prepend</strong> for the caller ID, and <strong>Inbound DID Trim</strong> for incoming calls. These run together with the settings on routes and on the normalization pages: see <a href="number-normalization.html">How numbers change on a call</a> for the order.</p>
+<p><strong>Extra SIP headers</strong>, on the Advanced tab, are added to outgoing calls on outbound routes, one <code>Name: value</code> per line.</p>
+<p>Settings for some carriers are available as templates in the community <a href="https://github.com/mahirgul/AiPBX-plugins/tree/main/plugins/community/provider-templates">provider-templates</a> plugin.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

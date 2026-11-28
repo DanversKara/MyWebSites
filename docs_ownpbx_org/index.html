@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnPBX Documentation — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html" class="current">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<p align="center"><img src="logo.png" alt="OwnPBX" width="96"></p>
+
+<h1 id="ownpbx-documentation">OwnPBX Documentation</h1>
+<p>Administrator documentation for OwnPBX on 64-bit Linux (Ubuntu 26.04 LTS+, Debian 13+, Raspberry Pi OS 64-bit, and Armbian on x86_64 &amp; ARM64). Start with the
+<a href="INSTALL.html">installation guide</a>, then use the pages below while configuring the system.</p>
+<blockquote>
+<p>🖥️ <strong>Live demo:</strong> <a href="https://aipbx.bid/demo/">aipbx.bid/demo</a> shows every page of the portal with made-up data, without installing anything.</p>
+<p>💡 <strong>Quick Diagnosis:</strong> When something does not work, start with the 🗺️ <a href="system-map.html">system map</a> (where everything is) and 🛠️ <a href="troubleshooting.html">troubleshooting</a> (symptom → fix).</p>
+</blockquote>
+<h2 id="getting-started">🚀 Getting started</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🚀 <a href="INSTALL.html">Installation &amp; updating</a></td>
+<td>Requirements, one-line installer, certificates, ports, <code>aipbx-update</code></td>
+</tr>
+<tr>
+<td>📦 <a href="incus-lxd.html">Incus or LXD container</a></td>
+<td>Running the normal install in a system container, networking, snapshots</td>
+</tr>
+<tr>
+<td>📺 <a href="https://www.youtube.com/@aipbx">Video: Installation</a></td>
+<td>Step-by-step setup on YouTube: <a href="https://www.youtube.com/watch?v=lH1-k_z5jFE">English</a> · <a href="https://www.youtube.com/watch?v=eDHHHW6ZcvQ">Türkçe</a> · <a href="https://www.youtube.com/watch?v=1QuOM6Rtcbg">Deutsch</a></td>
+</tr>
+<tr>
+<td>📺 <a href="https://www.youtube.com/@aipbx">Video: Menu tour</a></td>
+<td>Every screen of the portal on YouTube: <a href="https://www.youtube.com/watch?v=xU0BYN6AKE4">English</a> · <a href="https://www.youtube.com/watch?v=Teol14NgXbY">Türkçe</a> · <a href="https://www.youtube.com/watch?v=8whV_DY3ZqQ">Deutsch</a></td>
+</tr>
+<tr>
+<td>🖥️ <a href="portal.html">Portal basics</a></td>
+<td>The <em>Apply</em> workflow, edit dialogs, ordering lists, copying records</td>
+</tr>
+<tr>
+<td>💾 <a href="backup-and-rollback.html">Backups, recovery &amp; rollback</a></td>
+<td>Reproducible daily backups (<code>aipbx-backup</code>), disaster recovery restore commands, and zero-downtime automated upgrade rollback (<code>aipbx-update</code>)</td>
+</tr>
+<tr>
+<td>🛠️ <a href="cli.html">CLI &amp; Server commands</a></td>
+<td>Terminal utilities (<code>aipbx-update</code>, <code>aipbx-backup</code>, <code>aipbx-restore</code>, <code>aipbx-selftest</code>, <code>aipbx-cert</code>, SSO recovery)</td>
+</tr>
+<tr>
+<td>🏗️ <a href="ARCHITECTURE.html">Architecture</a></td>
+<td>Components, traffic flow, security model</td>
+</tr>
+</tbody>
+</table>
+<h2 id="telephony">📞 Telephony</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🌐 <a href="trunks.html">Trunks</a></td>
+<td>Connection modes, inbound DID trimming, transit routing, outbound caller ID normalization, copy / rename / order</td>
+</tr>
+<tr>
+<td>🚫 <a href="blacklist.html">Blacklist &amp; Spam blocker</a></td>
+<td>Inbound spam blocking, AstDB sub-microsecond lookup, wildcards/patterns, drop/busy/congestion/announcement actions</td>
+</tr>
+<tr>
+<td>📤 <a href="outbound-routes.html">Outbound routes</a></td>
+<td>Dial patterns, number manipulation, trunk failover, route groups, RFC 6442 / RFC 6443 Geolocation emergency headers</td>
+</tr>
+<tr>
+<td>🎛️ <a href="call-normalization.html">Outbound and inbound call normalization</a></td>
+<td>Rules for dialled numbers per device (mobile, desk, web), rules for incoming numbers per trunk, ready-made rules per country, E.164, SIP headers</td>
+</tr>
+<tr>
+<td>📥 <a href="inbound-routes.html">Inbound routes (DIDs)</a></td>
+<td>DID matching, destinations, fax DIDs</td>
+</tr>
+<tr>
+<td>⚙️ <a href="pbx-settings.html">PBX Settings</a></td>
+<td>Every tab of System → PBX Settings and where each is explained</td>
+</tr>
+<tr>
+<td>📟 <a href="extensions.html">Extensions</a></td>
+<td>The extension form, copying a SIP password, per-extension SIP settings (transport, DTMF, SRTP, NAT, codecs)</td>
+</tr>
+<tr>
+<td>🛣️ <a href="transports.html">Transports</a></td>
+<td>Where Asterisk listens for SIP: ports, TCP and TLS, your own transports</td>
+</tr>
+<tr>
+<td>🎛️ <a href="advanced-config.html">Advanced Configuration</a></td>
+<td>Your own Asterisk options, objects and file text that survive regeneration and updates, versions, generated files changed by hand</td>
+</tr>
+<tr>
+<td>📠 <a href="fax-users.html">Fax users and numbers</a></td>
+<td>Fax Units, the number a fax goes out with, several and shared numbers, Fax Mail settings, who can delete</td>
+</tr>
+<tr>
+<td>📠 <a href="fax-cover-page.html">Fax cover page</a></td>
+<td>One cover template for the organisation, logo, preview as a fax</td>
+</tr>
+<tr>
+<td>🔢 <a href="number-normalization.html">How numbers change on a call</a></td>
+<td>The order of every number setting on routes, trunks and normalization pages, with a diagram</td>
+</tr>
+<tr>
+<td>💻 <a href="custom-dialplan.html">Custom Dialplan</a></td>
+<td>Custom Asterisk context injection, syntax validator, internal aggregator, recipe templates (Intercom, Spy, Paging, DISA)</td>
+</tr>
+<tr>
+<td>☎️ <a href="phones.html">Desk phones</a></td>
+<td>Provisioning Yealink, Grandstream, Fanvil, Snom, Cisco SPA and Poly phones over HTTPS, CSV import, waiting phones, phones found on the network, key layouts (BLF, speed dial, park), re-provision, regions, SIP over TLS on port 443</td>
+</tr>
+<tr>
+<td>🔵 <a href="cisco-callmanager.html">Cisco 7900 / 8800 series</a></td>
+<td>Cisco&rsquo;s enterprise phones (CallManager firmware): the <code>SEP&lt;MAC&gt;.cnf.xml</code> OwnPBX writes, the firmware, the usecallmanager.nz Asterisk patch and the shared files you provide</td>
+</tr>
+<tr>
+<td>🖧 <a href="network-settings.html">Network settings</a></td>
+<td>The server&rsquo;s network cards, and moving every address after an IP change in one step</td>
+</tr>
+<tr>
+<td>🔐 <a href="vpn.html">VPN server and client</a></td>
+<td>WireGuard or OpenVPN: let phones and laptops reach the PBX through a tunnel, and connect the PBX to another network by uploading a profile</td>
+</tr>
+<tr>
+<td>🛡️ <a href="reverse-proxy.html">Reverse proxy setup</a></td>
+<td>Deploying behind Nginx, Caddy, Traefik, HAProxy, Apache; WebRTC WebSocket proxying, trusted proxies, and SIP/RTP bypass</td>
+</tr>
+<tr>
+<td>📡 <a href="network-services.html">Network services</a></td>
+<td>DHCP (option 66/150/160) TFTP and read-only FTP for desk phones on a phone network or VLAN, leases, the options for your own DHCP server, an NTP server and phone logs (syslog) by IP or MAC</td>
+</tr>
+<tr>
+<td>🩺 <a href="health.html">Health checks</a></td>
+<td>The server watches itself (services, trunks, disk, certificate, backup …), alarm e-mails, the daily summary with yesterday&rsquo;s calls, <code>aipbx-selftest</code></td>
+</tr>
+<tr>
+<td>🎙️ <a href="recordings.html">Call recordings</a></td>
+<td>Where recordings live, automatic MP3 conversion, playback</td>
+</tr>
+<tr>
+<td>📊 <a href="reports.html">Reports</a></td>
+<td>Call reports with trunks and direction, Queue Report Centre, PDF and Excel export</td>
+</tr>
+<tr>
+<td>🔊 <a href="sounds.html">Sounds &amp; languages</a></td>
+<td>Custom sounds, the Turkish prompt packages (six formats), regenerating a prompt</td>
+</tr>
+<tr>
+<td>🌍 <a href="translating.html">Translating</a></td>
+<td>Interface languages, adding or correcting a translation with <code>scripts/i18n.py</code>, mobile app texts, prompts in other languages</td>
+</tr>
+<tr>
+<td>📹 <a href="video-calls.html">Video calls</a></td>
+<td>Video between the web phone, the Android app and desk video phones; the one video codec; bandwidth</td>
+</tr>
+<tr>
+<td>🕳️ <a href="trunk-nat.html">Trunks behind NAT</a></td>
+<td>Inbound calls stop while the trunk still says Registered: the router&rsquo;s changing outside port, the pfSense static-port rule, short re-registration, TLS as a way round NAT</td>
+</tr>
+<tr>
+<td>🎧 <a href="webrtc-nat.html">WebRTC, NAT and TURN</a></td>
+<td>Browser and app audio across NAT, external IP, TURNS on 443, troubleshooting silent calls</td>
+</tr>
+<tr>
+<td>🗄️ <a href="external-databases.html">External databases &amp; IVR data steps</a></td>
+<td>Read-only MySQL/PostgreSQL connections, encrypted credentials, real-time IVR caller/DTMF data lookups and call branching</td>
+</tr>
+<tr>
+<td>🎚️ <a href="pbx-tuning.html">PBX fine tuning &amp; maintenance</a></td>
+<td>Jitter buffer, SIP protocol timers (T1, B, Max-Forwards), 10-minute SIP debug, safe night restart window, spoken status messages</td>
+</tr>
+<tr>
+<td>🐧 <a href="linux-tuning.html">Linux OS &amp; kernel tuning</a></td>
+<td>Network sysctl (RTP buffers, MPTCP disable), SIP ALG blacklist, real-time CPU scheduling, OOM protection, needrestart shielding</td>
+</tr>
+</tbody>
+</table>
+<h2 id="users-and-security">🔐 Users and security</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>👥 <a href="users-and-roles.html">Users &amp; roles</a></td>
+<td>Adding users and invitations, the <code>admin</code> account, built-in roles, permissions, <em>My Phone</em></td>
+</tr>
+<tr>
+<td>🛡️ <a href="security.html">Security</a></td>
+<td>Firewall (common and per-card rules), fail2ban, admin PIN (third sign-in step, vault seal on 3 wrong PINs), the <code>aipbx-priv</code> root helper, Apache sandbox</td>
+</tr>
+<tr>
+<td>🚨 <a href="lockdown.html">Emergency lockdown</a></td>
+<td>Signing everyone out, sealing an account, local-network-only sign-in, and locking the PBX down by text message when you cannot reach the portal</td>
+</tr>
+<tr>
+<td>🖧 <a href="network-ports.html">Network ports &amp; firewall</a></td>
+<td>Complete matrix of all TCP/UDP ports, public vs LAN scopes, NAT guidelines, UFW/firewalld/iptables recipes</td>
+</tr>
+<tr>
+<td>🛡️ <a href="threat-model.html">Threat model &amp; attack surface</a></td>
+<td>Security architecture, SIP exposure boundaries, WebRTC/TURNS credentials, recording retention, mobile push tokens, and AI least privilege guardrails</td>
+</tr>
+<tr>
+<td>⚖️ <a href="privacy.html">GDPR, KVKK &amp; data privacy</a></td>
+<td>Optional regulatory presets (KVKK, GDPR, CCPA/FCC, HIPAA, PCI-DSS, LGPD), pre-call opt-in/opt-out, periodic beep, retention purge, SAR export, Right to Erasure, and Cloud AI lock</td>
+</tr>
+<tr>
+<td>📜 <a href="certificates.html">Certificates</a></td>
+<td>One certificate for portal, TURNS and SIP-TLS; Let&rsquo;s Encrypt, upload, renewals</td>
+</tr>
+<tr>
+<td>💡 <a href="blf.html">Busy lamps (BLF)</a></td>
+<td>Desk phone keys for colleagues, do-not-disturb, forwarding and queue login; pickup; voicemail lamp</td>
+</tr>
+<tr>
+<td>✉️ <a href="mail.html">E-mail</a></td>
+<td>Mail relay and e-mail templates (fax, voicemail, invitations, password e-mails)</td>
+</tr>
+<tr>
+<td>🗄️ <a href="file-storage.html">File storage</a></td>
+<td>Chat attachments on the local disk or in an S3-compatible bucket (AWS S3, MinIO, Wasabi, Backblaze B2), moving existing files</td>
+</tr>
+<tr>
+<td>🔑 <a href="rest-api-v1.html">REST API v1 &amp; outbound webhooks</a></td>
+<td>Stateless <code>/api/v1/*</code> endpoints, OpenAPI 3.1 spec, Bearer API keys (<code>apbx_...</code>), scopes, IP allowlists, and HMAC-SHA256 signed webhooks</td>
+</tr>
+<tr>
+<td>⏱️ <a href="scheduled-tasks.html">Scheduled tasks</a></td>
+<td>Sandboxed background shell, PHP and Python scripts on a cron schedule (<code>aipbx-task</code>, systemd-run), run history, bell alarms</td>
+</tr>
+<tr>
+<td>🛠️ <a href="troubleshooting.html">Troubleshooting</a></td>
+<td>Changes not applied, calls hung up, sounds not found, SIP captures</td>
+</tr>
+</tbody>
+</table>
+<h2 id="plugins">🔌 Plugins</h2>
+<p>Optional applications and integrations bundled with OwnPBX (<code>plugins/</code>: official plugins and community plugins), enabled on demand under <strong>Integration → Plugin Catalog</strong> (<code>/plugins</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Plugin slug</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧩 <a href="plugin-development.html">Plugin system &amp; developer guide</a></td>
+<td>—</td>
+<td>The bundled plugin catalog (<code>plugins/</code>), <code>plg_*</code> database tables, enabling/disabling integrations (<code>google-auth</code>, <code>ms-teams</code>, …), and building custom <code>.zip</code> plugins</td>
+</tr>
+<tr>
+<td>🔑 <a href="sso.html">Corporate SSO: OpenID Connect &amp; SAML 2.0 (Plugins)</a></td>
+<td><code>oidc-auth</code>, <code>saml-auth</code></td>
+<td>Enterprise Single Sign-On (SSO) with Microsoft Entra ID (Azure AD), Okta, Keycloak, Authentik, Google Workspace, and ADFS with JIT auto-provisioning</td>
+</tr>
+<tr>
+<td>🤖 <a href="auto-dialer.html">Auto dialer &amp; AMD campaigns (Plugin)</a></td>
+<td><code>auto-dialer</code></td>
+<td>Automated outbound calling campaigns with Answering Machine Detection (<code>AMD</code>), queue free-agent pacing, voicemail drop, and CSV call results</td>
+</tr>
+<tr>
+<td>🪪 <a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></td>
+<td><code>cnam</code></td>
+<td>Inbound caller name lookup: local phonebook &amp; extensions first, then BulkVS, Telnyx, Twilio, Vonage, OpenCNAM, SignalWire, NumVerify, AbstractAPI or Custom URL with 30-day cache</td>
+</tr>
+<tr>
+<td>💬 <a href="sms.html">SMS &amp; MMS Messaging (Plugin)</a></td>
+<td><code>sms</code></td>
+<td>Two-way text and multimedia messaging via Twilio, Vonage, Plivo, Telnyx, Bandwidth, Sinch, VoIP.ms or BulkVS with multi-user team inboxes, contacts, and SSRF-shielded attachments</td>
+</tr>
+<tr>
+<td>🎙️ <a href="ai-voicemail.html">AI Voicemail Transcription &amp; Summary (Plugin)</a></td>
+<td><code>ai-voicemail</code></td>
+<td>Automated Whisper audio transcription and LLM executive summaries, urgency classification, action-item extraction, and PCI-DSS PII masking</td>
+</tr>
+<tr>
+<td>🌐 <a href="provider-templates.html">SIP Provider Templates (Plugin)</a></td>
+<td><code>provider-templates</code></td>
+<td>1-click SIP trunk creation from community carrier profiles (Twilio, Telnyx, A1, Drei, etc.) with pre-configured PJSIP NAT, timers, and codec flags</td>
+</tr>
+<tr>
+<td>🌐 <a href="web-widgets.html">Website call widget (Plugin)</a></td>
+<td><code>web-widgets</code></td>
+<td>&ldquo;Call us&rdquo; button for websites (WebRTC in the browser), call-back form, allowed websites and limits, WordPress plugin</td>
+</tr>
+<tr>
+<td>🪪 <a href="business-cards.html">Business cards (Plugin)</a></td>
+<td><code>web-widgets</code></td>
+<td>Personal card pages, one unguessable link per person, QR / NFC tag, vCard download, optional PIN, call button via a widget</td>
+</tr>
+<tr>
+<td>☁️ <a href="cloud-ai.html">Cloud AI services (Plugin)</a></td>
+<td><code>ai-cloud</code>, <code>ai-voicemail</code></td>
+<td>Accounts of cloud AI providers (Gemini/Gemma, OpenAI, Azure, Deepgram, Groq, NVIDIA NIM, Qwen, any OpenAI-compatible service), cloud speech to text, language models, voicemail transcription</td>
+</tr>
+<tr>
+<td>🗣️ <a href="cloud-tts.html">Cloud TTS (Plugin)</a></td>
+<td><code>ai-tts</code></td>
+<td>Text to speech with Google, Amazon Polly, Azure, ElevenLabs or OpenAI; saving announcements</td>
+</tr>
+<tr>
+<td>🧠 <a href="local-ai.html">Local AI models (Plugin)</a></td>
+<td><code>ai-models</code></td>
+<td>AI models on the PBX itself (EMA Lightning Turkish TTS): the runtime, downloading models, the <code>aipbx-ai</code> service and its API</td>
+</tr>
+<tr>
+<td>🎛️ <a href="ai-apps.html">AI applications (Plugin)</a></td>
+<td><code>ai-apps</code></td>
+<td>AI features with their own numbers that take calls: announcements with values (caller, lookup address)</td>
+</tr>
+<tr>
+<td>✨ <a href="assistant.html">Dialplan editor / AI assistant (Community plugin, @shido6)</a></td>
+<td><code>ai-assistant</code></td>
+<td>Plain-language PBX changes with a preview before apply, the audit trail, undo, and the Echo box that answers questions from this server&rsquo;s own data</td>
+</tr>
+<tr>
+<td>📡 <a href="signaling.html">Signaling capture</a></td>
+<td>PBX settings → Signaling</td>
+<td>What <code>res_hep</code> sends to the local <code>aipbx-signaling</code> daemon, the <code>pbx_signaling_events</code> table, and retention (off by default)</td>
+</tr>
+<tr>
+<td>📮 <a href="voicemail.html">Voicemail</a></td>
+<td>PBX settings → Voicemail</td>
+<td>Mailboxes, listening (*97/*98, portal, apps, e-mail), message limits and PIN rules</td>
+</tr>
+<tr>
+<td>📈 <a href="call-quality.html">Call quality</a></td>
+<td>Reports → Call quality</td>
+<td>Packet loss in both directions and jitter per trunk and extension from RTCP; a health check alarms when audio is lost</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mobile-apps">📱 Mobile apps</h2>
+<p>The 🤖 <strong>Android</strong> and 🍎 <strong>iOS</strong> apps are built by GitHub Actions and attached to each
+<a href="https://github.com/DanversKara/android.OwnPBX.org/releases">GitHub Release</a>. Users sign in with their portal
+username and password (plus 2FA when enabled), by scanning the QR code on <em>My Phone</em>, or with the
+link in their invitation e-mail.</p>
+<h2 id="roadmap-specifications">🗺️ Roadmap &amp; Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📜 <a href="specs/README.html">SDD Guide &amp; Constitution</a></td>
+<td>Specification-Driven Development (SDD) guide, core architectural rules (zero regressions, circuit breakers, pure generators), and living specifications index (Specs 001, 002, 003)</td>
+</tr>
+<tr>
+<td>🗺️ <a href="roadmap.html">Roadmap</a></td>
+<td>Planned work across future waves with detailed requirements and milestone criteria</td>
+</tr>
+</tbody>
+</table>
+<p>Planned work (website call widget, chat message deletion, S3 storage, video calls, local AI models,
+busy lamps on desk phones, phone provisioning, DHCP/TFTP …) with a short explanation of each: <a href="roadmap.html">Roadmap</a>.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

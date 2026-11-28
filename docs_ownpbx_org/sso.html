@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html" class="current">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="corporate-single-sign-on-openid-connect-oidc-saml-20-plugins">Corporate Single Sign-On: OpenID Connect (OIDC) &amp; SAML 2.0 (Plugins)</h1>
+<blockquote>
+<p><strong>Plugins (<code>oidc-auth</code> &amp; <code>saml-auth</code>)</strong>: Built-in official plugins for enterprise identity integration. Enable them on demand under <strong>Integration → Plugin Catalog</strong> (<code>/plugins</code>). See <a href="plugin-development.html">Plugin system &amp; developer guide</a>.</p>
+</blockquote>
+<p>OwnPBX includes native enterprise Single Sign-On (SSO) support through two official plugins:
+1. <strong>OpenID Connect (<code>oidc-auth</code>)</strong>: Standard OAuth 2.0 / OIDC Core 1.0 authentication profile.
+2. <strong>SAML 2.0 (<code>saml-auth</code>)</strong>: Enterprise SAML 2.0 Web Browser SSO profile (Service Provider - SP role) with cryptographic XML signature verification.</p>
+<p>Both plugins seamlessly integrate with the web login portal, support mobile client authentication via app deep-links (<code>aipbx://auth</code>), and offer <strong>Just-In-Time (JIT) user auto-provisioning</strong> with automatic role assignment.</p>
+<hr>
+<h2 id="supported-identity-providers-idp">Supported Identity Providers (IdP)</h2>
+<p>Out-of-the-box compatibility has been verified with major enterprise identity and access management (IAM) platforms:
+- <strong>Microsoft Entra ID</strong> (formerly Azure Active Directory — Enterprise Applications &amp; App Registrations)
+- <strong>Okta</strong> (OIDC Web Apps &amp; SAML 2.0 Applications)
+- <strong>Keycloak</strong> (Open Source Identity and Access Management)
+- <strong>Authentik</strong> &amp; <strong>Authelia</strong>
+- <strong>Active Directory Federation Services (ADFS)</strong> (Windows Server)
+- <strong>Google Workspace</strong> (Cloud Identity &amp; Google SAML Apps)
+- <strong>PingFederate</strong> &amp; <strong>OneLogin</strong></p>
+<hr>
+<h2 id="1-openid-connect-oidc-plugin-oidc-auth">1. OpenID Connect (OIDC) Plugin (<code>oidc-auth</code>)</h2>
+<p>The OIDC plugin connects OwnPBX to any OpenID Provider (OP) implementing discovery and token exchange.</p>
+<h3 id="key-features">Key Features</h3>
+<ul>
+<li><strong>Dynamic OpenID Discovery:</strong> Automatically resolves authorization, token, userinfo, and jwks endpoints directly from the provider&rsquo;s discovery URL (e.g. <code>https://login.microsoftonline.com/{tenant-id}/v2.0/.well-known/openid-configuration</code>). Discovery metadata is cached in persistent KV storage (<code>sys_plugin_kv</code>).</li>
+<li><strong>Admin Discovery Tester:</strong> The plugin detail page (<code>/plugins/detail?slug=oidc-auth</code>) includes an interactive validation tool to test discovery endpoints and display available token claims in real time.</li>
+<li><strong>Security &amp; Token Exchange:</strong> Enforces cryptographically random <code>state</code> and <code>nonce</code> parameters against Cross-Site Request Forgery (CSRF) and replay attacks. Client secrets are encrypted at rest using OwnPBX&rsquo;s <code>SecretBox</code>.</li>
+</ul>
+<h3 id="configuration">Configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Setting Key</th>
+<th>Description</th>
+<th>Example / Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>issuer_url</code></td>
+<td>OpenID Provider base URL or discovery endpoint</td>
+<td><code>https://auth.company.com/realms/corp</code></td>
+</tr>
+<tr>
+<td><code>client_id</code></td>
+<td>OAuth 2.0 Client ID assigned by your provider</td>
+<td><code>aipbx-client</code></td>
+</tr>
+<tr>
+<td><code>client_secret</code></td>
+<td>OAuth 2.0 Client Secret (encrypted at rest)</td>
+<td><code>••••••••</code></td>
+</tr>
+<tr>
+<td><code>redirect_uri</code></td>
+<td>Callback URL registered in your identity provider</td>
+<td><code>https://pbx.company.com/auth/oidc/callback</code></td>
+</tr>
+<tr>
+<td><code>scopes</code></td>
+<td>OAuth scopes to request</td>
+<td><code>openid profile email</code></td>
+</tr>
+<tr>
+<td><code>default_role</code></td>
+<td>Fallback role for newly provisioned users</td>
+<td><code>user</code> (<code>admin</code>, <code>cc_manager</code>, <code>cc_agent</code>)</td>
+</tr>
+<tr>
+<td><code>role_claim_path</code></td>
+<td>Token claim path used to resolve roles</td>
+<td><code>roles</code> or <code>groups</code></td>
+</tr>
+<tr>
+<td><code>allowed_domains</code></td>
+<td>Comma-separated email domain allowlist</td>
+<td><code>company.com, subsidiaries.com</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-saml-20-web-browser-sso-plugin-saml-auth">2. SAML 2.0 Web Browser SSO Plugin (<code>saml-auth</code>)</h2>
+<p>The SAML plugin operates as an enterprise <strong>Service Provider (SP)</strong>, receiving and validating SAML 2.0 Assertions sent via HTTP-POST binding.</p>
+<h3 id="key-features_1">Key Features</h3>
+<ul>
+<li><strong>SP Metadata Endpoint:</strong> OwnPBX publishes standard SAML EntityDescriptor XML at <code>https://&lt;server&gt;/auth/saml/metadata</code>.</li>
+<li><strong>Assertion Consumer Service (ACS):</strong> Inbound assertion reception at <code>https://&lt;server&gt;/auth/saml/acs</code>.</li>
+<li><strong>One-Click IdP Metadata XML Importer:</strong> Administrators can paste or upload the federation metadata XML exported from Microsoft Entra ID, Okta, Keycloak, or ADFS. The parser extracts Entity ID, SingleSignOnService URL, and X.509 public signing certificates automatically.</li>
+<li><strong>Cryptographic XML-DSig Verification:</strong> Validates SHA-256 and SHA-1 digital signatures using the IdP&rsquo;s public certificate, canonicalizing enveloped XML elements (<code>C14N</code>).</li>
+<li><strong>Replay &amp; Temporal Integrity:</strong> Validates assertion conditions, audience restrictions, destination endpoints, and <code>NotBefore</code> / <code>NotOnOrAfter</code> timestamps with a 120-second clock skew tolerance.</li>
+</ul>
+<h3 id="configuration_1">Configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Setting Key</th>
+<th>Description</th>
+<th>Example / Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sp_entity_id</code></td>
+<td>Unique Service Provider Entity ID (defaults to server URL)</td>
+<td><code>https://pbx.company.com</code></td>
+</tr>
+<tr>
+<td><code>idp_entity_id</code></td>
+<td>Issuer / Entity ID of the Identity Provider</td>
+<td><code>https://sts.windows.net/{tenant-id}/</code></td>
+</tr>
+<tr>
+<td><code>idp_sso_url</code></td>
+<td>IdP SingleSignOnService HTTP-POST endpoint</td>
+<td><code>https://login.microsoftonline.com/.../saml2</code></td>
+</tr>
+<tr>
+<td><code>idp_x509_cert</code></td>
+<td>X.509 Public Certificate of the IdP (PEM format)</td>
+<td><code>-----BEGIN CERTIFICATE-----...</code></td>
+</tr>
+<tr>
+<td><code>nameid_format</code></td>
+<td>SAML NameID Policy Format</td>
+<td><code>emailAddress</code> (<code>persistent</code>, <code>transient</code>)</td>
+</tr>
+<tr>
+<td><code>default_role</code></td>
+<td>Default system role assigned to new users</td>
+<td><code>user</code></td>
+</tr>
+<tr>
+<td><code>role_attribute</code></td>
+<td>SAML attribute name mapping to OwnPBX roles</td>
+<td><code>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</code></td>
+</tr>
+<tr>
+<td><code>allowed_domains</code></td>
+<td>Email domain restrictions</td>
+<td><code>company.com</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<blockquote>
+<p><strong>Start the sign-in from the OwnPBX login page.</strong> A SAML response must answer a request started in the same browser and is accepted once, so a sign-in started from the Identity Provider&rsquo;s own portal (IdP-initiated) is refused. Assertions must carry a bearer subject confirmation and an audience restriction, as the SAML Web Browser SSO profile requires.</p>
+</blockquote>
+<h2 id="just-in-time-jit-auto-provisioning-role-mapping">Just-In-Time (JIT) Auto-Provisioning &amp; Role Mapping</h2>
+<p>When a user signs in through corporate SSO for the first time:
+1. <strong>Identity Extraction:</strong> Username and email are extracted from identity claims (<code>preferred_username</code>, <code>email</code>, or SAML <code>NameID</code>).
+2. <strong>Domain Verification:</strong> If <code>allowed_domains</code> is configured, only matching corporate email domains are accepted.
+3. <strong>Collision Avoidance:</strong> If a matching username or email already exists in <code>sys_users</code>, the account is securely linked; otherwise a new user row is created with a strong random password hash.
+4. <strong>Role Assignment:</strong> If a role claim is present in the token or assertion, it is mapped to system roles (<code>admin</code>, <code>cc_manager</code>, <code>cc_agent</code>, <code>user</code>). If no mapping matches, it falls back to the configured <code>default_role</code>.</p>
+<hr>
+<h2 id="mobile-client-deep-linking">Mobile Client Deep-Linking</h2>
+<p>The Android and iOS apps support corporate SSO out of the box. Clicking the SSO login button on a mobile client opens the organization&rsquo;s authentication portal in a secure web tab. Upon successful authentication, OwnPBX issues a single-use authorization code and redirects back to the mobile app via deep-linking:</p>
+<pre><code>aipbx://auth?success=1&amp;code=&lt;auth_token&gt;
+</code></pre>
+<p>The mobile application exchanges the code for a local session token, enabling corporate login without storing passwords on the mobile device.</p>
+<hr>
+<h2 id="security-best-practices">Security &amp; Best Practices</h2>
+<ul>
+<li><strong>Keep Certificates Current:</strong> IdP signing certificates typically expire every 1–3 years. When updating certificates in Microsoft Entra ID or Okta, update the certificate in OwnPBX before the old certificate expires to prevent sign-in interruptions.</li>
+<li><strong>Restricting Access by Group:</strong> For strict access control, assign the OwnPBX enterprise application only to designated groups within your corporate IdP directory.</li>
+<li><strong>Audit Logging:</strong> Every successful and failed SSO attempt is recorded in the security audit log (<code>sys_audit_log</code>) with client IP address, User-Agent, and detailed diagnostic error messages.</li>
+</ul>
+<hr>
+<h2 id="sign-in-only-through-the-identity-provider">Sign In Only Through the Identity Provider</h2>
+<p>Under <strong>Appearance → Sign in only through the identity provider</strong>, choose SAML or OpenID Connect. Then local passwords,
+passkeys, Google sign-in and the password reset stop working for signing in, and the sign-in page goes straight to the
+provider.</p>
+<ul>
+<li><strong>You cannot turn it on by mistake.</strong> It can only be turned on from a session that really signed in through that provider.</li>
+<li><strong>If the provider is switched off or its plugin disabled,</strong> local sign-in comes back by itself.</li>
+<li><strong>API keys, SIP phones and softphones are not affected:</strong> they do not sign in with a portal password.</li>
+<li><strong>The mobile apps&rsquo; user name and password sign-in stops working.</strong> Users can still add the app with the QR code on <strong>My Phone</strong> after signing in on the web.</li>
+</ul>
+<h3 id="single-logout">Single Logout</h3>
+<p>By default, signing out of OwnPBX ends the OwnPBX session only. To end the session at the identity provider too:</p>
+<ul>
+<li><strong>SAML:</strong> enter the provider&rsquo;s <strong>Single Logout URL</strong> in the plugin. The SP metadata then lists <code>/auth/saml/sls</code>. The request is not signed, as OwnPBX has no signing key, so a provider that requires signed logout requests refuses it. Tested against SimpleSAMLphp.</li>
+<li><strong>OpenID Connect:</strong> turn on <strong>Single Logout</strong> in the plugin. It uses the <code>end_session_endpoint</code> of the provider&rsquo;s discovery document, and you register <code>/login</code> there as a post-logout address. Not tested against a real provider.</li>
+</ul>
+<h3 id="if-the-identity-provider-is-down">If the identity provider is down</h3>
+<p>On the server, as root:</p>
+<pre><code class="language-bash">sudo php /opt/aipbx/web/bin/aipbx_sso_recovery.php
+</code></pre>
+<p>It prints a link that works once, within 15 minutes. It allows an administrator&rsquo;s password, and only that, for ten minutes
+in that browser. Two-factor authentication still applies, and the link&rsquo;s creation and use go in the audit log.</p>
+<p>To allow local sign-in again for everyone:</p>
+<pre><code class="language-bash">sudo php /opt/aipbx/web/bin/aipbx_sso_recovery.php --off
+</code></pre>
+<h3 id="which-providers-have-been-tried">Which providers have been tried</h3>
+<p>SAML was tested against SimpleSAMLphp. Microsoft Entra, Okta and others have not been tried yet, so reports are welcome.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

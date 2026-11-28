@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP Provider Templates (Plugin) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html" class="current">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="sip-provider-templates-plugin">SIP Provider Templates (Plugin)</h1>
+<blockquote>
+<p>🔌 <strong>Plugin (<code>provider-templates</code>)</strong>: Community plugin from the official catalog (<code>mahirgul/AiPBX-plugins</code>). Enable it under <strong>Integration → Plugin Catalog</strong> (requires OwnPBX 1.60.6 or newer). See <a href="plugin-development.html">Plugin system &amp; developer guide</a>.</p>
+</blockquote>
+<p><strong>Integration → SIP Provider Templates</strong> (<code>/plugins/provider-templates</code>) allows administrators to create pre-configured SIP trunks using community-tested carrier profiles. Instead of researching carrier-specific PJSIP NAT flags, registration expiration, RTP options, codecs, and outbound proxies, you simply select your provider and enter your account credentials.</p>
+<hr>
+<h2 id="key-advantages">🚀 Key Advantages</h2>
+<ul>
+<li><strong>⚡ 1-Click Trunk Setup</strong>: Pre-populates all technical Asterisk PJSIP parameters (UDP/TLS transport, DTMF mode, SIP qualify timers, direct media, PAI/RPID caller ID headers, and carrier match hosts).</li>
+<li><strong>🌍 Community Curated</strong>: Templates are maintained as simple JSON files in the community repository. The catalog grows directly with user contributions.</li>
+<li><strong>🛡️ Standard OwnPBX Trunks</strong>: Trunks created via templates become standard records in your OwnPBX trunk table (<a href="trunks.html">Trunks Guide</a>). You can fine-tune any parameter after creation, and trunks continue functioning normally even if the plugin is uninstalled.</li>
+<li><strong>🏷️ Real-World Testing Flags</strong>: Each template clearly indicates whether it has been verified with live incoming/outgoing calls or compiled from carrier technical documentation.</li>
+</ul>
+<hr>
+<h2 id="available-tested-provider-profiles">📋 Available &amp; Tested Provider Profiles</h2>
+<p>The template library covers international, regional, and national carriers:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Region</th>
+<th>Type</th>
+<th>Verified / Tested</th>
+<th>Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Twilio Elastic SIP Trunking</strong></td>
+<td>Global</td>
+<td>IP / Registration</td>
+<td>✅ Tested</td>
+<td>SRTP / TLS option, localized edge endpoints, PAI headers</td>
+</tr>
+<tr>
+<td><strong>Telnyx</strong></td>
+<td>Global</td>
+<td>Credential / IP</td>
+<td>✅ Tested</td>
+<td>Low-latency multi-region POPs, RFC2833 DTMF, G.711u/A + Opus</td>
+</tr>
+<tr>
+<td><strong>A1 Telekom Austria</strong></td>
+<td>Austria (AT)</td>
+<td>Registration</td>
+<td>✅ Tested</td>
+<td>Specific <code>from_domain</code>, Digest Auth, G.711a</td>
+</tr>
+<tr>
+<td><strong>Drei Austria (Hutchison Drei)</strong></td>
+<td>Austria (AT)</td>
+<td>Registration</td>
+<td>✅ Tested</td>
+<td>Custom SIP Contact rules, E.164 normalization</td>
+</tr>
+<tr>
+<td><em>Community additions</em></td>
+<td>Various</td>
+<td>Various</td>
+<td>Verified in PRs</td>
+<td>Additional profiles added continuously via community catalog</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="how-to-create-a-trunk-from-a-template">⚙️ How to Create a Trunk from a Template</h2>
+<ol>
+<li>Navigate to <strong>Integration → Plugin Catalog</strong> (<code>/plugins</code>) and enable <strong>SIP Provider Templates</strong>.</li>
+<li>Go to <strong>Integration → SIP Provider Templates</strong> (<code>/plugins/provider-templates</code>).</li>
+<li>Select your provider from the list.</li>
+<li>Review the carrier setup guidelines and prerequisite notes shown in the helper card.</li>
+<li>Fill in your specific account information:
+   - <strong>SIP Host / Domain</strong>: Populated automatically, or enter your assigned tenant server.
+   - <strong>Trunk Name</strong>: A friendly label for this trunk (e.g. <code>twilio-outbound</code>).
+   - <strong>Username / Auth ID</strong>: Your SIP username or main telephone number.
+   - <strong>Password</strong>: Your SIP secret or carrier token.
+   - <strong>Outbound Caller ID</strong>: The verified DID number to present on outbound calls.</li>
+<li>Click <strong>Create Trunk</strong>.</li>
+<li>Go to <strong>Telephony → Trunks</strong> (<code>/trunks</code>) to verify the new trunk, then configure your <a href="inbound-routes.html">Inbound Routes</a> and <a href="outbound-routes.html">Outbound Routes</a>.</li>
+<li>Click <strong>Apply Changes</strong> in the top navigation bar to write the new configuration to Asterisk.</li>
+</ol>
+<hr>
+<h2 id="contributing-a-new-carrier-template">🤝 Contributing a New Carrier Template</h2>
+<p>Adding a new provider does not require any PHP or database coding. Templates are declarative JSON definitions in <code>templates/&lt;carrier-slug&gt;.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;schema&quot;: 1,
+  &quot;name&quot;: &quot;Example Telecom&quot;,
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;docs_url&quot;: &quot;https://example.com/sip-trunk-setup&quot;,
+  &quot;source&quot;: &quot;working installation&quot;,
+  &quot;host&quot;: &quot;sip.example.com&quot;,
+  &quot;needs_login&quot;: true,
+  &quot;login_is_number&quot;: false,
+  &quot;send_e164&quot;: true,
+  &quot;notes&quot;: &quot;Enable IP authentication or create SIP credentials in the provider portal first.&quot;,
+  &quot;tested&quot;: {
+    &quot;by&quot;: &quot;github-username&quot;,
+    &quot;date&quot;: &quot;2026-11&quot;,
+    &quot;aipbx&quot;: &quot;1.72.0&quot;
+  },
+  &quot;trunk&quot;: {
+    &quot;transport&quot;: &quot;transport-udp&quot;,
+    &quot;port&quot;: &quot;5060&quot;,
+    &quot;codecs&quot;: &quot;alaw,ulaw,g729&quot;,
+    &quot;dtmf_mode&quot;: &quot;rfc4733&quot;,
+    &quot;direct_media&quot;: &quot;no&quot;,
+    &quot;rtp_symmetric&quot;: &quot;yes&quot;,
+    &quot;force_rport&quot;: &quot;yes&quot;,
+    &quot;rewrite_contact&quot;: &quot;yes&quot;,
+    &quot;send_pai&quot;: &quot;yes&quot;,
+    &quot;qualify_frequency&quot;: &quot;60&quot;
+  }
+}
+</code></pre>
+<h3 id="validation-submission-guidelines">Validation &amp; Submission Guidelines:</h3>
+<ul>
+<li><strong>No private secrets</strong>: Never include personal passwords, account IDs, or proprietary IP addresses.</li>
+<li><strong>Official documentation link</strong>: Always provide the public carrier configuration URL in <code>docs_url</code>.</li>
+<li>Run validation locally: <code>php tests/validate.php</code>.</li>
+<li>Submit a Pull Request to <a href="https://github.com/mahirgul/AiPBX-plugins">mahirgul/AiPBX-plugins</a>.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

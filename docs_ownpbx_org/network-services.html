@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html" class="current">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="network-services-dhcp-tftp-ftp-ntp-and-syslog-for-desk-phones">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</h1>
+<p><strong>Network → Network services</strong> lets desk phones find OwnPBX by themselves: the DHCP server hands out
+the provisioning address (option 66), and TFTP serves boot files or firmware to phones that need
+them. The configuration of each phone (with its SIP password) is always fetched over HTTPS from
+<code>/provision/</code> (see <a href="phones.html">Desk phones</a>), never over TFTP.</p>
+<p>The page is admin-only. Everything is <strong>off</strong> by default.</p>
+<h2 id="modes">Modes</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What runs</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off</td>
+<td>nothing</td>
+<td>the phones get the provisioning URL by hand or from your DHCP server</td>
+</tr>
+<tr>
+<td>TFTP only</td>
+<td>TFTP</td>
+<td>your company&rsquo;s DHCP server stays; set the options from the table on the page there</td>
+</tr>
+<tr>
+<td>DHCP for a phone network</td>
+<td>DHCP on one interface, optionally TFTP</td>
+<td>the phones sit on their own network or VLAN that has no DHCP server yet</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A second DHCP server on a network breaks it.</strong> Before switching DHCP on, the page sends a DHCP
+discover on the chosen interface (<em>Check for DHCP servers</em>); saving does the same check again and
+refuses when another server answers, unless <em>Switch on even if another DHCP server answers</em> is
+ticked.</p>
+<h2 id="dhcp-for-a-phone-network">DHCP for a phone network</h2>
+<p>Interface, first and last address, netmask, gateway, DNS servers (up to 3), NTP servers (option 42,
+up to 3), lease time. The range must lie in the network of the chosen interface and must not
+contain the server&rsquo;s own address. The provisioning address is the general one on <em>Provisioning → Regions</em> (else the portal&rsquo;s address). The phones get:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>66</td>
+<td><code>&lt;provisioning address&gt;/provision/</code> (http or https)</td>
+<td>Yealink, Grandstream, Fanvil, Snom, Cisco</td>
+</tr>
+<tr>
+<td>160</td>
+<td><code>&lt;provisioning address&gt;/provision/</code></td>
+<td>Poly</td>
+</tr>
+<tr>
+<td>150</td>
+<td>this server (when TFTP is on)</td>
+<td>Cisco SPA</td>
+</tr>
+<tr>
+<td>42</td>
+<td>the NTP servers entered</td>
+<td>all phones</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extra DHCP options</strong> (DHCP mode): one <code>code,value</code> per line, e.g. <code>66,ftp://192.168.10.2/</code> for
+phones that should fetch from FTP. Bytes are written in hex with colons, e.g. <code>43,0a:04:c0:a8:0a:02</code>;
+without colons a value is sent as text. An option with the same code
+as one above replaces OwnPBX&rsquo;s value (66, 160, 150, 42, 3, 6). Extra options are sent even when the
+phone does not ask for them (dnsmasq <code>dhcp-option-force</code>). Quotes, <code>#</code>, backslashes and line
+breaks are refused: the dnsmasq file is written as root.</p>
+<p>For the MAC-based <code>/provision/</code> address to answer, the phone network must be in <strong>Allowed
+networks</strong> on <em>Provisioning → Regions</em>.</p>
+<p><strong>Leases</strong> lists every device that got an address. Phones among them (recognised by the MAC
+prefix) that are not known yet appear under <strong>Waiting phones</strong> on the Phones page, so they can be
+assigned an extension before they even ask for their configuration.</p>
+<h2 id="tftp">TFTP</h2>
+<p>TFTP serves the files uploaded under <em>TFTP files</em> on the page (boot files, firmware). File
+names that contain a MAC address are refused for upload: those would be per-phone configuration
+files. Shared files such as <code>y000000000108.cfg</code> or <code>000000000000.cfg</code> are allowed. The per-phone
+files are written into the folder by OwnPBX itself when <em>Also write the phones&rsquo; files into the
+TFTP/FTP folder</em> is ticked on <em>Provisioning → Phones → Provisioning settings</em> (see
+<a href="phones.html#server-addresses-networks-without-dns">Desk phones</a>).</p>
+<p>TFTP answers only the <strong>Allowed networks</strong> on <em>Provisioning → Regions</em> (plus, in DHCP mode, the
+phone network itself): the firewall opens UDP 69 for these networks only. In DHCP mode TFTP
+listens on the chosen interface only.</p>
+<p>TFTP has <strong>no logins</strong>: the protocol knows no user or password. Anybody on the allowed networks
+can download every file in the folder, including the per-phone files with their SIP passwords
+when they are written there. The page warns about this next to the switch. Phones that can use
+FTP (NEC) or HTTPS should.</p>
+<h2 id="ftp">FTP</h2>
+<p>Some phones fetch their files over FTP instead of TFTP, e.g. NEC DT700/DT800 (user <code>NECSDT700</code>).
+<strong>FTP server (read only)</strong> is switched on separately from DHCP and TFTP and serves the same
+folder as TFTP:</p>
+<ul>
+<li>The fixed user <strong><code>NECSDT700</code></strong> logs in with a password. NEC DT700/DT800 phones send
+  <code>NECSdt700</code> unless it was changed in their menu (their syslog shows
+  <code>LoginName=NECSDT700, Password=NECSdt700</code>); that is the default. Set another one under
+  <em>New password for NECSDT700</em> when the phones use another one; the badge shows whether NEC&rsquo;s
+  default or an own password is set.</li>
+<li><strong>Anonymous</strong> login (no password) is <strong>off</strong>. <em>Allow anonymous login without a password</em> turns
+  it on for phones that need it; not recommended, as anybody on the allowed networks can then
+  download the phones&rsquo; files with their SIP passwords. Up to 1.30.1 anonymous login and
+  <code>NECSDT700</code> without a password were always on; the upgrade writes the FTP configuration again.</li>
+<li><strong>Extra FTP users</strong> can be added on the page with a password (at most 20); tick one to remove it,
+  or enter an existing name to set a new password. Only a SHA-512 hash of the password is stored.</li>
+<li>Everybody may only list and download. Nothing can be uploaded, changed or deleted, and nobody
+  gets out of the folder. No FTP user is a system account: a server login such as <code>root</code> is refused.</li>
+<li>FTP is not encrypted, and anybody on the allowed networks can read the files. Per-phone files
+  with SIP passwords are only there when you switch that on (above).</li>
+<li>TFTP and FTP use the same folder (<code>/var/lib/aipbx/tftp</code>).</li>
+<li>The firewall opens TCP 21 and the passive ports 40000–40049 for the same networks as TFTP
+  (the allowed networks, plus the phone network in DHCP mode). Active mode works too.</li>
+</ul>
+<h2 id="ntp-server-time">NTP server (time)</h2>
+<p><strong>NTP server (time)</strong> lets the phones take their time from this server (NTP, UDP 123), from the same
+networks as TFTP and FTP — useful on phone networks without internet access. Enter this server&rsquo;s IP
+as <em>NTP server</em> under <em>Provisioning → Regions</em> (NEC phones take an IP address only);
+in DHCP mode, option 42 names this server when the DHCP <em>NTP servers</em> field is empty.</p>
+<p>The server&rsquo;s own time sync (chrony) does the work: switching it on writes
+<code>/etc/chrony/conf.d/aipbx-ntp-server.conf</code> (<code>allow</code> for the networks, <code>local stratum 10</code> so the
+phones keep a time while the internet sources are unreachable), opens UDP 123 to those networks and
+restarts chrony. Switching it off removes the file and the firewall rules again.</p>
+<h2 id="phone-logs-one-page-for-every-service">Phone logs: one page for every service</h2>
+<p><strong>Provisioning → Phone logs</strong> has a tab for every way a desk phone talks to this server, so one page
+answers &ldquo;did the phone get its file, and if not, why&rdquo;:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Shows</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syslog</td>
+<td>the phone&rsquo;s own log, followed live (below)</td>
+<td><code>/var/log/aipbx-phones/phones.log</code></td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>configuration files fetched from <code>/provision/</code> and the answer</td>
+<td>the provisioning log (90 days)</td>
+</tr>
+<tr>
+<td>FTP</td>
+<td>logins (OK / FAIL) and downloads</td>
+<td><code>/var/log/aipbx-ftp.log</code></td>
+</tr>
+<tr>
+<td>TFTP</td>
+<td>files sent, not found, errors</td>
+<td>dnsmasq&rsquo;s journal (<code>dnsmasq-tftp</code>)</td>
+</tr>
+<tr>
+<td>DHCP</td>
+<td>DISCOVER / OFFER / REQUEST / ACK / NAK per phone</td>
+<td>dnsmasq&rsquo;s journal (<code>dnsmasq-dhcp</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Every tab filters by <strong>IP</strong> or <strong>MAC address</strong> (also part of an address) and text; a click on an
+address or MAC shows that phone only. The phone column comes from the MAC in the file name
+(<code>dt-&lt;mac&gt;.cfg</code>) or in the DHCP line. FTP, TFTP and DHCP show their newest 500 lines; they are read
+through <code>aipbx-priv netsvc log ftp|tftp|dhcp</code> (the files are root&rsquo;s), DHCP and TFTP only from
+OwnPBX&rsquo;s own dnsmasq. A failed FTP login usually means the phone&rsquo;s FTP user or password does not
+match (see FTP above).</p>
+<h2 id="syslog-phone-logs">Syslog (phone logs)</h2>
+<p><strong>Syslog (phone logs)</strong> receives what desk phones log (syslog, UDP 514) from the same networks as
+TFTP and FTP; read it on <strong>Provisioning → Phone logs</strong>. Set this server&rsquo;s IP as <em>Syslog server</em> on
+<em>Provisioning → Regions</em> (NEC phones get it with their file; other phones in their
+own menu or web page).</p>
+<p>The page shows the newest 500 lines and, with <em>Live</em> on, follows new ones every 3 seconds. Type an
+<strong>IP</strong> or <strong>MAC address</strong> for one phone (part of an address works too, e.g. <code>192.168.1.</code>) and text to
+narrow the lines; the level list keeps warnings and errors only. A MAC address stands for every
+address the phone was seen at: its last configuration download, the waiting phones, the download
+log, and the log itself — NEC phones name their MAC (<code>[MAC:0060B9000002]</code>) in every line, so their
+other lines from the same address are found too.</p>
+<p>Lines are kept in <code>/var/log/aipbx-phones/phones.log</code>, rotated at 20 MB with 4 older files (about
+100 MB in all). At most 500 messages a second are written; the rest is counted in one line.</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li>dnsmasq (package <code>dnsmasq-base</code>) runs as its own unit, <code>aipbx-dnsmasq</code>, with DNS switched off
+  (<code>port=0</code>), so it does not collide with the system resolver or other dnsmasq instances.</li>
+<li>The configuration <code>/var/lib/aipbx-netsvc/dnsmasq.conf</code> is written by <code>aipbx-priv netsvc apply</code>
+  from validated values, in a folder only root can write: a dnsmasq file can run commands as
+  root, so the portal never writes it itself. Leases are in <code>/var/lib/aipbx-netsvc/dnsmasq.leases</code>,
+  TFTP files in <code>/var/lib/aipbx/tftp</code>.</li>
+<li>Firewall: UDP 67 (the <code>dhcp</code> service) is opened in the firewalld zone of the chosen interface,
+  UDP 69 (the <code>tftp</code> service) for the allowed networks; <em>Off</em> removes both again.</li>
+<li>FTP is vsftpd (packages <code>vsftpd</code>, <code>libpam-pwdfile</code>) in its own unit <code>aipbx-vsftpd</code>; the
+  package&rsquo;s own <code>vsftpd</code> unit is masked. <code>aipbx-priv netsvc ftp-on</code> writes
+  <code>/var/lib/aipbx-netsvc/vsftpd.conf</code> and the password file <code>ftp.passwd</code> of all FTP users,
+  <code>NECSDT700</code> included (root only, SHA-512 hashes; the portal hands over only the hashes). The
+  PAM service <code>/etc/pam.d/aipbx-ftp</code> checks every login against that file only.
+  <code>install.sh --upgrade</code> applies the FTP settings again (<code>web/bin/netsvc_ftp_reapply.php</code>).
+  Transfers are logged in <code>/var/log/aipbx-ftp.log</code>.</li>
+<li>Syslog is <code>/usr/local/sbin/aipbx-syslogd</code> (Python, standard library) in its own unit
+  <code>aipbx-syslog</code>, as the system user <code>aipbx-syslog</code> (group <code>www-data</code>, so the portal can read the
+  file) with only <code>CAP_NET_BIND_SERVICE</code>. <code>aipbx-priv netsvc syslog-on</code> writes the networks to
+  <code>/var/lib/aipbx-netsvc/syslog.conf</code> and opens UDP 514 to them; the receiver drops other senders
+  itself as well. It does not use the system&rsquo;s rsyslog.</li>
+<li>The DHCP check is <code>/usr/local/sbin/aipbx-dhcp-probe &lt;interface&gt;</code>: one DHCP discover, the offers
+  of the next 4 seconds are listed. Nothing is leased.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

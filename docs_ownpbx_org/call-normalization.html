@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outbound Call Normalization — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html" class="current">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="outbound-call-normalization">Outbound Call Normalization</h1>
+<blockquote>
+<p>Routes and trunks can change numbers too. See <a href="number-normalization.html">How numbers change on a call</a> for the order and which setting to use.</p>
+</blockquote>
+<p>Outbound Call Normalization rules act as an intelligent <strong>pre-filter</strong> between subscriber endpoints and the PBX Outbound Routes.</p>
+<p><img alt="Where normalization rules sit between the device and the trunk" src="img/call-normalization.svg"></p>
+<hr>
+<h2 id="why-separate-device-rules">Why Separate Device Rules?</h2>
+<p>Different devices originate calls with completely different user habits:
+1. <strong>Desk Phones (<code>desktop</code> / <code>sip</code>):</strong> Users frequently dial a trunk access prefix (<code>0</code> in Europe/Turkey, <code>9</code> in North America) before dialing an outside number (<code>00537...</code> or <code>91212...</code>).
+2. <strong>Mobile App (<code>mobile</code> / <code>mob-webrtc</code>):</strong> Users tap contacts stored in their address book in full E.164 (<code>+90...</code>, <code>+1...</code>, <code>+49...</code>) or 10-digit national format (<code>537...</code>). Mobile users never enter an outside trunk code.
+3. <strong>Web Softphone (<code>web</code> / <code>webrtc</code>):</strong> Browser-based agent softphone and CRM click-to-dial calls.</p>
+<p>Without ingress normalization, supporting both desk phones and mobile apps required duplicated or conflicting outbound routes. With normalization rules, the dialed string is shaped into a standard format first.</p>
+<hr>
+<h2 id="safe-asterisk-dialplan-hierarchy">Safe Asterisk Dialplan Hierarchy</h2>
+<p>To guarantee that call centers, queues, faxes and IVRs are never disrupted:
+1. <strong>Internal Extensions &amp; Features:</strong> Evaluated first (<code>from-internal-pbx-ortak</code>, <code>featurecodes-pbx</code>). Numbers like <code>101</code>, <code>1002</code>, <code>*97</code> (Voicemail), <code>7000</code> (IVR) never reach normalization rules.
+2. <strong>Ingress Sub-Contexts:</strong> Slices are applied only to calls leaving the PBX:
+   - <code>from-internal-desktop</code> → includes <code>sub-norm-desktop-N</code>
+   - <code>from-internal-mobile</code> → includes <code>sub-norm-mobile-N</code>
+   - <code>from-internal-web</code> → includes <code>sub-norm-web-N</code>
+3. <strong>Single-Pass Ingress Pre-Filter &amp; Loop Circuit Breaker:</strong> Normalization operates as a single-pass pre-filter: once a rule matches and transforms the number, Asterisk routes directly to <code>from-internal-outbound-N</code>. A defense-in-depth hop guard (<code>__AIPBX_NORM_COUNT &gt; 3</code>) acts as a fail-safe circuit breaker, guaranteeing that external dialplan loops or macro re-entrancy can never cause infinite recursion.</p>
+<hr>
+<h2 id="defaults-and-rule-order">Defaults and Rule Order</h2>
+<ul>
+<li><strong>Desk phone &ldquo;strip the outside-line 0&rdquo; rule is off by default.</strong> OwnPBX&rsquo;s international format is <code>00</code> + country code, so with this rule <code>0049...</code> would become <code>049...</code>. Switch it on only when your desk phone users dial <code>0</code> for an outside line. Faxes and call forwarding also use the desk phone rules.</li>
+<li><strong>Country-specific rules</strong> (e.g. Turkey: <code>+90</code> → <code>0</code>, <code>5XXXXXXXXX</code> → <code>05XXXXXXXXX</code>) are loaded with <strong>Load defaults</strong> for the selected country. An upgrade switches them off on installations that are not set up for that country.</li>
+<li><strong>Order:</strong> when several rules match, Asterisk picks the most specific pattern (<code>_+90.</code> beats <code>_+X.</code>), not the row order. The simulator shows the rule that really applies.</li>
+</ul>
+<hr>
+<h2 id="live-normalization-simulator">Live Normalization Simulator</h2>
+<p>On the <strong>Trunks → Outbound Call Normalization (<code>/dialplan-rules</code>)</strong> page, the interactive simulator lets administrators input any test number (e.g. <code>+905379902352</code> or <code>005379902352</code>), select the target device type, and inspect the real-time pattern match and resulting number.</p>
+<hr>
+<h2 id="carriers-that-want-e164-twilio-and-others">Carriers That Want E.164 (Twilio and Others)</h2>
+<p>Open the trunk and choose a country under <strong>Send as E.164</strong>. Every number sent to that trunk is converted with
+that country&rsquo;s dialling plan, and <strong>Try a number</strong> shows the result before you save. With the United States
+selected:</p>
+<table>
+<thead>
+<tr>
+<th>Dialled</th>
+<th>Sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4155550100</code></td>
+<td><code>+14155550100</code></td>
+</tr>
+<tr>
+<td><code>14155550100</code></td>
+<td><code>+14155550100</code></td>
+</tr>
+<tr>
+<td><code>011905321234567</code></td>
+<td><code>+905321234567</code></td>
+</tr>
+<tr>
+<td><code>+14155550100</code></td>
+<td><code>+14155550100</code></td>
+</tr>
+<tr>
+<td><code>911</code></td>
+<td><code>911</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Numbers shorter than 7 digits, such as emergency and service numbers, and anything that is not plain digits are not changed.</li>
+<li>A number that starts with the country code counts as complete. A national number that happens to start with those digits and is dialled without its national prefix would be read the same way, so try your numbering in <strong>Try a number</strong>.</li>
+<li>It runs after the trunk&rsquo;s <strong>Strip Prefix</strong> and <strong>Prepend Prefix</strong>.</li>
+<li>The caller ID is separate: keep the last digits and prepend the code in the same trunk&rsquo;s settings, for example keep 10 and prepend <code>+1</code>.</li>
+</ul>
+<p>An outbound route&rsquo;s <strong>Prepend</strong> field also accepts a leading <code>+</code>, for example <code>+1</code>.</p>
+<hr>
+<h2 id="inbound-call-normalization">Inbound Call Normalization</h2>
+<p><strong>Trunks → Inbound Call Normalization</strong> rewrites the numbers of incoming calls, for one trunk or for all of them:</p>
+<ul>
+<li><strong>Caller&rsquo;s number:</strong> so a caller appears the same way whichever carrier delivered the call. <code>+4366412345678</code> can become <code>066412345678</code>, which can be called back and matches the blacklist and call history.</li>
+<li><strong>Dialled number:</strong> runs after the trunk&rsquo;s &ldquo;keep the last digits&rdquo; setting, before the inbound route is matched.</li>
+</ul>
+<p><strong>Ready-made rules for a country</strong> replaces all the rules on the page with the usual rules for the caller&rsquo;s number, after asking, as on the outbound page. Or write your own: to show <code>+43...</code> callers as <code>0...</code>, use pattern <code>_+43.</code>, remove 3 digits, prepend <code>0</code>. <strong>Test a number</strong> shows the result before you press Apply. As on the outbound page, Asterisk picks the most specific pattern, not the first row, and a trunk&rsquo;s own rule comes before a rule for all trunks. Without rules, numbers stay as the carrier sends them.</p>
+<p><strong>The switch at the top</strong> turns every inbound rule off at once and keeps them, as on the outbound page; Apply puts it into the dialplan.</p>
+<h2 id="extra-sip-headers">Extra SIP Headers</h2>
+<p>A trunk&rsquo;s <strong>Advanced</strong> tab can add SIP headers to its outgoing calls on outbound routes, one <code>Name: value</code> per line, for carriers that ask for one. Standard headers such as <code>From</code> and <code>Contact</code> cannot be set this way.</p>
+<h2 id="ready-made-rules">Ready-Made Rules</h2>
+<p>A new installation has no rules for any country, on either page. Ready-made rules are only loaded when an administrator chooses a country and presses the button.</p>
+<p>They come from one JSON file per country calling code, in <code>web/config/normalization_presets/</code>, such as <code>43.json</code>, with an <code>outbound</code> and an <code>inbound</code> list. To change a country&rsquo;s rules, or add a country, copy its file to <code>/var/lib/aipbx/normalization_presets/</code> and edit the copy. That copy is used instead, and updates leave it alone. Do not edit the shipped files: <code>aipbx-update</code> would refuse to run. A rule with a value that is not allowed is skipped.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

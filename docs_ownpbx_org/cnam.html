@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caller Name (CNAM) Lookup (Plugin) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html" class="current">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="caller-name-cnam-lookup-plugin">Caller Name (CNAM) Lookup (Plugin)</h1>
+<blockquote>
+<p>🔌 <strong>Plugin (<code>cnam</code>)</strong>: Community plugin from the official catalog (<code>mahirgul/AiPBX-plugins</code>). Enable it under <strong>Integration → Plugin Catalog</strong> (requires OwnPBX 1.72.12 or newer). See <a href="plugin-development.html">Plugin system &amp; developer guide</a>.</p>
+</blockquote>
+<p><strong>Integration → Caller Name (CNAM)</strong> (<code>/plugins/cnam</code>) provides automated caller name identification for incoming calls. When an external call reaches OwnPBX, the dialplan intercepts the caller ID number, queries an internal directory or third-party CNAM API, and injects the resolved caller name into Asterisk&rsquo;s <code>CALLERID(name)</code> before the call rings desk phones, ring groups, queues, or mobile apps.</p>
+<hr>
+<h2 id="architecture-fail-open-guarantee">🏗️ Architecture &amp; Fail-Open Guarantee</h2>
+<pre><code>  Inbound SIP Call
+        │
+        ▼
+  [sub-cnam-lookup]  ───(GosubIf in trunk / catch-all dialplan)
+        │
+        ├── 1. Already has name &amp; &quot;overwrite&quot; is OFF? ──► Continue call immediately
+        │
+        ├── 2. Internal Phonebook Lookup (Extensions &amp; SMS Contacts)
+        │         └── Found? ──► Set CALLERID(name) &amp; Continue
+        │
+        ├── 3. Local MySQL Cache (`plg_cnam_cache`)
+        │         └── Found &amp; fresh? ──► Set CALLERID(name) &amp; Continue
+        │
+        ├── 4. External Provider Query (BulkVS, Telnyx, Twilio, etc.)
+        │         ├── Success ──► Save to Cache &amp; Set CALLERID(name)
+        │         └── Timeout (2s) / Error ──► Fail-open (Leave original caller name)
+        │
+        ▼
+  Dial Inbound Destination (Queue / Ring Group / Extension / IVR)
+</code></pre>
+<h3 id="dialplan-hook-sub-cnam-lookup">⚡ Dialplan Hook (<code>sub-cnam-lookup</code>)</h3>
+<p>OwnPBX core calls the hook when it exists; the enabled plugin generates the subroutine in
+<code>extensions_plugin_cnam.conf</code>. Its lookup uses <code>?num=</code>, HTTP Basic credentials (<code>cnam</code> and a per-installation token), and
+<code>CURLOPT(conntimeout)</code> / <code>CURLOPT(httptimeout)</code> set to two seconds. The <code>CURLOPT(userpwd)</code> credentials are cleared after
+lookup. Save settings and apply the PBX configuration to generate it.</p>
+<p>The external provider timeout is one second. The synchronous local request can delay routing up to
+its two-second HTTP timeout. An empty result preserves the caller name and continues routing.</p>
+<hr>
+<h2 id="database-cache-plg_cnam_cache">🗄️ Database Cache (<code>plg_cnam_cache</code>)</h2>
+<p>To minimize paid provider API costs and optimize lookup latency, results are cached in the isolated <code>plg_cnam_cache</code> table:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>caller_number</code></td>
+<td><code>VARCHAR(32)</code></td>
+<td>Lookup number as supplied (Primary Key)</td>
+</tr>
+<tr>
+<td><code>caller_name</code></td>
+<td><code>VARCHAR(80)</code></td>
+<td>Cleaned caller name</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>VARCHAR(32)</code></td>
+<td>Provider used (<code>bulkvs</code>, <code>telnyx</code>, <code>cache</code>, etc.)</td>
+</tr>
+<tr>
+<td><code>lookups_count</code></td>
+<td><code>INT UNSIGNED</code></td>
+<td>Lookup counter</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>DATETIME</code></td>
+<td>Timestamp of initial resolution</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td><code>DATETIME</code></td>
+<td>Cache expiration timestamp based on configured retention</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Default TTL</strong>: 30 days (configurable from <code>0</code> to <code>365</code> days). Setting to <code>0</code> disables caching.</li>
+<li>Expired entries are ignored during lookup. Use <strong>Purge expired</strong> or <strong>Clear cache</strong> on the plugin page to remove them; expiry alone does not delete stored rows.</li>
+</ul>
+<hr>
+<h2 id="supported-providers">🌐 Supported Providers</h2>
+<p>The plugin offers BulkVS, Telnyx, Twilio, Vonage, OpenCNAM and SignalWire caller-name lookups.
+Coverage and billing depend on the provider and account. SignalWire uses the <code>cnam.caller_id</code> field
+of its lookup response.</p>
+<p>NumVerify and AbstractAPI provide carrier/location labels, rather than the subscriber&rsquo;s name.
+Custom URL accepts a configured endpoint with a <code>{number}</code> placeholder; Phonebook Only uses active
+extensions/external caller IDs and SMS contacts without a paid lookup. Provider timings vary; the
+plugin does not guarantee the latency or coverage of an external service.</p>
+<hr>
+<h2 id="configuration-guide">⚙️ Configuration Guide</h2>
+<ol>
+<li>Navigate to <strong>Integration → Plugin Catalog</strong> (<code>/plugins</code>) and install/enable <strong>Caller Name (CNAM)</strong>.</li>
+<li>Go to <strong>Settings → Plugins → Caller Name</strong> (<code>/plugins/cnam</code>).</li>
+<li>Select your desired <strong>CNAM Provider</strong> from the dropdown menu.</li>
+<li>Enter the required API credentials for your chosen provider.</li>
+<li>Configure operational toggles:
+   - <strong>Check local extensions &amp; contacts before paid provider</strong>: <em>(Recommended: ON)</em>. Checks local PBX extensions and the SMS contact directory first. If a match is found, no external API call is made, saving credits.
+   - <strong>Overwrite name even if already provided by carrier / trunk</strong>: <em>(Default: OFF)</em>. When disabled, if your SIP carrier already supplies a valid caller name in <code>CALLERID(name)</code>, the plugin preserves it and skips lookup.
+   - <strong>Cache Duration (Days)</strong>: Enter the number of days to retain cached lookups (default: <code>30</code>).</li>
+<li>Click <strong>Save Settings</strong>.</li>
+</ol>
+<hr>
+<h2 id="test-lookup-tool">🧪 Test Lookup Tool</h2>
+<p>The plugin settings page includes an interactive <strong>Test Lookup</strong> diagnostic panel:</p>
+<ol>
+<li>In the <strong>Test Lookup</strong> field, enter any phone number in standard international format (e.g. <code>+12025550199</code> or <code>+902125550123</code>).</li>
+<li>Click <strong>Run Test</strong>.</li>
+<li>The panel displays:
+   - The resolved caller name.
+   - Source indicator (<code>Local Phonebook</code>, <code>Cache Hit</code>, or <code>Live Provider Query</code>).
+   - Round-trip execution latency in milliseconds.
+   The test displays the resolved name, source and measured latency; it does not expose the raw provider response.</li>
+</ol>
+<hr>
+<h2 id="security-and-retention">Security and retention</h2>
+<p>The dialplan endpoint accepts only exact loopback addresses (<code>127.0.0.1</code> and <code>::1</code>) with the correct
+per-installation credentials. Administrator test requests also require a valid CSRF token.</p>
+<p>Custom URL is an administrator-controlled integration setting. It does not reject private/internal
+addresses, and its HTTP transport does not enforce HTTPS. Configure only trusted endpoints; internal
+CRM services are supported. The SMS plugin&rsquo;s public-address download policy does not apply to CNAM.</p>
+<p>Cached caller names are not connected to the core privacy retention purge. Cache expiry prevents
+reuse but leaves the row stored until manually purged or cleared. Disabling caching does not erase
+previous entries. External providers receive the lookup number, so select a provider and retention
+period appropriate to your privacy policy.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS & MMS Messaging (Plugin) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html" class="current">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="sms-mms-messaging-plugin">SMS &amp; MMS Messaging (Plugin)</h1>
+<blockquote>
+<p>🔌 <strong>Plugin (<code>sms</code>)</strong>: Community plugin from the official catalog (<code>mahirgul/AiPBX-plugins</code>). Enable it under <strong>Integration → Plugin Catalog</strong> (requires OwnPBX 1.71.0 or newer). See <a href="plugin-development.html">Plugin system &amp; developer guide</a>.</p>
+</blockquote>
+<p><strong>Apps → Messages</strong> (<code>/apps/sms</code>) adds native, two-way SMS and multimedia MMS messaging to OwnPBX. Staff members can send and receive text messages, images, documents, and business cards directly from the web portal and mobile apps using your existing telecom DIDs.</p>
+<hr>
+<h2 id="architecture-inbound-webhooks">🏗️ Architecture &amp; Inbound Webhooks</h2>
+<pre><code>  Customer Smartphone
+        │  (SMS / MMS)
+        ▼
+  Telecom Carrier (Twilio, Telnyx, Vonage, etc.)
+        │
+        ▼  HTTP POST / Inbound Webhook (Cryptographically Signed)
+  OwnPBX Webhook Endpoint (`/api/plugins/sms/webhook/{provider}`)
+        │
+        ├── 1. Cryptographic Signature Verification (Twilio HMAC, Vonage SHA256, etc.)
+        ├── 2. E.164 Number Normalization &amp; Routing Lookup
+        ├── 3. Concurrency Lock (`FOR UPDATE`) &amp; Message Ingestion (`plg_sms_messages`)
+        ├── 4. MMS Media Download (SSRF-Protected) ──► File Storage (Local / S3)
+        ├── 5. Browser Push / WebSocket Live Event
+        └── 6. Optional E-mail Alert (Throttled: max 1 per 10 min per conversation)
+        │
+        ▼
+  User Portal Inbox (`/apps/sms`) &amp; Mobile Apps
+</code></pre>
+<h3 id="public-webhook-endpoints">📡 Public Webhook Endpoints</h3>
+<p>Configure your provider&rsquo;s messaging portal with the matching webhook URL from OwnPBX:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Webhook URL Format</th>
+<th>Signature / Authentication Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Twilio</strong></td>
+<td><code>https://&lt;pbx-domain&gt;/api/plugins/sms/webhook/twilio</code></td>
+<td><code>X-Twilio-Signature</code> HMAC-SHA1 using Auth Token</td>
+</tr>
+<tr>
+<td><strong>Vonage</strong></td>
+<td><code>https://&lt;pbx-domain&gt;/api/plugins/sms/webhook/vonage</code></td>
+<td>Vonage Signature Secret (SHA-256 HMAC)</td>
+</tr>
+<tr>
+<td><strong>Plivo</strong></td>
+<td><code>https://&lt;pbx-domain&gt;/api/plugins/sms/webhook/plivo</code></td>
+<td><code>X-Plivo-Signature-V2</code> HMAC-SHA256</td>
+</tr>
+<tr>
+<td><strong>Telnyx</strong></td>
+<td><code>https://&lt;pbx-domain&gt;/api/plugins/sms/webhook/telnyx</code></td>
+<td>ED25519 public key webhook verification</td>
+</tr>
+<tr>
+<td><strong>Bandwidth</strong></td>
+<td><code>https://&lt;pbx-domain&gt;/api/plugins/sms/webhook/bandwidth</code></td>
+<td>Basic Auth / Account Secret</td>
+</tr>
+<tr>
+<td><strong>Sinch</strong></td>
+<td><code>https://&lt;pbx-domain&gt;/api/plugins/sms/webhook/sinch</code></td>
+<td>Sinch App Token &amp; Secret</td>
+</tr>
+<tr>
+<td><strong>VoIP.ms</strong></td>
+<td><code>https://&lt;pbx-domain&gt;/api/plugins/sms/webhook/voipms</code></td>
+<td>Callback URL with DID parameter mapping</td>
+</tr>
+<tr>
+<td><strong>BulkVS</strong></td>
+<td><code>https://&lt;pbx-domain&gt;/api/plugins/sms/webhook/bulkvs</code></td>
+<td>JSON POST callback with API Key</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="database-tables-plg_-sandbox">🗄️ Database Tables (<code>plg_</code> Sandbox)</h2>
+<p>The SMS plugin operates in dedicated, isolated <code>plg_*</code> database tables:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📱 <code>plg_sms_numbers</code></td>
+<td>Configured DIDs, assigned carrier/provider, and default outbound caller ID name</td>
+</tr>
+<tr>
+<td>🔑 <code>plg_sms_access</code></td>
+<td>Access control mappings: which users and extensions have permission to read/send from which number</td>
+</tr>
+<tr>
+<td>💬 <code>plg_sms_messages</code></td>
+<td>Inbound and outbound message records (E.164 numbers, direction, body, status, carrier message ID, timestamps)</td>
+</tr>
+<tr>
+<td>📎 <code>plg_sms_media</code></td>
+<td>MMS attachments (MIME type, file size, storage URL/path, SHA256 checksum)</td>
+</tr>
+<tr>
+<td>📇 <code>plg_sms_contacts</code></td>
+<td>Contact directory: name, business organization, notes, linked to phone number</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="configuration-setup">⚙️ Configuration &amp; Setup</h2>
+<h3 id="1-configure-provider-credentials">1. Configure Provider Credentials</h3>
+<p>Navigate to <strong>Settings → Plugins → SMS / MMS</strong> (<code>/plugins/sms</code>):
+- Enter the API Key, Secret, or Auth Token for your provider.
+- If using <strong>Twilio</strong>, <strong>Vonage</strong>, or <strong>Plivo</strong>, provide the webhook signing secret to enforce cryptographic sender verification.
+- <strong>E-mail Notification</strong>: Check this box to alert users via email when a new message arrives. To avoid inbox flooding during active chats, alerts are automatically throttled to <strong>at most 1 email every 10 minutes</strong> per conversation.</p>
+<h3 id="2-add-did-numbers-assign-staff-access">2. Add DID Numbers &amp; Assign Staff Access</h3>
+<p>Under the <strong>Numbers</strong> tab:
+1. Click <strong>+ Add Number</strong>.
+2. Enter the DID in standard E.164 format (e.g. <code>+12025550150</code> or <code>+902125550190</code>).
+3. Select the carrier provider that hosts this number.
+4. Select which <strong>Users / Extensions</strong> are allowed to manage this number:
+   - <strong>Shared Team Inbox</strong>: Assign multiple users or a department to a single number. Everyone assigned sees incoming messages and replies in real time.
+   - <strong>Dedicated DID</strong>: Assign a direct line to an individual extension owner.</p>
+<hr>
+<h2 id="user-experience-appssms">💬 User Experience (<code>/apps/sms</code>)</h2>
+<p>Staff members access their messaging interface under <strong>Apps → Messages</strong>:</p>
+<ul>
+<li><strong>Conversations List</strong>: Threads sorted by recent activity with unread message badges.</li>
+<li><strong>Message Composer</strong>:</li>
+<li>Live character and segment counter (160 characters for standard GSM-7; 70 characters for Unicode/emojis).</li>
+<li>Automatic multi-part message concatenation.</li>
+<li>Attachment button for uploading pictures, documents, or audio files.</li>
+<li><strong>Delivery Status Indicators</strong>:</li>
+<li>🕒 <code>Pending</code>: Queued for dispatch.</li>
+<li>📤 <code>Sent</code>: Accepted by provider network.</li>
+<li>✅ <code>Delivered</code>: Carrier delivery receipt confirmed.</li>
+<li>❌ <code>Failed</code>: Delivery error with actionable failure code.</li>
+<li><strong>Integrated Contact Directory</strong>: Save customer names and notes directly from the chat view. Contact names automatically synchronize with the <a href="cnam.html">Caller Name (CNAM)</a> plugin.</li>
+</ul>
+<hr>
+<h2 id="multimedia-messaging-mms">📎 Multimedia Messaging (MMS)</h2>
+<p>The SMS plugin supports sending and receiving multimedia attachments:</p>
+<ul>
+<li><strong>Supported Formats</strong>: JPEG, PNG, GIF, WebP, PDF documents, Audio clips (MP3/WAV/OGG), and vCard contacts (<code>.vcf</code>).</li>
+<li><strong>File Storage</strong>: Attachments are managed through OwnPBX&rsquo;s unified storage backend: either on the local server disk or an S3-compatible cloud bucket (AWS S3, MinIO, Wasabi, Cloudflare R2) — see <a href="file-storage.html">File Storage</a>.</li>
+<li><strong>🛡️ SSRF Security Shield</strong>: When receiving MMS media from external carrier webhooks, OwnPBX validates all media URLs through an SSRF-safe HTTP client. Downloads to internal, private (<code>10.*</code>, <code>192.168.*</code>, <code>127.*</code>), or cloud metadata IPs are strictly forbidden.</li>
+</ul>
+<hr>
+<h2 id="concurrency-security">🛡️ Concurrency &amp; Security</h2>
+<ul>
+<li><strong>Row-Level Concurrency Locking</strong>: Inbound webhook processing uses database row-level locking (<code>SELECT ... FOR UPDATE</code>) during conversation insertion. This ensures messages arriving in rapid succession are written in exact chronological order without duplicate thread creation.</li>
+<li><strong>Webhook Replay &amp; Tamper Protection</strong>: All inbound requests from Twilio, Vonage, and Plivo are verified against their cryptographic request signatures before any database transaction is initiated.</li>
+<li><strong>Privacy &amp; Purge</strong>: Message logs and MMS media honor the automated privacy retention policies configured in <a href="privacy.html">Privacy &amp; Compliance</a>.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

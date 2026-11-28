@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website call widget and call-back form (Plugin) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html" class="current">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="website-call-widget-and-call-back-form-plugin">Website call widget and call-back form (Plugin)</h1>
+<blockquote>
+<p><strong>Plugin (<code>web-widgets</code>)</strong>: Optional plugin from the official catalog. Enable it under <strong>Integration → Plugin Catalog</strong> (see <a href="plugin-development.html">Plugin system &amp; developer guide</a>).</p>
+</blockquote>
+<p><strong>Integration → Web widgets</strong> puts a &ldquo;Call us&rdquo; button on any website. A visitor either talks to the
+company from the browser over WebRTC, without a phone or an app, or leaves a number and the PBX
+calls them back. The website only needs one line of code; a WordPress plugin inserts the same line.</p>
+<p>The page is admin-only, like <em>Phones</em> and <em>Firewall</em>: an external destination or the call-back
+form can cost money.</p>
+<h2 id="a-widget-is-a-virtual-trunk">A widget is a virtual trunk</h2>
+<p>Each widget enters the PBX like a call from a trunk, with its own <strong>number</strong> acting as the DID.
+Reports and the CDR show these calls with that number as the called number and <code>widget-&lt;id&gt;</code> as
+the inbound trunk, so routing, time conditions, queues and reports work as for carrier calls.</p>
+<p>The <strong>destination</strong> is fixed by the administrator: an extension, ring group, queue, IVR or time
+condition. The visitor never chooses or types where the call goes.</p>
+<p><strong>External number</strong> (destination type): the call leaves through the chosen outbound route, e.g. to
+the duty phone of a support team. The outside party sees the <em>caller ID shown to the visitor</em>
+(or the widget number), never what the visitor typed. This invites toll fraud, so an outbound
+route and a <strong>daily limit are required</strong>.</p>
+<h2 id="settings">Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name, number</td>
+<td>Shown in the list; the number is the DID of these calls (2-20 digits, unique)</td>
+</tr>
+<tr>
+<td>Destination</td>
+<td>Where calls go (see above)</td>
+</tr>
+<tr>
+<td>Browser call (WebRTC)</td>
+<td>The visitor talks from the browser</td>
+</tr>
+<tr>
+<td>Call-back form</td>
+<td>The visitor leaves a number; the PBX calls them through the outbound route and, once they answer, sends them to the destination</td>
+</tr>
+<tr>
+<td>Allowed number prefixes</td>
+<td>Call-back only: a number is called only when it starts with one of these (e.g. <code>05</code> for Turkish mobiles). Required</td>
+</tr>
+<tr>
+<td>Caller ID shown to the visitor</td>
+<td>Call-back and external destination; empty means the widget number</td>
+</tr>
+<tr>
+<td>Outbound route</td>
+<td>Call-back and external destination</td>
+</tr>
+<tr>
+<td>Allowed websites</td>
+<td>One host name per line (<code>www.example.com</code>); <code>*.example.com</code> also allows sub-domains. Requests from other sites are refused. The portal itself is always allowed (<em>Try it</em>)</td>
+</tr>
+<tr>
+<td>Concurrent calls</td>
+<td>Calls of this widget at the same time; more get a busy signal</td>
+</tr>
+<tr>
+<td>Max. call length</td>
+<td>Seconds; the call is hung up after it</td>
+</tr>
+<tr>
+<td>Requests per IP per hour</td>
+<td>Requests from one visitor address; more are refused (not logged)</td>
+</tr>
+<tr>
+<td>Calls per day</td>
+<td>Connected calls and call-backs since midnight; 0 = no limit (only without an outside line)</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Floating button or a card in the page; corner, distance from the edges, size, shape, icon and text, colours, panel width, rounding, light/dark theme, title, message, language, showing on phones, delay before showing. The live preview beside the settings shows the result as you change it (it never places calls)</td>
+</tr>
+<tr>
+<td>Visitor controls</td>
+<td>What the visitor gets during a call: mute, hold, volume slider, call timer, keypad (digits only, or with <code>*</code> and <code>#</code>), and asking for their name (off, optional, required; shown to you with &ldquo;(web)&rdquo; after it and the website it came from after that, e.g. &ldquo;Guest Name (web) (karas.page)&rdquo;)</td>
+</tr>
+</tbody>
+</table>
+<p>Save, then press <strong>Apply</strong> (pending changes): the widget&rsquo;s WebRTC endpoint and dialplan are written
+then. <strong>Switch off</strong> (the power button) refuses new calls at once, before Apply.</p>
+<h2 id="what-visitors-can-and-cannot-do">What visitors can and cannot do</h2>
+<p>A visitor is a stranger with a microphone, so the widget is locked down whatever is ticked:</p>
+<table>
+<thead>
+<tr>
+<th>Never possible</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transfer the call (blind <code>#</code> or attended), to an extension or an outside number</td>
+<td>The visitor&rsquo;s leg is dialled without the caller-transfer option (<code>T</code>) everywhere (extensions, ring groups, queues, follow-me, outbound routes) when <code>AIPBX_WIDGET=1</code> is set on the channel; any transfer lands in the empty <code>widget-no-transfer</code> context; the WebRTC endpoint refuses SIP REFER (<code>allow_transfer=no</code>)</td>
+</tr>
+<tr>
+<td>Star codes, voicemail of others, other extensions or outbound routes</td>
+<td>The endpoint&rsquo;s context is <code>widget-&lt;id&gt;-route</code>, which only goes to the chosen destination</td>
+</tr>
+<tr>
+<td>See who answered, or the number a call was forwarded to (e.g. a mobile)</td>
+<td>Connected-line, P-Asserted-Identity and Remote-Party-ID updates are not sent to the visitor (<code>send_connected_line=no</code>, <code>send_pai=no</code>, <code>send_rpid=no</code>, <code>trust_id_outbound=no</code>)</td>
+</tr>
+<tr>
+<td>Pretend to be someone (caller ID spoofing)</td>
+<td>Identity headers from the browser are ignored (<code>trust_id_inbound=no</code>); the name they type is marked &ldquo;(web)&rdquo; and the website it came from, e.g. &ldquo;Guest Name (web) (karas.page)&rdquo;</td>
+</tr>
+<tr>
+<td>Video, recording, conferencing, presence</td>
+<td>Not offered by the endpoint (<code>allow_subscribe=no</code>, audio only)</td>
+</tr>
+<tr>
+<td>Run up costs</td>
+<td>Max. concurrent calls, max. call length, per-IP and per-day limits, call-back number prefixes</td>
+</tr>
+</tbody>
+</table>
+<p>The keypad sends 0-9 by default, which is enough for IVR menus; <code>*</code> and <code>#</code> can be allowed for
+menus that need them. Staff who answer keep their own transfer key (<code>t</code>), so they can still pass
+the visitor on.</p>
+<h2 id="putting-it-on-a-website">Putting it on a website</h2>
+<p><strong>Copy code</strong> gives one line:</p>
+<pre><code class="language-html">&lt;script src=&quot;https://pbx.example.com/widget.js&quot; data-widget=&quot;w_8f3k2a9c1d7e&quot; async&gt;&lt;/script&gt;
+</code></pre>
+<p>Paste it before <code>&lt;/body&gt;</code> on the website, and add the site to the widget&rsquo;s allowed websites.
+With <strong>In the page</strong> chosen, the code also has a <code>&lt;div&gt;</code>: the widget appears where the <code>&lt;div&gt;</code> is.</p>
+<p>The script does not slow the page: it is loaded <code>async</code>, starts only after the page has finished
+loading (and the browser is idle), keeps its settings for 5 minutes per visitor, and loads the
+phone library only when the visitor presses <em>Call</em>.
+<strong>Try it</strong> (▶) opens a page on the portal with the same code.</p>
+<p><strong>WordPress</strong>: the plugin is in <a href="../plugins/web-widgets/wordpress/aipbx-call-widget"><code>plugins/web-widgets/wordpress/aipbx-call-widget</code></a>.
+Zip the folder, upload it under <em>Plugins → Add New → Upload</em>, activate it, and paste the embed code
+under <em>Settings → OwnPBX Call Widget</em>. The button shows on every page, or only on pages with the
+<code>[aipbx_call_widget]</code> shortcode.</p>
+<h2 id="how-a-call-works">How a call works</h2>
+<ol>
+<li><code>widget.js</code> asks the portal for the widget&rsquo;s look (<code>/widget-api/config</code>). The portal answers only
+   an allowed website (Origin header, CORS).</li>
+<li>On <em>Call now</em> the browser asks for the microphone, then for a call (<code>/widget-api/call</code>). The
+   portal checks the website and the limits and hands out the widget&rsquo;s SIP account and a
+   <strong>one-time token</strong> valid for 5 minutes.</li>
+<li>The browser loads JsSIP from the PBX and calls <code>w&lt;token&gt;</code> over the WebSocket on port 443 (TURNS
+   for the media, as the web phone does). The account is not registered.</li>
+<li>The endpoint&rsquo;s context (<code>[widget-&lt;id&gt;]</code>) holds nothing but the token check:
+   <code>bin/widget_claim.php</code> (linked to <code>/usr/local/bin</code>) spends the token once. Without a valid token
+   the call is refused, so copying the account from the page lets nobody call, and even with a
+   token the call can only reach the widget&rsquo;s own destination.</li>
+<li><code>[widget-&lt;id&gt;-route]</code> applies the concurrent-call limit and the maximum length and sends the
+   call to the destination.</li>
+</ol>
+<p>The call-back form posts the number to <code>/widget-api/callback</code>. After the same checks and the
+prefix check, a call file dials <code>Local/&lt;number&gt;@widget-&lt;id&gt;-out</code> (the outbound route, with the
+caller ID above); when the visitor answers, the call continues in <code>[widget-&lt;id&gt;-callback]</code> and
+reaches the destination like a widget call.</p>
+<p>Every request (call or call-back, served or refused) is in the <strong>Recent widget requests</strong> list
+with the website, the visitor&rsquo;s address and browser: the abuse log. Rows older than 90 days are
+removed.</p>
+<h2 id="sub-accounts">Sub-accounts</h2>
+<p>Widgets belong to an owner, on the same ownership billing already uses. A sub-account
+(a reseller&rsquo;s customer, for example) manages its own widgets and sees only its own — it
+cannot open, edit, or switch off another account&rsquo;s widget. The same ownership applies
+to <a href="business-cards.html">business cards</a>.</p>
+<h2 id="business-cards">Business cards</h2>
+<p>A widget can be attached to a <a href="business-cards.html">business card</a>. The card&rsquo;s page then
+gains a call button, so the person you handed the card to can call you from the browser
+without ever seeing your number. The card&rsquo;s own daily call limit applies on top of the
+widget&rsquo;s limits.</p>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>The visitor&rsquo;s browser needs WebRTC and a secure page (HTTPS) for the microphone; on sites without
+  it only the call-back form is shown.</li>
+<li>The widget&rsquo;s media uses the TURN server like the web phone; see
+  <a href="webrtc-nat.html">WebRTC, NAT and TURN</a> when calls connect but stay silent.</li>
+<li>Requests over the per-IP limit are refused without a log row, so a flood cannot fill the log.</li>
+<li>Not done yet: a message outside office hours (use a time condition as the destination for now),
+  guest chat and video.</li>
+</ul>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>

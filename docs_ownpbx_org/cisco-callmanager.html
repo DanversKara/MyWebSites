@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cisco 7900 / 8800 series (CallManager firmware) — OwnPBX Documentation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#f8fafc;line-height:1.7}
+a{color:#38bdf8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{display:flex;min-height:100vh}
+nav{width:280px;flex-shrink:0;background:#1e293b;border-right:1px solid #334155;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+nav .logo{font-size:22px;font-weight:800;margin-bottom:4px}
+nav .logo span{color:#38bdf8}
+nav .sub{color:#64748b;font-size:13px;margin-bottom:20px}
+nav h3{color:#94a3b8;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+nav ul{list-style:none}
+nav li{margin:2px 0}
+nav li a{color:#cbd5e1;font-size:14px;display:block;padding:3px 8px;border-radius:6px}
+nav li a:hover{background:#334155;text-decoration:none}
+nav li a.current{background:#38bdf8;color:#082f49;font-weight:700}
+main{flex:1;max-width:860px;padding:40px 48px 80px}
+main h1{font-size:32px;margin-bottom:16px}
+main h2{font-size:24px;margin:28px 0 10px;border-bottom:1px solid #334155;padding-bottom:6px}
+main h3{font-size:19px;margin:22px 0 8px}
+main h4{font-size:16px;margin:18px 0 6px}
+main p{margin:10px 0;color:#e2e8f0}
+main ul,main ol{margin:10px 0 10px 24px;color:#e2e8f0}
+main li{margin:4px 0}
+main code{background:#1e293b;padding:2px 6px;border-radius:4px;font-size:14px}
+main pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:14px 0}
+main pre code{background:none;padding:0}
+main table{border-collapse:collapse;margin:16px 0;width:100%}
+main th,main td{border:1px solid #334155;padding:8px 12px;text-align:left;font-size:14px}
+main th{background:#1e293b}
+main img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:8px;margin:12px 0}
+main blockquote{border-left:3px solid #38bdf8;padding:6px 16px;margin:14px 0;color:#94a3b8;background:#1e293b;border-radius:0 8px 8px 0}
+main hr{border:none;border-top:1px solid #334155;margin:28px 0}
+footer{color:#64748b;font-size:13px;margin-top:40px;border-top:1px solid #1e293b;padding-top:16px}
+@media (max-width:900px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:static}main{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+<div class="logo"><img src="logo.png" alt="OwnPBX" style="width:64px;height:64px;border-radius:12px;vertical-align:middle"> Own<span>PBX</span></div>
+<div class="sub">Documentation</div>
+<h3>Contents</h3>
+<ul>
+<li><a href="index.html">OwnPBX Documentation</a></li>
+<li><a href="advanced-config.html">Advanced Configuration</a></li>
+<li><a href="ai-apps.html">AI applications (Plugin)</a></li>
+<li><a href="ai-voicemail.html">AI Voicemail Summaries & Transcripts</a></li>
+<li><a href="assistant.html">Dialplan editor / AI assistant (Plugin)</a></li>
+<li><a href="auto-dialer.html">Auto dialer & AMD campaigns (Plugin)</a></li>
+<li><a href="backup-and-rollback.html">Backups, Disaster Recovery & Upgrade Rollback</a></li>
+<li><a href="blacklist.html">Inbound Caller ID Blacklist & Spam Blocker</a></li>
+<li><a href="blf.html">Busy lamps (BLF) on desk phones</a></li>
+<li><a href="business-cards.html">Business cards (Plugin)</a></li>
+<li><a href="call-normalization.html">Outbound Call Normalization</a></li>
+<li><a href="call-quality.html">Call quality</a></li>
+<li><a href="certificates.html">Certificates</a></li>
+<li><a href="cisco-callmanager.html" class="current">Cisco 7900 / 8800 series (CallManager firmware)</a></li>
+<li><a href="cli.html">OwnPBX — Server Command-Line Interface (CLI)</a></li>
+<li><a href="cloud-ai.html">Cloud AI services (Plugin)</a></li>
+<li><a href="cloud-tts.html">Cloud TTS (Plugin)</a></li>
+<li><a href="cnam.html">Caller Name (CNAM) Lookup (Plugin)</a></li>
+<li><a href="custom-dialplan.html">Custom Asterisk Dialplan & Context Injection</a></li>
+<li><a href="extensions.html">Extensions</a></li>
+<li><a href="external-databases.html">External databases & IVR data steps</a></li>
+<li><a href="fax-cover-page.html">Fax Cover Page</a></li>
+<li><a href="fax-users.html">Fax users and numbers</a></li>
+<li><a href="file-storage.html">File storage</a></li>
+<li><a href="health.html">Health checks</a></li>
+<li><a href="inbound-routes.html">Inbound routes (DIDs)</a></li>
+<li><a href="incus-lxd.html">Running OwnPBX in an Incus or LXD Container</a></li>
+<li><a href="linux-tuning.html">Linux OS & Kernel Tuning for High-Concurrency VoIP</a></li>
+<li><a href="local-ai.html">Local AI models (Plugin)</a></li>
+<li><a href="lockdown.html">Emergency Lockdown & SMS Kill-Switch</a></li>
+<li><a href="mail.html">E-mail</a></li>
+<li><a href="network-ports.html">OwnPBX Network Ports & Firewall Matrix</a></li>
+<li><a href="network-services.html">Network services (DHCP, TFTP, FTP, NTP and syslog for desk phones)</a></li>
+<li><a href="network-settings.html">Network settings and a new server address</a></li>
+<li><a href="number-normalization.html">How Numbers Change on a Call</a></li>
+<li><a href="outbound-routes.html">Outbound routes</a></li>
+<li><a href="pbx-settings.html">PBX Settings</a></li>
+<li><a href="pbx-tuning.html">PBX fine tuning & maintenance</a></li>
+<li><a href="phones.html">Desk phones (provisioning)</a></li>
+<li><a href="plugin-development.html">Plugin System & Developer Guide</a></li>
+<li><a href="portal.html">Portal basics</a></li>
+<li><a href="privacy.html">GDPR, KVKK & Global Data Privacy (`/privacy`)</a></li>
+<li><a href="provider-templates.html">SIP Provider Templates (Plugin)</a></li>
+<li><a href="recordings.html">Call recordings</a></li>
+<li><a href="reports.html">Reports</a></li>
+<li><a href="rest-api-v1.html">REST API v1 & Outbound Webhooks</a></li>
+<li><a href="reverse-proxy.html">Running OwnPBX Behind a Reverse Proxy</a></li>
+<li><a href="roadmap.html">Roadmap</a></li>
+<li><a href="root-log-paths.html">Privileged job logs</a></li>
+<li><a href="root-state-paths.html">Privileged job state and portal input</a></li>
+<li><a href="scheduled-tasks.html">Scheduled tasks</a></li>
+<li><a href="security-regression-tests.html">Security regression tests</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="signaling.html">Signaling capture</a></li>
+<li><a href="sms.html">SMS & MMS Messaging (Plugin)</a></li>
+<li><a href="sounds.html">Sounds & languages</a></li>
+<li><a href="sso.html">Corporate Single Sign-On: OpenID Connect (OIDC) & SAML 2.0 (Plugins)</a></li>
+<li><a href="system-map.html">System map (for administrators)</a></li>
+<li><a href="threat-model.html">Security Architecture & Threat Model</a></li>
+<li><a href="translating.html">Translating OwnPBX</a></li>
+<li><a href="transports.html">Transports</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="trunk-nat.html">Trunks behind NAT: when inbound calls stop but the trunk says "Registered"</a></li>
+<li><a href="trunks.html">Trunks</a></li>
+<li><a href="users-and-roles.html">Users & roles</a></li>
+<li><a href="video-calls.html">Video calls</a></li>
+<li><a href="voicemail.html">Voicemail</a></li>
+<li><a href="vpn.html">VPN server and VPN client</a></li>
+<li><a href="web-widgets.html">Website call widget and call-back form (Plugin)</a></li>
+<li><a href="webrtc-nat.html">WebRTC, NAT and TURN</a></li>
+<li><a href="architecture.html">OwnPBX — System Architecture & Design Specification</a></li>
+<li><a href="install.html">OwnPBX — Installation & Deployment Guide</a></li>
+</ul>
+</nav>
+<main>
+<h1 id="cisco-7900-8800-series-callmanager-firmware">Cisco 7900 / 8800 series (CallManager firmware)</h1>
+<p>Cisco&rsquo;s <strong>enterprise desk phones</strong> — 7941G, 7942G, 7945G, 7961G, 7962G, 7965G, 7975G and 8841, 8851,
+8861, 8865 — are not the <a href="phones.html">Cisco SPA sets</a> OwnPBX supports alongside Yealink and the rest.
+They ship with <em>CallManager</em> (CUCM) firmware, they speak a Cisco-flavoured SIP, and they are configured by
+one big XML file called <code>SEP&lt;MAC&gt;.cnf.xml</code>.</p>
+<p>They work with Asterisk, and the community project <strong><a href="https://usecallmanager.nz/">usecallmanager.nz</a></strong>
+documents how: it publishes the Asterisk patch that adds what Cisco&rsquo;s firmware expects (BLF, call-forward
+and DND synchronisation, pickup, parking), a sample <code>tftpboot</code> folder with the shared files these phones ask
+for, and a full reference for every element of <code>SEP&lt;MAC&gt;.cnf.xml</code>.</p>
+<p>OwnPBX writes the per-phone file for you (<strong>Provisioning → Phones → Add phone</strong>, model <code>Cisco 79xx/88xx</code>), from the same extension,
+password, codec and key data it uses for every other vendor. Everything around it — the firmware, the
+Asterisk patch and the shared files — is a one-time setup on your own server, described below.</p>
+<h2 id="what-you-need-before-a-phone-works">What you need before a phone works</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Cisco SIP firmware</strong> for each model</td>
+<td>Cisco&rsquo;s software download page (a free account). The files are <code>SIP&lt;version&gt;.loads</code> plus <code>.sbn</code>/<code>.loads</code> companions. OwnPBX cannot ship them: they are Cisco&rsquo;s.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>The Asterisk patch</strong> (for BLF, forwards, pickup)</td>
+<td><a href="https://usecallmanager.nz/patching-asterisk.html">usecallmanager.nz/patching-asterisk.html</a> — patch, rebuild, reinstall Asterisk. Without it the phones register and make calls, but the shared-line features are missing.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>The shared files</strong> (<code>Softkeys.xml</code>, <code>DialTemplate.xml</code>, ringtones, locales)</td>
+<td>The sample <code>tftpboot</code> folder from <a href="https://usecallmanager.nz/tftp-provisioning.html">usecallmanager.nz/tftp-provisioning.html</a>, or your own.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A firmware load name</strong> per model</td>
+<td>The <code>.loads</code> file you downloaded, without the extension: e.g. <code>SIP42.9-4-2SR3-1S</code>.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Licences.</strong> The Asterisk patch is GPL-2.0 and the sample <code>tftpboot</code> files are CC BY 4.0 (attribution).
+Cisco&rsquo;s <strong>firmware</strong> is Cisco&rsquo;s: download it from Cisco and do not redistribute it. OwnPBX ships none of
+these files — that is why the shared files are yours to copy in once (step 3).</p>
+</blockquote>
+<h2 id="1-put-the-shared-files-where-the-phones-look-for-them">1. Put the shared files where the phones look for them</h2>
+<p><strong>Provisioning → Phones → Provisioning settings → <em>Also write the phones&rsquo; files into the TFTP/FTP folder</em></strong> does two things: it keeps
+every assigned phone&rsquo;s <code>SEP&lt;MAC&gt;.cnf.xml</code> current in the TFTP/FTP folder, and it makes OwnPBX reference the
+shared files below by name (it only references files that are actually there).</p>
+<p>Copy the sample folder&rsquo;s contents into the same directory:</p>
+<pre><code class="language-sh"># The folder on Network → Network Services → TFTP/FTP (default /var/lib/aipbx/tftp)
+sudo cp -a /path/to/tftpboot/. /var/lib/aipbx/tftp/
+sudo chown -R www-data:www-data /var/lib/aipbx/tftp
+</code></pre>
+<p>The two files the per-phone configuration points at, when present, are <code>Softkeys.xml</code> (the soft-key
+definitions) and <code>DialTemplate.xml</code> (dial-plan timeouts). Ringtones and wallpapers are picked by the phone
+from the same folder; the firmware files go here too.</p>
+<blockquote>
+<p><strong>The folder is a secret.</strong> <code>SEP&lt;MAC&gt;.cnf.xml</code> contains the extension&rsquo;s SIP password, and TFTP has no
+authentication at all. OwnPBX&rsquo;s TFTP/FTP services answer only the <em>allowed networks</em> you set in
+<strong>Provisioning → Regions</strong> — keep that list to your phone network, and never point a public interface at it.</p>
+</blockquote>
+<h2 id="2-tell-the-phones-where-the-server-is">2. Tell the phones where the server is</h2>
+<p>Cisco phones take their configuration server from DHCP — <strong>option 150</strong> (the Cisco convention) or option 66:</p>
+<table>
+<thead>
+<tr>
+<th>Your DHCP server</th>
+<th>What to set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OwnPBX itself (<strong>Network → Network Services → DHCP</strong>)</td>
+<td>Add the extra option <code>150,&lt;this server's IP&gt;</code> on the page. Option 150 is already on the hint list for the company&rsquo;s own DHCP server.</td>
+</tr>
+<tr>
+<td>Your own DHCP server</td>
+<td>Option 150 = the PBX&rsquo;s IP address; option 66 (<code>tftp-server-name</code>) as the fallback, which is what these phones use when 150 has no value.</td>
+</tr>
+</tbody>
+</table>
+<p>Then pick the model per phone: <strong>Provisioning → Phones → Add phone</strong>, MAC address and model (<code>Cisco 7942G</code>, <code>Cisco 8861</code>, …). If
+the phone already asked for its file, it is on the same page under <strong>Waiting phones</strong> or <strong>Discovered on
+the network</strong> — one click either way. The file a phone asks for is <code>SEP&lt;MAC&gt;.cnf.xml</code>; every other file name
+is refused, so one phone can never collect another&rsquo;s configuration.</p>
+<p>Firmware loads are set in <strong>Provisioning → Phones → Provisioning settings</strong>:</p>
+<ul>
+<li><strong><em>SIP firmware load per model (automatic switch)</em></strong> — one <code>model=load</code> line per model, e.g.
+  <code>cisco-cm-7962g=SIP42.9-4-2SR3-1S</code>. This is the list the <strong>automatic switch</strong> uses (section 3).</li>
+<li><strong><em>Firmware load for Cisco 7900/8800 series</em></strong> — a single fallback written to every Cisco
+  CallManager-series phone that has no line of its own in the list above. <strong>Leave it empty</strong> and the element
+  is left out of the file: the phone keeps the load it is already running, which is the safe choice when you
+  have a mixed fleet of firmware versions. A wrong load name is the one way to take these phones off the
+  network, which is why the automatic switch ignores this field and only acts on a model that names its own
+  load.</li>
+</ul>
+<h2 id="3-switching-a-phone-that-is-still-on-sccp">3. Switching a phone that is still on SCCP</h2>
+<p>A 7900-series phone that came from a CallManager (or from a box) is usually running the <strong>SCCP</strong> firmware it
+left the factory with, and it is useless to OwnPBX until it runs Cisco&rsquo;s <strong>SIP</strong> load. OwnPBX does that switch
+as part of provisioning:</p>
+<ol>
+<li>Fill in <strong>Provisioning → Phones → Provisioning settings → <em>SIP firmware load per model (automatic switch)</em></strong> with the SIP load for each 7900 model you own
+   (<code>cisco-cm-7941g</code>, <code>cisco-cm-7942g</code>, <code>cisco-cm-7945g</code>, <code>cisco-cm-7961g</code>, <code>cisco-cm-7962g</code>, <code>cisco-cm-7965g</code>,
+   <code>cisco-cm-7975g</code>).</li>
+<li>Copy that release&rsquo;s <strong>whole</strong> firmware package into the TFTP/FTP folder — the <code>.loads</code> file and every
+   <code>.sbn</code> it names. Do not rename them.</li>
+<li>Provision the phone as usual (the <strong>+</strong> form on <strong>Phones</strong>, the Approve button on <strong>Waiting phones</strong>, or a
+   CSV import). The load is written into its <code>SEP&lt;MAC&gt;.cnf.xml</code> as <code>&lt;loadInformation&gt;</code>.</li>
+<li><strong>Restart the phone once.</strong> That is the one step no server can do: a phone sitting on SCCP only reads its
+   configuration file at boot. Power cycle it, or bounce its PoE port.</li>
+</ol>
+<p>On that boot the phone asks for its file, sees a load that differs from the one in flash, downloads it from
+the TFTP server, programs it and reboots onto SIP. The row on <strong>Phones</strong> then shows <em>SIP firmware taken</em>, and
+the phone registers.</p>
+<p>What OwnPBX checks, and what it will not do:</p>
+<ul>
+<li><strong>The file set is checked before the load is written</strong> (<code>CiscoFirmware</code>): OwnPBX reads the load&rsquo;s <code>.loads</code>
+  manifest and verifies that every file it names is in the TFTP folder. A phone pointed at a load it cannot
+  download does not fail politely — it sits at <em>Upgrading</em> — so a missing file is reported instead.</li>
+<li><strong>A load with a missing file is not written to the phone&rsquo;s file.</strong> The phone&rsquo;s row reads <em>SIP firmware not
+  on this server</em> with the missing names in the tooltip, and the phone keeps the firmware it has when it
+  restarts. Copy the rest of the package in and run the command below, which rewrites the phone&rsquo;s file. This
+  applies to the per-model list; the single load field is written as you typed it.</li>
+<li><strong>Only the 7900 series is switched.</strong> The 8800 series (8841/8851/8861/8865) has no SCCP enterprise
+  firmware to leave: its enterprise firmware is SIP already.</li>
+<li><strong>Enterprise ↔ Multiplatform (MPP) is not automated.</strong> Converting an 8800 to MPP firmware is a licensed
+  Cisco migration with its own image and licence, not a load name — do it by Cisco&rsquo;s procedure or not at all.</li>
+<li><strong>No NOTIFY is sent.</strong> A phone on SCCP is not registered with Asterisk, so there is nothing to send it a
+  <code>check-sync</code>; that is why the restart is yours. Once it runs SIP, <strong>↻</strong> re-provisions it as usual.</li>
+</ul>
+<p>A fleet that was provisioned before you filled in the list is armed with one command:</p>
+<pre><code class="language-sh">sudo -u www-data php /opt/aipbx/web/bin/aipbx_cisco_firmware.php
+</code></pre>
+<p>It prints each model&rsquo;s load, whether its files are on this server, what each phone&rsquo;s switch state is, and
+which phones to restart. <code>--dir=/path</code> checks another folder, for a server whose phones fetch their firmware
+from somewhere else. A manifest that cannot be read is reported as <code>unreadable</code> rather than passed as fine.</p>
+<h2 id="4-keys-blf-and-the-rest">4. Keys, BLF and the rest</h2>
+<p>The key layout on <strong>Provisioning → Phones → Phone keys</strong> (or ⊞ on <em>Extensions</em>) is written as Cisco line keys:</p>
+<table>
+<thead>
+<tr>
+<th>Key type</th>
+<th>Written as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Line</strong></td>
+<td><code>featureID</code> 9 with <code>lineIndex</code> — the registering line(s). Button 1 is the line when no layout was drawn, so a phone always registers.</td>
+</tr>
+<tr>
+<td><strong>BLF</strong></td>
+<td><code>featureID</code> 21 (BLF speed dial), watching the extension; needs a hint in the dialplan and the Asterisk patch for the lamp updates (<a href="blf.html">Busy lamps</a>)</td>
+</tr>
+<tr>
+<td><strong>Speed dial</strong></td>
+<td><code>featureID</code> 2 with <code>speedDialNumber</code></td>
+</tr>
+<tr>
+<td><strong>Call park</strong></td>
+<td><code>featureID</code> 2 to the parking slot (pressing it picks the parked call up)</td>
+</tr>
+<tr>
+<td><strong>Do not disturb</strong></td>
+<td><em>not written</em>: the feature id is not among the documented ones, so the key is skipped rather than guessed</td>
+</tr>
+</tbody>
+</table>
+<p>Two limits worth knowing:</p>
+<ul>
+<li><strong>Expansion modules (KEMs) are not written.</strong> The 8800 KEMs need a <code>&lt;deviceType&gt;</code> per part number
+  (<code>CP-8800-Audio</code>, <code>CP-8800-Video</code>, <code>BEKEM</code>) and a wrong one is rejected by the phone. Until that can be
+  tested on real hardware, the keys on a KEM stay unconfigured.</li>
+<li><strong>The phone&rsquo;s own display language is English (US).</strong> The file sets the built-in
+  <code>English_United_States</code> locale; other languages need the locale files from the <code>tftpboot</code> folder, which
+  OwnPBX does not reference.</li>
+</ul>
+<p>Re-provisioning (<strong>↻</strong> on the phone&rsquo;s row) sends the Cisco <code>check-sync</code> NOTIFY: the phone fetches
+<code>SEP&lt;MAC&gt;.cnf.xml</code> again and applies it. There is no <strong>Reboot</strong> button for these models — they have no
+NOTIFY that reboots them, and they restart by themselves when the new configuration needs it.</p>
+<h2 id="5-what-ownpbx-writes-and-what-you-do-on-the-phone">5. What OwnPBX writes, and what you do on the phone</h2>
+<p>The generated file sets the server and SIP port (UDP 5060, or TLS 5061 from the transport setting), the
+extension with its SIP password as <code>name</code>/<code>authName</code>/<code>authPassword</code>, the display name, <code>remotePartyID</code> (so a
+connected line update works), NTP, the time zone for the phone&rsquo;s own time zone list, the messages key
+(<code>*97</code>) so the voicemail lamp works, G.722 on or off, and the key layout above.</p>
+<p>The <strong>web admin password</strong> OwnPBX generates per phone is <em>not</em> written to these models: Cisco only accepts
+<code>adminPassword</code> from the file on the 8821, so a 79xx/88xx keeps its own. Change it on the phone itself
+(Settings → Administration → Password) if the factory default is unacceptable.</p>
+<p>SIP-TLS on these phones also needs a certificate the phone trusts (the ITL/LSC dance in the
+<code>usecallmanager.nz</code> secure-provisioning chapter). The transport setting is written, but treat TLS as
+untested here: UDP is the path that works out of the box.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The phone reboots and never registers</td>
+<td>Is it running a <strong>SIP</strong> load and not SCCP? Its own status screen says which. A 7900 still on SCCP needs the switch in section 3 (and the restart that comes with it); OwnPBX does not run chan-sccp, so a phone left on SCCP never registers.</td>
+</tr>
+<tr>
+<td>A 7900 sits at <em>Upgrading</em></td>
+<td>It is asking for a firmware file the server does not have (a load from the single field is not checked): <code>aipbx_cisco_firmware.php</code> lists what the per-model list needs. Copy the rest of that release&rsquo;s package into the TFTP folder — do not rename the files, and do not use another model&rsquo;s package (the loads are signed per model).</td>
+</tr>
+<tr>
+<td>It has a name but no extension</td>
+<td>The file was not fetched: DHCP option 150, or the TFTP folder&rsquo;s owner and the allowed networks. <code>Provisioning → Phone logs → TFTP/FTP</code> shows every fetch the PBX answered.</td>
+</tr>
+<tr>
+<td>It fetched the file and stayed on the old settings</td>
+<td>The <code>loadInformation</code> you set may be a load you do not have. Clear it and re-provision (↻).</td>
+</tr>
+<tr>
+<td>The lamp of a BLF key never changes</td>
+<td>A hint in the dialplan and the usecallmanager Asterisk patch — both are outside OwnPBX&rsquo;s file.</td>
+</tr>
+<tr>
+<td>It asks for <code>Softkeys.xml</code> / <code>DialTemplate.xml</code> and logs a 404</td>
+<td>Harmless (the phone uses its defaults), but copy the shared files in and re-provision to get the intended soft keys.</td>
+</tr>
+</tbody>
+</table>
+<p>Tested against: OwnPBX 1.50.x, generated files verified structurally; not yet on physical 7900/8800 hardware
+— see the <a href="phones.html">desk phones</a> page for the rest of the provisioning system.</p>
+<footer>OwnPBX Documentation &middot; <a href="index.html">Index</a> &middot; <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a> &middot; <a href="https://ownpbx.org">ownpbx.org</a></footer>
+</main>
+</div>
+</body>
+</html>
