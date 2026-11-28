@@ -1,278 +1,350 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="OwnPBX - Open Source and Hosted PBX Solutions">
-  <title>OwnPBX - Your PBX, Your Choice</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnPBX.org — Your PBX. Your Choice.</title>
+<meta name="description" content="OwnPBX is free open-source PBX software you run on your own server, and a private hosted phone service for people we know.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b1120; --bg2:#0f172a; --card:#16213a; --card2:#1b2a4a;
+    --text:#f1f5f9; --muted:#94a3b8; --dim:#64748b;
+    --accent:#38bdf8; --accent2:#818cf8; --accent3:#f59e0b;
+    --border:rgba(148,163,184,.16); --radius:20px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  /* ---------- animated background ---------- */
+  .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--bg)}
+  .bg::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 400px at 15% 10%, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(700px 500px at 85% 20%, rgba(129,140,248,.14), transparent 60%),
+      radial-gradient(500px 400px at 50% 90%, rgba(245,158,11,.08), transparent 60%);
+  }
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
+  .orb.o1{width:340px;height:340px;background:#0ea5e9;top:-80px;left:-60px}
+  .orb.o2{width:300px;height:300px;background:#6366f1;top:30%;right:-80px;animation-delay:-6s}
+  .orb.o3{width:260px;height:260px;background:#f59e0b;bottom:-60px;left:35%;animation-delay:-12s;opacity:.28}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.12)}}
+  .grid-lines{position:fixed;inset:0;z-index:-1;opacity:.35;pointer-events:none;
+    background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+  }
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:1180px;margin:0 auto;padding:16px 24px;
+    background:rgba(11,17,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .brand{display:flex;align-items:center;gap:12px;color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 4px 18px rgba(56,189,248,.35)}
+  .brand-text{display:flex;flex-direction:column;line-height:1.05}
+  .brand-name{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--text);white-space:nowrap}
+  .brand-name .pbx{color:var(--accent)}
+  .brand-text small{font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim)}
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;transition:.2s}
+  .nav-links a:hover{color:var(--text);background:rgba(148,163,184,.12);text-decoration:none}
+  .nav-links a.cta{background:var(--accent);color:#082f49}
+  .nav-links a.cta:hover{background:#7dd3fc;color:#082f49}
 
-    header {
-      padding: 28px 20px;
-      text-align: center;
-    }
+  /* ---------- hero ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header{padding:64px 0 56px;text-align:center;position:relative}
+  h1{
+    font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:800;letter-spacing:-2px;
+    background:linear-gradient(100deg,#f8fafc 20%,#38bdf8 55%,#818cf8 80%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rise .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .tagline{font-size:clamp(19px,2.6vw,26px);color:var(--muted);max-width:640px;margin:20px auto 0;animation:rise .8s .12s cubic-bezier(.2,.7,.2,1) both}
+  .tagline b{color:var(--text)}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px;animation:rise .8s .24s cubic-bezier(.2,.7,.2,1) both}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:17px;font-weight:700;padding:15px 30px;border-radius:999px;
+    transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:linear-gradient(135deg,#38bdf8,#818cf8);color:#082f49;box-shadow:0 10px 30px rgba(56,189,248,.35)}
+  .btn-primary:hover{box-shadow:0 16px 40px rgba(56,189,248,.5)}
+  .btn-ghost{background:rgba(148,163,184,.1);color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{background:rgba(148,163,184,.18);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .btn .arr{transition:transform .2s}
+  .btn:hover .arr{transform:translateX(4px)}
 
-    .logo {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
 
-    .logo span {
-      color: #38bdf8;
-    }
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:48px 0 24px}
+  .card{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:32px 28px 28px;
+    transition:transform .25s,border-color .25s,box-shadow .25s;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;pointer-events:none;
+    background:radial-gradient(320px 180px at 50% -10%,rgba(56,189,248,.22),transparent 70%);
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(56,189,248,.45);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .card:hover::before{opacity:1}
+  .card .icon{font-size:38px;line-height:1;margin-bottom:16px;display:block}
+  .card h2{font-size:23px;letter-spacing:-.5px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15.5px;margin-bottom:22px}
+  .card .go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+  .card .go .arr{transition:transform .2s}
+  .card:hover .go .arr{transform:translateX(5px)}
+  .card .dest{display:block;margin-top:14px;font-size:13px;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .card.hl{border-color:rgba(245,158,11,.4)}
+  .card.hl:hover{border-color:rgba(245,158,11,.7)}
 
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 50px 20px 80px;
-    }
+  /* ---------- private note ---------- */
+  .private{
+    margin:8px 0 56px;padding:26px 30px;border-radius:var(--radius);
+    background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.28);
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .private .ico{font-size:26px;line-height:1.3}
+  .private h3{font-size:18px;margin-bottom:4px}
+  .private p{color:var(--muted);font-size:15.5px}
+  .private p b{color:var(--text)}
 
-    .intro {
-      text-align: center;
-      max-width: 650px;
-      margin-bottom: 45px;
-    }
+  /* ---------- features ---------- */
+  .section-head{text-align:center;margin:16px 0 34px}
+  .section-head h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
+  .section-head p{color:var(--muted);font-size:17px;margin-top:8px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:64px}
+  .feat{
+    background:rgba(22,33,58,.6);border:1px solid var(--border);border-radius:16px;
+    padding:24px;transition:transform .2s,border-color .2s;
+  }
+  .feat:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.4)}
+  .feat .ic{font-size:28px;margin-bottom:10px;display:block}
+  .feat h3{font-size:17px;margin-bottom:4px}
+  .feat p{color:var(--muted);font-size:14.5px}
 
-    .intro h1 {
-      font-size: clamp(32px, 5vw, 48px);
-      margin-bottom: 18px;
-    }
+  /* ---------- split: run it yourself ---------- */
+  .split{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+    margin-bottom:72px;padding:40px;border-radius:24px;
+    background:linear-gradient(140deg,rgba(56,189,248,.1),rgba(129,140,248,.08));
+    border:1px solid var(--border);
+  }
+  .split h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-1px;line-height:1.15;margin-bottom:12px}
+  .split p{color:var(--muted);font-size:16.5px;margin-bottom:20px}
+  .split .code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;
+    background:#0b1120;border:1px solid var(--border);border-radius:14px;
+    padding:20px 22px;overflow-x:auto;white-space:pre;color:#a5f3fc;line-height:1.8;
+  }
+  .split .code .cm{color:var(--dim)}
+  .split .code .hl{color:#fbbf24}
 
-    .intro p {
-      color: #94a3b8;
-      font-size: 18px;
-      line-height: 1.7;
-    }
+  /* ---------- voip.ms ---------- */
+  .voip{
+    margin-bottom:72px;padding:44px 40px;border-radius:24px;text-align:center;
+    background:linear-gradient(140deg,rgba(56,189,248,.12),rgba(129,140,248,.1) 55%,rgba(245,158,11,.07));
+    border:1px solid var(--border);position:relative;overflow:hidden;
+  }
+  .voip::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(420px 200px at 50% -20%,rgba(56,189,248,.22),transparent 70%);
+  }
+  .voip-badge{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.4px;color:#bae6fd;
+    background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.3);
+    padding:6px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  .voip h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-1px;margin-bottom:12px;position:relative}
+  .voip p{color:var(--muted);font-size:16.5px;max-width:680px;margin:0 auto 24px;position:relative}
+  .voip p b{color:var(--text)}
+  .btn-voip{background:#fff;color:#0b1120;box-shadow:0 10px 28px rgba(0,0,0,.4);position:relative}
+  .btn-voip:hover{background:#e0f2fe;box-shadow:0 16px 38px rgba(0,0,0,.5)}
+  .voip .disclosure{font-size:12.5px;color:var(--dim);max-width:640px;margin:20px auto 0;line-height:1.55}
 
-    .choices {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      width: 100%;
-      max-width: 1080px;
-    }
+  footer{border-top:1px solid var(--border);padding:34px 0 44px;color:var(--dim);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--muted)}
+  footer .fl{display:flex;gap:22px;flex-wrap:wrap}
 
-    .choice {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 18px;
-      padding: 38px 30px;
-      text-align: center;
-      transition: transform .2s, border-color .2s;
-    }
-
-    .choice:hover {
-      transform: translateY(-5px);
-      border-color: #38bdf8;
-    }
-
-    .icon {
-      font-size: 42px;
-      margin-bottom: 20px;
-    }
-
-    .choice h2 {
-      font-size: 25px;
-      margin-bottom: 15px;
-    }
-
-    .choice p {
-      color: #94a3b8;
-      line-height: 1.7;
-      min-height: 80px;
-      margin-bottom: 28px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      transition: opacity .2s;
-    }
-
-    .btn:hover {
-      opacity: .85;
-    }
-
-    .opensource-btn {
-      background: #22c55e;
-      color: #052e16;
-    }
-
-    .hosted-btn {
-      background: #38bdf8;
-      color: #082f49;
-    }
-
-    .docs-btn {
-      background: #475569;
-      color: #f8fafc;
-    }
-
-    .destination {
-      display: block;
-      margin-top: 15px;
-      color: #64748b;
-      font-size: 13px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #64748b;
-      font-size: 13px;
-      border-top: 1px solid #1e293b;
-    }
-
-    footer a {
-      color: #64748b;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: #38bdf8;
-    }
-
-    @media (max-width: 900px) {
-      .choices {
-        grid-template-columns: 1fr;
-      }
-
-      .choice p {
-        min-height: auto;
-      }
-    }
-  </style>
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .cards{grid-template-columns:1fr}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr;gap:24px;padding:28px}
+    header{padding:60px 0 40px}
+  }
+  @media (max-width:600px){
+    nav{padding:12px 16px}
+    .nav-links a{padding:7px 10px;font-size:14px}
+    .nav-links a:not(.cta){display:none}
+    .brand{font-size:19px}
+    .brand img{width:36px;height:36px}
+    .wrap{padding:0 18px}
+    header{padding:48px 0 32px}
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .btn{justify-content:center}
+    .features{grid-template-columns:1fr}
+    .cards{margin:36px 0 20px}
+    .card{padding:26px 22px}
+    .private{flex-direction:column;gap:8px;padding:22px}
+    .split{padding:22px}
+    .voip{padding:32px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
 </head>
-
 <body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="grid-lines"></div>
 
+<nav>
+  <a class="brand" href="/"><img src="logo.png" alt="OwnPBX"><span class="brand-text"><span class="brand-name">Own<span class="pbx">PBX</span></span><small>Let Freedom Ring</small></span></a>
+  <div class="nav-links">
+    <a href="https://docs.ownpbx.org/">Docs</a>
+    <a href="https://github.com/DanversKara/OwnPBX.org">Open Source</a>
+    <a class="cta" href="https://pbx.ownpbx.org">Customer Login</a>
+  </div>
+</nav>
+
+<div class="wrap">
   <header>
-    <div class="logo">Own<span>PBX</span></div>
+    <h1>Your PBX.<br>Your Choice.</h1>
+    <p class="tagline">OwnPBX is a phone system you run on <b>your own server</b> — calls, texts, fax and voicemail, with no one listening in. Free forever, or let us host it for you.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://pbx.ownpbx.org">Customer Login <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="https://docs.ownpbx.org/">Read the Docs</a>
+    </div>
   </header>
 
-  <main>
-    <section class="intro">
-      <h1>Your PBX. Your Choice.</h1>
-      <p>
-        Whether you want to run your own PBX or use
-        our hosted PBX service, OwnPBX gives you
-        the flexibility to choose.
-      </p>
-    </section>
+  <section class="cards">
+    <article class="card hl reveal">
+      <span class="icon">🔔</span>
+      <h2>Hosted PBX</h2>
+      <p>Our hosted PBX is a private service for people we know. We don't sell accounts, and there's no public sign-up. If you already have an account with us, sign in here.</p>
+      <a class="go" href="https://pbx.ownpbx.org">Customer Login <span class="arr">→</span></a>
+      <span class="dest">pbx.ownpbx.org</span>
+    </article>
 
-    <section class="choices">
+    <article class="card reveal d1">
+      <span class="icon">📖</span>
+      <h2>Read the Docs</h2>
+      <p>Guides, setup, and reference for running OwnPBX and using My Phone — for self-hosters and hosted customers alike.</p>
+      <a class="go" href="https://docs.ownpbx.org/">Open the Docs <span class="arr">→</span></a>
+      <span class="dest">docs.ownpbx.org</span>
+    </article>
 
-      <!-- OPEN SOURCE -->
-      <div class="choice">
-        <div class="icon">💻</div>
+    <article class="card reveal d2">
+      <span class="icon">💻</span>
+      <h2>Open Source</h2>
+      <p>OwnPBX is free software under the MIT license. Run it yourself, read every line, and make it yours.</p>
+      <a class="go" href="https://github.com/DanversKara/OwnPBX.org">View on GitHub <span class="arr">→</span></a>
+      <span class="dest">github.com/DanversKara/OwnPBX.org</span>
+    </article>
+  </section>
 
-        <h2>Open Source</h2>
+  <div class="private reveal">
+    <span class="ico">🔒</span>
+    <div>
+      <h3>A private service, not a store</h3>
+      <p>Our hosted PBX is for people we know — <b>no accounts are sold and there is no public sign-up</b>. Everyone else: run your own PBX with the free open-source software. It takes one server and about an hour.</p>
+    </div>
+  </div>
 
-        <p>
-          Want to run your own PBX?
-          Download, install, customize, and manage
-          your own server with our open-source software.
-          Your infrastructure, your control.
-        </p>
+  <div class="section-head reveal">
+    <h2>Everything a phone system should do</h2>
+    <p>Calling, texting, fax and voicemail — on your hardware, under your control.</p>
+  </div>
 
-        <a
-          href="https://opensource.ownpbx.org"
-          class="btn opensource-btn">
-          Explore Open Source
-        </a>
+  <section class="features">
+    <div class="feat reveal"><span class="ic">📞</span><h3>Calling</h3><p>Extensions, ring groups, IVR menus, conference rooms, and voicemail by phone.</p></div>
+    <div class="feat reveal d1"><span class="ic">💬</span><h3>Texting</h3><p>Extension-to-extension texts plus real two-way SMS and MMS through your provider.</p></div>
+    <div class="feat reveal d2"><span class="ic">📠</span><h3>Fax</h3><p>Receive and send faxes on your ordinary numbers — PDFs by email, in My Phone, and in the app.</p></div>
+    <div class="feat reveal"><span class="ic">📱</span><h3>My Phone app</h3><p>Calls, voicemail, recordings, texts, and contacts that work offline — free on Android.</p></div>
+    <div class="feat reveal d1"><span class="ic">🌐</span><h3>Website call button</h3><p>Visitors call you from the browser, or leave a number and the PBX calls them back.</p></div>
+    <div class="feat reveal d2"><span class="ic">🪪</span><h3>Business cards</h3><p>A personal card page per person — QR or NFC tag, vCard download, and a call button.</p></div>
+    <div class="feat reveal"><span class="ic">🔐</span><h3>Private by design</h3><p>No account, no telemetry, no phone-home. The only connections it makes are the ones you configure.</p></div>
+    <div class="feat reveal d1"><span class="ic">🤖</span><h3>AI, on your terms</h3><p>Voicemail transcription, AI voicemail, and a dialplan assistant — local models or your own cloud keys.</p></div>
+    <div class="feat reveal d2"><span class="ic">🔌</span><h3>Plugins</h3><p>SSO, SMS providers, AI apps, provider templates, and a catalog you can extend yourself.</p></div>
+  </section>
 
-        <span class="destination">
-          https://opensource.ownpbx.org
-        </span>
-      </div>
+  <section class="split reveal">
+    <div>
+      <h2>Run it yourself.<br>It's yours.</h2>
+      <p>One server, one installer, about an hour. Ubuntu, Debian, or a Raspberry Pi — and when it's up, it's yours: your numbers, your recordings, your rules. No monthly bill, no one else's cloud.</p>
+      <a class="btn btn-primary" href="https://docs.ownpbx.org/install.html">Installation Guide <span class="arr">→</span></a>
+    </div>
+    <div class="code"><span class="cm"># One-line installer (Ubuntu 26.04 / Debian 13)</span>
+<span class="hl">curl</span> -fsSL https://raw.githubusercontent.com/DanversKara/OwnPBX.org/main/install.sh | <span class="hl">sudo bash</span>
 
-      <!-- HOSTED PBX -->
-      <div class="choice">
-        <div class="icon">☁️</div>
+<span class="cm"># Then open the portal and make your first call</span>
+https://<span class="hl">your-server</span>/</div>
+  </section>
 
-        <h2>Hosted PBX</h2>
+  <section class="voip reveal">
+    <div class="voip-badge">📡 The provider we test with</div>
+    <h2>Built around VoIP.ms</h2>
+    <p>OwnPBX was built and tested with VoIP.ms from day one — every call, text, and fax in our testing runs through it. The PBX itself is free, but to call real phone numbers you need a SIP trunk provider. VoIP.ms is the one we use, the one we test against, and the one we'd pick again.</p>
+    <a class="btn btn-voip" href="https://voip.ms/en/invite/MjM2MjQ4" target="_blank" rel="noopener">Try VoIP.ms <span class="arr">→</span></a>
+    <p class="disclosure">Referral link — if you sign up through it and deposit $15 or more, VoIP.ms adds a bonus credit to your account, and we may get a credit too. OwnPBX is not affiliated with, sponsored by, or endorsed by VoIP.ms, and VoIP.ms does not endorse OwnPBX.</p>
+  </section>
+</div>
 
-        <p>
-          Our hosted PBX is a private service for
-          people we know. We don't sell accounts,
-          and there's no public sign-up. If you
-          already have an account with us, sign in
-          here. Otherwise, run your own PBX with
-          the free open-source software.
-        </p>
+<footer>
+  <div class="wrap">
+    <span>© 2026 OwnPBX.org · MIT License</span>
+    <span class="fl">
+      <a href="https://pbx.ownpbx.org">Customer Login</a>
+      <a href="https://docs.ownpbx.org/">Docs</a>
+      <a href="https://github.com/DanversKara/OwnPBX.org">GitHub</a>
+      <a href="https://ownpbx.org/privacy-policy.html">Privacy</a>
+      <a href="https://ownpbx.org/terms-of-service.html">Terms</a>
+    </span>
+  </div>
+</footer>
 
-        <a
-          href="https://pbx.ownpbx.org"
-          class="btn hosted-btn">
-          Customer Login
-        </a>
-
-        <span class="destination">
-          https://pbx.ownpbx.org
-        </span>
-      </div>
-
-      <!-- DOCUMENTATION -->
-      <div class="choice">
-        <div class="icon">📖</div>
-
-        <h2>Documentation</h2>
-
-        <p>
-          Guides, setup, and reference for running
-          OwnPBX and using My Phone — for
-          self-hosters and hosted customers alike.
-        </p>
-
-        <a
-          href="https://docs.ownpbx.org"
-          class="btn docs-btn">
-          Read the Docs
-        </a>
-
-        <span class="destination">
-          https://docs.ownpbx.org
-        </span>
-      </div>
-
-    </section>
-  </main>
-
-  <footer>
-    &copy; <span id="year"></span> OwnPBX.
-    Open Source &amp; Hosted Communications.
-    <br>
-    <a href="privacy-policy/index.html">Privacy Policy</a> &middot;
-    <a href="terms-of-service/index.html">Terms of Service</a>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
-
+<script>
+  // Reveal on scroll
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: .12});
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
 </body>
 </html>
